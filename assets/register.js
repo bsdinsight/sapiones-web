@@ -3,11 +3,19 @@
  *       → tạo workspace <id>.sapiones.com (~15–25s) → redirect, login = email + mật khẩu.
  *
  * BACKEND (provision-api, session Sapiones):
- *   POST {API_BASE}/register/start  { email, name, company, province?, phone? }
+ *   GET  {API_BASE}/subdomain/check?name=<text>&from_company=<0|1>   // realtime, luôn 200
+ *        from_company=1: input là TÊN CÔNG TY (strip token pháp lý → gợi ý slug ban đầu)
+ *        from_company=0: input là SLUG user đang gõ/sửa (chỉ sanitize)
+ *        → { ok, available, slug, url }                       // available=true
+ *        → { ok, available:false, slug, reason, message }     // reason: invalid|reserved|taken
+ *        rate-limit 60 req/phút/IP.
+ *   POST {API_BASE}/register/start  { email, name, company, province?, phone?, subdomain? }
  *        → { ok, request_id, expires_in }                    // gửi mã qua email
+ *        subdomain optional (bỏ trống → backend tự suy từ company)
  *        lỗi: email_invalid · company_required · rate_limited · mail_failed
+ *             · subdomain_required(400) · subdomain_reserved(400) · subdomain_taken(409)
  *   POST {API_BASE}/register/verify { request_id, code, password }
- *        → { ok, tenant_id, url }   (url = https://<id>.sapiones.com)  // ~15–25s
+ *        → { ok, tenant_id, url }   (url = https://<slug>.sapiones.com)  // ~15–25s
  *        lỗi: request_invalid · otp_expired · otp_wrong · too_many · provision_failed
  *   CORS chỉ cho https://sapiones.com + www → KHÔNG test được từ localhost (đúng ý đồ).
  */
@@ -18,7 +26,13 @@
   var DEMO_MODE = false; // backend LIVE (register.sapiones.com)
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { email: '', name: '', company: '', province: '', phone: '', password: '', request_id: '' };
+  var state = { email: '', name: '', company: '', province: '', phone: '', password: '', request_id: '', subdomain: '' };
+
+  // subdomain picker state
+  var subEl, subWrap, subStatus, subHintDefault = '';
+  var subUserEdited = false;   // user đã tự sửa slug → không auto-ghi đè từ tên công ty
+  var subOk = true;            // slug hiện tại còn trống? (chỉ chặn submit khi field có giá trị mà !subOk)
+  var subChecking = false;     // đang gọi API check
 
   var step1 = $('step1'), step2 = $('step2'), step3 = $('step3');
   var bars = [$('bar1'), $('bar2'), $('bar3')];
@@ -47,6 +61,87 @@
     }).then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); });
   }
 
+  // ===== SUBDOMAIN PICKER =====
+  function debounce(fn, ms) { var t; return function () { var a = arguments, c = this; clearTimeout(t); t = setTimeout(function () { fn.apply(c, a); }, ms); }; }
+
+  // sanitize nhẹ khi gõ (bỏ dấu tiếng Việt, hạ chữ, ký tự lạ → '-'); KHÔNG collapse/trim để không phá lúc gõ dở
+  function slugifyClient(s) {
+    return (s || '').toString().toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/[^a-z0-9-]+/g, '-');
+  }
+  function slugifyFinal(s) { return slugifyClient(s).replace(/-+/g, '-').replace(/^-+|-+$/g, ''); }
+
+  function getCheck(name, fromCompany) {
+    if (DEMO_MODE) {
+      return new Promise(function (res) {
+        setTimeout(function () {
+          var slug = slugifyFinal(name);
+          if (slug.length < 3) return res({ ok: true, available: false, slug: slug, reason: 'invalid', message: 'Tên workspace cần ≥3 ký tự chữ/số. Vui lòng nhập lại.' });
+          if (['www', 'api', 'demo', 'register', 'admin', 'app', 'mail', 'tuyendung'].indexOf(slug) >= 0)
+            return res({ ok: true, available: false, slug: slug, reason: 'reserved', message: 'Tên này được giữ chỗ, vui lòng chọn tên khác.' });
+          res({ ok: true, available: true, slug: slug, url: 'https://' + slug + '.sapiones.com' });
+        }, 350);
+      });
+    }
+    var u = API_BASE + '/subdomain/check?name=' + encodeURIComponent(name) + '&from_company=' + (fromCompany ? 1 : 0);
+    return fetch(u, { method: 'GET' }).then(function (r) { return r.json(); });
+  }
+
+  function setSubStatus(kind, text) { if (!subStatus) return; subStatus.className = 'reg-hint' + (kind ? ' ' + kind : ''); subStatus.textContent = text; }
+  function setSubWrap(cls) { if (!subWrap) return; subWrap.classList.remove('ok', 'bad'); if (cls) subWrap.classList.add(cls); }
+
+  function applyCheckResult(j) {
+    subChecking = false;
+    if (!j || !j.ok) { subOk = true; setSubWrap(''); setSubStatus('', 'Không kiểm tra được địa chỉ, thử lại sau giây lát.'); return; }
+    state.subdomain = j.slug || '';
+    subOk = !!j.available;
+    if (subOk) { setSubWrap('ok'); setSubStatus('ok', '✓ ' + j.slug + '.sapiones.com — địa chỉ còn trống'); }
+    else { setSubWrap('bad'); setSubStatus('bad', j.message || 'Địa chỉ này không dùng được.'); }
+  }
+
+  // gõ tên công ty → gợi ý slug (chỉ khi user chưa tự sửa slug)
+  var suggestFromCompany = debounce(function () {
+    if (subUserEdited || !subEl) return;
+    var company = ($('f-company').value || '').trim();
+    if (company.length < 2) { setSubWrap(''); setSubStatus('', subHintDefault); return; }
+    subChecking = true; setSubStatus('checking', 'Đang tạo địa chỉ workspace…');
+    getCheck(company, 1).then(function (j) {
+      if (subUserEdited) return;             // user bắt đầu sửa trong lúc chờ
+      if (j && j.slug) subEl.value = j.slug;
+      applyCheckResult(j);
+    }).catch(function () { subChecking = false; });
+  }, 550);
+
+  // user sửa slug → check (from_company=0)
+  var checkEditedSlug = debounce(function () {
+    if (!subEl) return;
+    var v = subEl.value.trim();
+    if (v.length === 0) { subUserEdited = false; subOk = true; state.subdomain = ''; setSubWrap(''); setSubStatus('', subHintDefault); return; }
+    subChecking = true; setSubStatus('checking', 'Đang kiểm tra…');
+    getCheck(v, 0).then(applyCheckResult).catch(function () { subChecking = false; });
+  }, 450);
+
+  function sanitizeLive(el) {
+    var start = el.selectionStart, raw = el.value, clean = slugifyClient(raw);
+    if (clean !== raw) { el.value = clean; var d = raw.length - clean.length; var p = Math.max(0, (start == null ? clean.length : start - d)); try { el.setSelectionRange(p, p); } catch (e) {} }
+  }
+
+  function initSubdomain() {
+    subEl = $('f-subdomain'); subWrap = $('subWrap'); subStatus = $('subStatus');
+    if (!subEl) return;
+    subHintDefault = subStatus ? subStatus.textContent : '';
+    var company = $('f-company');
+    if (company) {
+      company.addEventListener('input', suggestFromCompany);
+      company.addEventListener('blur', function () { if (!subUserEdited) suggestFromCompany(); });
+    }
+    subEl.addEventListener('input', function () { subUserEdited = true; sanitizeLive(subEl); checkEditedSlug(); });
+    subEl.addEventListener('blur', function () { if (state.subdomain) subEl.value = state.subdomain; }); // dọn '-' thừa về slug chuẩn
+  }
+  initSubdomain();
+
   var ERR = {
     email_invalid: 'Email chưa hợp lệ.',
     company_required: 'Vui lòng nhập tên công ty.',
@@ -57,6 +152,9 @@
     too_many: 'Nhập sai mã quá nhiều lần. Vui lòng gửi lại mã.',
     request_invalid: 'Phiên đăng ký đã hết hạn. Vui lòng bắt đầu lại.',
     provision_failed: 'Tạo workspace chưa thành công. Vui lòng thử lại.',
+    subdomain_required: 'Vui lòng chọn địa chỉ workspace.',
+    subdomain_reserved: 'Địa chỉ này được giữ chỗ. Vui lòng chọn tên khác.',
+    subdomain_taken: 'Địa chỉ này đã có người dùng. Vui lòng chọn tên khác.',
     _default: 'Có lỗi xảy ra. Vui lòng thử lại.'
   };
   function msgOf(j) { return (j && (j.message || ERR[j.error])) || ERR._default; }
@@ -72,21 +170,39 @@
     if (name.length < 2) return showErr($('err1'), 'Vui lòng nhập họ tên.');
     if (company.length < 1) return showErr($('err1'), 'Vui lòng nhập tên công ty.');
 
+    // gate địa chỉ workspace: chặn submit khi slug đã nhập mà KHÔNG còn trống / đang kiểm tra
+    var subVal = subEl ? subEl.value.trim() : '';
+    if (subVal) {
+      if (subChecking) return showErr($('err1'), 'Đang kiểm tra địa chỉ workspace, vui lòng đợi một giây…');
+      if (!subOk) { showErr($('err1'), 'Địa chỉ workspace chưa dùng được — vui lòng chọn tên khác.'); if (subEl) subEl.focus(); return; }
+      state.subdomain = state.subdomain || slugifyFinal(subVal);
+    } else { state.subdomain = ''; } // bỏ trống → backend tự suy từ company
+
     state.email = email; state.name = name; state.company = company;
     state.province = $('f-province').value.trim();
     state.phone = $('f-phone') ? $('f-phone').value.trim() : '';
 
     var btn = $('btn1'); btn.disabled = true; var t = btn.textContent; btn.textContent = 'Đang gửi mã…';
-    post('/register/start', { email: email, name: name, company: company, province: state.province, phone: state.phone })
+    post('/register/start', buildStartBody())
       .then(function (j) {
         btn.disabled = false; btn.textContent = t;
-        if (!j.ok) return showErr($('err1'), msgOf(j));
+        if (!j.ok) {
+          if (/^subdomain_/.test(j.error || '')) { showErr($('err1'), msgOf(j)); if (subEl) { subEl.focus(); subOk = false; setSubWrap('bad'); } }
+          else showErr($('err1'), msgOf(j));
+          return;
+        }
         state.request_id = j.request_id;
         $('otpEmail').textContent = email;
         showStep(2); startResendTimer(); otpInputs[0].focus();
       })
       .catch(function () { btn.disabled = false; btn.textContent = t; showErr($('err1'), ERR._default); });
   });
+
+  function buildStartBody() {
+    var b = { email: state.email, name: state.name, company: state.company, province: state.province, phone: state.phone };
+    if (state.subdomain) b.subdomain = state.subdomain;
+    return b;
+  }
 
   // ===== STEP 2 =====
   var otpInputs = Array.prototype.slice.call(document.querySelectorAll('#otpRow .otp-box'));
@@ -144,7 +260,7 @@
   $('resendBtn').addEventListener('click', function () {
     if ($('resendBtn').disabled) return;
     clearErr($('err2'));
-    post('/register/start', { email: state.email, name: state.name, company: state.company, province: state.province, phone: state.phone })
+    post('/register/start', buildStartBody())
       .then(function (j) { if (j.ok) state.request_id = j.request_id; });
     $('resendBtn').innerHTML = 'Gửi lại sau <span id="resendT">45</span>s'; startResendTimer();
   });

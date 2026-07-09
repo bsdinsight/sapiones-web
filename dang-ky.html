@@ -77,6 +77,21 @@
   .reg-back{background:none;border:0;color:var(--mute);font-size:.92rem;cursor:pointer;padding:.6rem;margin-top:.6rem;width:100%}
   .reg-back:hover{color:var(--indigo)}
 
+  /* subdomain picker: [slug].sapiones.com */
+  .sub-wrap{display:flex;align-items:stretch;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;transition:border-color .15s,background .15s}
+  .sub-wrap:focus-within{border-color:var(--indigo);background:#fff}
+  .sub-wrap.ok{border-color:#10B981}
+  .sub-wrap.bad{border-color:#E11D48}
+  .sub-input{flex:1;min-width:0;font-family:var(--font-body);font-size:1.02rem;font-weight:600;color:var(--ink);
+       background:transparent;border:0;border-radius:12px 0 0 12px;padding:.8rem .2rem .8rem .95rem;letter-spacing:.01em}
+  .sub-input:focus{outline:none}
+  .sub-input::placeholder{font-weight:400;color:var(--mute)}
+  .sub-suffix{display:flex;align-items:center;padding:0 .95rem 0 .1rem;color:var(--mute);font-weight:600;white-space:nowrap;user-select:none}
+  #subStatus{min-height:1.15em;transition:color .15s}
+  #subStatus.checking{color:var(--mute)}
+  #subStatus.ok{color:#059669}
+  #subStatus.bad{color:#E11D48}
+
   .otp-row{display:flex;gap:.5rem;justify-content:space-between;margin:.2rem 0 .4rem}
   .otp-box{flex:1;text-align:center;font-family:var(--font-head);font-size:1.5rem;font-weight:700;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:.6rem 0;min-width:0}
   .otp-box:focus{outline:none;border-color:var(--indigo);background:#fff}
@@ -135,6 +150,14 @@
       <div class="reg-field">
         <label for="f-company">Tên công ty <span class="req">*</span></label>
         <input class="reg-input" id="f-company" type="text" autocomplete="organization" placeholder="Công ty TNHH ABC">
+      </div>
+      <div class="reg-field">
+        <label for="f-subdomain">Địa chỉ workspace</label>
+        <div class="sub-wrap" id="subWrap">
+          <input class="sub-input" id="f-subdomain" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="url" placeholder="ten-cong-ty" aria-describedby="subStatus">
+          <span class="sub-suffix">.sapiones.com</span>
+        </div>
+        <div class="reg-hint" id="subStatus">Tự gợi ý từ tên công ty — bạn có thể sửa. Đây là địa chỉ đăng nhập của workspace.</div>
       </div>
       <div class="reg-field">
         <label for="f-province">Tỉnh / Thành phố <span class="opt">(không bắt buộc)</span></label>
