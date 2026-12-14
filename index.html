@@ -119,22 +119,14 @@ section.pad{padding:84px 0}
 
 
 /* app di động */
-.app-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
-@media(max-width:920px){.app-grid{grid-template-columns:1fr}}
-.app-list{list-style:none;display:grid;gap:12px;margin:22px 0 26px}
-.app-list li{display:flex;gap:10px;font-size:16px;color:var(--slate)}
-.app-list li::before{content:"✓";color:var(--cyan);font-weight:800}
 .stores{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .store{display:inline-flex;align-items:center;gap:10px;background:#0f172a;color:#fff;border-radius:12px;padding:10px 18px;min-width:190px}
 .store svg{width:26px;height:26px;fill:#fff;flex:none}
 .store small{display:block;font-size:11.5px;opacity:.8;line-height:1.1}
 .store b{display:block;font-size:17px;line-height:1.2}
 .store:hover{background:#1e293b;color:#fff}
-.store.soon{background:#e2e8f0;color:#475569;cursor:default}
-.store.soon svg{fill:#475569}
-.shots{display:flex;gap:14px;justify-content:center}
-.shots img{width:31%;max-width:200px;border-radius:18px;box-shadow:var(--shadow)}
-.shots img:nth-child(2){transform:translateY(-18px)}
+.hero-stores{margin-top:18px;justify-content:center}
+.hero-stores .store{min-width:0;flex:1;max-width:220px;justify-content:center}
 
 /* footer */
 footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--slate)}
@@ -173,6 +165,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--slate)}
     </div>
     <div class="note"><span style="background:#ECFDF5;color:#059669;font-weight:700;padding:4px 11px;border-radius:8px">✓ Miễn phí 1 quản trị + 10 nhân viên</span> Dùng thử: <b>demo</b> / <b>demo</b> · ⚡ Odoo Community 19</div>
   </div>
+  <div>
   <div class="mock">
     <div class="mock-bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span></div>
     <div class="mock-body">
@@ -184,6 +177,17 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--slate)}
         <div class="stat"><div class="n">88</div><div class="l">Chứng chỉ theo dõi</div></div>
       </div>
       <div class="bars"><i style="height:55%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:62%"></i><i style="height:70%"></i><i style="height:50%"></i></div>
+    </div>
+  </div>
+  <div class="stores hero-stores">
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.bsdinsight.sapiones" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11 11.4 2.6 2.7-11.7 6.7 9.1-9.4zm3.9-4.1 2.9 1.7c.8.5.8 1.9 0 2.4l-2.9 1.7-2.9-3 2.9-2.8zM5.5 1.4l11.7 6.7-2.6 2.7-9.1-9.4z"/></svg>
+        <span><small>Tải trên</small><b>Google Play</b></span>
+      </a>
+      <span class="store" title="Sắp có trên App Store">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.8-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1.1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>
+        <span><small>Tải trên</small><b>App Store</b></span>
+      </span>
     </div>
   </div>
 </div></header>
@@ -237,35 +241,6 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--slate)}
   </div>
 </div></section>
 
-<section class="pad soft" id="app"><div class="wrap app-grid">
-  <div>
-    <span class="eyebrow">Ứng dụng cho nhân viên</span>
-    <h2 style="font-size:34px;font-weight:850;letter-spacing:-.025em;margin-top:14px">Nhân viên tự làm việc nhân sự ngay trên điện thoại</h2>
-    <ul class="app-list">
-      <li>Vào ca, ra ca một chạm; ghi giờ và vị trí GPS lúc chấm</li>
-      <li>Lịch làm việc 7 ngày, lịch sử chấm công trong tháng</li>
-      <li>Xin nghỉ phép và theo dõi đơn chờ quản lý duyệt</li>
-      <li>Việc cần làm trong ngày, KPI tháng, kho quy định của công ty</li>
-    </ul>
-    <div class="stores">
-      <a class="store" href="https://play.google.com/store/apps/details?id=com.bsdinsight.sapiones" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1zm11 11.4 2.6 2.7-11.7 6.7 9.1-9.4zm3.9-4.1 2.9 1.7c.8.5.8 1.9 0 2.4l-2.9 1.7-2.9-3 2.9-2.8zM5.5 1.4l11.7 6.7-2.6 2.7-9.1-9.4z"/></svg>
-        <span><small>Tải trên</small><b>Google Play</b></span>
-      </a>
-      <span class="store soon" title="Đang chờ Apple duyệt">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.8-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1.1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>
-        <span><small>Sắp có trên</small><b>App Store</b></span>
-      </span>
-    </div>
-    <p style="margin-top:16px;font-size:14.5px;color:var(--mute)">Chưa có tài khoản công ty? Mở ứng dụng, chọn <b>Dùng thử bản demo</b> để vào một công ty mẫu.</p>
-  </div>
-  <div class="shots">
-    <img src="img/app/app-1.webp" alt="Màn hình chính ứng dụng Sapiones: lịch làm việc và nút vào ca" width="540" height="960" loading="lazy">
-    <img src="img/app/app-2.webp" alt="Chấm công vào ca bằng một chạm, ghi vị trí GPS" width="540" height="960" loading="lazy">
-    <img src="img/app/app-3.webp" alt="Danh sách việc cần làm trong ngày" width="540" height="960" loading="lazy">
-  </div>
-</div></section>
-
 <section class="pad" id="tiers"><div class="wrap">
   <div class="center"><span class="eyebrow">Gói dịch vụ</span><h2>Bắt đầu miễn phí, trả theo người dùng</h2><p>Dùng đủ tính năng bằng dữ liệu thật, không giới hạn thời gian. Khi công ty lớn lên, chỉ trả cho người thực sự dùng.</p></div>
   <div class="tiers">
@@ -292,7 +267,7 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--slate)}
   <div class="foot">
     <a class="brand" href="#"><span class="mark">S</span>Sapiones</a>
     <div style="display:flex;gap:26px;font-size:15px;font-weight:500">
-      <a href="#features">Tính năng</a><a href="#app">Ứng dụng</a><a href="/bang-gia">Bảng giá</a><a href="/blog/">Blog</a>
+      <a href="#features">Tính năng</a><a href="/bang-gia">Bảng giá</a><a href="/blog/">Blog</a>
       <a href="https://demo.sapiones.com" target="_blank">Demo</a>
       <a href="https://bsdinsight.com" target="_blank">BSD</a>
     </div>
