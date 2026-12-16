@@ -201,6 +201,10 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 .res th{font-size:12px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.04em}
 .res td.n,.res th.n{text-align:right;white-space:nowrap}
 .res tr+tr td{border-top:1px solid rgba(255,255,255,.18)}
+.res td:first-child{white-space:nowrap}
+.calc>*{min-width:0}.row .lab{min-width:0}
+@media(max-width:600px){.ex{grid-template-columns:1fr}.inp{padding:18px}.step input{width:52px}.step button{width:34px}.res .big{font-size:36px}.res td,.res th{padding:7px 5px;font-size:13px}.res th:nth-child(2),.res td:nth-child(2){display:none}}
+@media(max-width:1100px){.res td,.res th{padding:8px 7px}.res{padding:24px}}
 .res tr.sum td{font-weight:800;border-top:2px solid rgba(255,255,255,.4)}
 .res .ai{margin-top:14px;background:rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;font-size:14.5px}
 .res .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
@@ -239,6 +243,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
  #pdf td.n,#pdf th.n{text-align:right}
  #pdf .tot{font-size:20px;font-weight:800;margin-top:8px}
 }
+@media(max-width:600px){.ex{grid-template-columns:1fr}.res{padding:18px}.res th{font-size:10.5px;letter-spacing:0}.res td{font-size:12.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Đếm nhân viên thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi tháng, một người được tính khi có phiếu lương trong tháng HOẶC có dùng app/web trong tháng. Mỗi người chỉ tính một lần, dù có cả hai."}}, {"@type": "Question", "name": "Công nhân không dùng app có tính không?", "acceptedAnswer": {"@type": "Answer", "text": "Có phiếu lương trong tháng thì tính 26.500đ. Đã có phiếu lương thì dùng thêm app không mất thêm tiền."}}, {"@type": "Question", "name": "Vượt 10 người thì 10 người đầu có còn miễn phí?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Phần miễn phí (1 quản trị và 10 nhân viên) luôn được trừ, kể cả khi công ty vượt mức đó."}}, {"@type": "Question", "name": "Ai là người quản trị?", "acceptedAnswer": {"@type": "Answer", "text": "Người có quyền cài đặt hệ thống, quản lý nhân sự và xem lương toàn công ty. Người quản trị đầu tiên miễn phí."}}, {"@type": "Question", "name": "Phỏng vấn AI tính khi nào?", "acceptedAnswer": {"@type": "Answer", "text": "Tính 53.000đ cho mỗi ứng viên được AI phỏng vấn. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn."}}, {"@type": "Question", "name": "Hết kỳ thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Gia hạn kỳ tiếp theo (6 tháng hoặc 1 năm) theo số người thực tế. Mua kỳ 1 năm chỉ trả 10 tháng, tức được tặng 2 tháng."}}, {"@type": "Question", "name": "Giá đã gồm thuế chưa?", "acceptedAnswer": {"@type": "Answer", "text": "Giá không chịu thuế GTGT. Giá tính bằng đồng theo tỷ giá cố định 26.500đ/USD."}}, {"@type": "Question", "name": "Dữ liệu ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi công ty có một cơ sở dữ liệu riêng, không dùng chung với công ty khác. Xem thêm trang Quyền riêng tư."}}]}</script>
 </head>
@@ -370,7 +375,7 @@ function calc(){
   $('o-sub').innerHTML=y?`Quy ra mỗi tháng <b>${f(Math.round(10*m/12))}</b> · giá tháng thường ${f(m)}`:`Mỗi tháng <b>${f(m)}</b> · Quy ra năm <b>${f(12*m)}</b>`;
   exs();
   $('o-t').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]||'–'}</td><td class="n">${r[3]}</td><td class="n">${f(r[4])}</td></tr>`).join('')
-    +`<tr class="sum"><td colspan="4">Cộng mỗi tháng</td><td class="n">${f(m)}</td></tr>`;
+    +`<tr class="sum"><td>Cộng mỗi tháng</td><td></td><td colspan="2"></td><td class="n">${f(m)}</td></tr>`;
   const aiT=Math.max(0,ai-10),aiM=aiT*AI,box=$('o-ai');
   if(ai>0){box.hidden=false;
     const goi=aiM===0?'Nằm trong 10 ứng viên miễn phí.':aiM<=500000?'Gợi ý: gói 500.000đ.':aiM<=1000000?'Gợi ý: gói 1.000.000đ.':`Gợi ý: ${Math.ceil(aiM/1000000)} gói 1.000.000đ.`;
