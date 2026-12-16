@@ -168,6 +168,10 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 .rel a span{display:block;font-weight:500;font-size:14px;color:var(--slate);margin-top:4px}
 .rel a:hover{border-color:var(--indigo);color:var(--indigo)}
 .tier li{display:block;position:relative;padding-left:22px}.tier li::before{position:absolute;left:0;top:0}
+.nav-links a,.nav-cta .btn{white-space:nowrap}
+@media(max-width:1240px){.nav-links{gap:20px;font-size:14px}.nav-cta{gap:8px}.nav-cta .btn{padding:10px 16px;font-size:14px}}
+@media(max-width:1060px){.nav-cta .btn-ghost{display:none}}
+@media(max-width:900px){.nav-links{display:none}}
 </style>
 <style>
 .doc{max-width:820px;margin:0 auto;padding:10px 24px 70px;font-size:17px;color:#1E293B}
@@ -194,7 +198,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 <body>
 <nav><div class="wrap nav">
   <a class="brand" href="/"><span class="mark">S</span>Sapiones</a>
-  <div class="nav-links"><a href="/#features">Tính năng</a><a href="/#mfg">Chuyên ngành</a><a href="/bang-gia">Bảng giá</a><a href="/huong-dan/">Hướng dẫn</a><a href="/blog/">Blog</a><a href="https://tuyendung.sapiones.com" target=_blank rel=noopener>Tuyển dụng</a><a href="https://bsdinsight.com" target=_blank rel=noopener>BSD</a></div>
+  <div class="nav-links"><a href="/#features">Tính năng</a><a href="/#mfg">Chuyên ngành</a><a href="/bang-gia">Bảng giá</a><a href="/huong-dan/">Hướng dẫn</a><a href="/blog/">Blog</a><a href="https://tuyendung.sapiones.com" target=_blank rel=noopener>Tuyển dụng</a></div>
   <div class="nav-cta"><a class="btn btn-ghost" href="https://demo.sapiones.com" target="_blank" rel="noopener">Xem demo</a><a class="btn btn-primary" href="/dang-ky">Dùng thử miễn phí</a></div>
 </div></nav>
 <header class="ph"><div class="wrap">
@@ -285,6 +289,8 @@ Muốn ẩn số tiền khi chuyển sang app khác: vào <strong>Cá nhân</str
 <li>Ghi <strong>Tiêu đề</strong>, <strong>Mô tả thêm</strong>. Có thể chụp ảnh đính kèm.</li>
 <li>Bấm <strong>Gửi yêu cầu</strong>.</li>
 </ol>
+<div class="shots"><figure><img src="/img/huong-dan/8.1-yeu-cau-chon-loai.jpg" alt="chọn loại" loading="lazy" width="230"><figcaption>Chọn loại</figcaption></figure><figure><img src="/img/huong-dan/8.2-yeu-cau-dien.jpg" alt="điền yêu cầu" loading="lazy" width="230"><figcaption>Điền yêu cầu</figcaption></figure></div>
+
 <p>Có loại yêu cầu cần quản lý duyệt trước. App ghi rõ điều này trước khi bạn gửi.
 Nếu bộ phận xử lý cần thêm thông tin, yêu cầu quay về bạn để bổ sung.</p>
 <h2 id="9-viec-cua-toi">9. Việc của tôi</h2>
@@ -342,7 +348,7 @@ Mục <strong>Mục tiêu (OKR)</strong> cho xem mục tiêu của bạn trong k
   <div class="foot">
     <a class="brand" href="/"><span class="mark">S</span>Sapiones</a>
     <div style="display:flex;gap:26px;font-size:15px;font-weight:500;flex-wrap:wrap">
-      <a href="/#features">Tính năng</a><a href="/bang-gia">Bảng giá</a><a href="/blog/">Blog</a>
+      <a href="/#features">Tính năng</a><a href="/bang-gia">Bảng giá</a><a href="/huong-dan/">Hướng dẫn</a><a href="/blog/">Blog</a>
       <a href="/huong-dan/">Hướng dẫn</a><a href="/privacy">Quyền riêng tư</a><a href="https://bsdinsight.com" target="_blank" rel="noopener">BSD</a>
     </div>
   </div>

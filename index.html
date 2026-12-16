@@ -134,6 +134,10 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--slate)}
 .foot .brand{font-size:18px}.foot .mark{width:32px;height:32px;font-size:18px;border-radius:9px}
 .foot a:hover{color:var(--indigo)}
 .copy{margin-top:24px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:22px}
+.nav-links a,.nav-cta .btn{white-space:nowrap}
+@media(max-width:1240px){.nav-links{gap:20px;font-size:14px}.nav-cta{gap:8px}.nav-cta .btn{padding:10px 16px;font-size:14px}}
+@media(max-width:1060px){.nav-cta .btn-ghost{display:none}}
+@media(max-width:900px){.nav-links{display:none}}
 </style>
 </head>
 <body>
@@ -146,7 +150,6 @@ footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--slate)}
     <a href="/bang-gia">Bảng giá</a>
     <a href="/huong-dan/">Hướng dẫn</a><a href="/blog/">Blog</a>
     <a href="https://tuyendung.sapiones.com" target="_blank">Tuyển dụng</a>
-    <a href="https://bsdinsight.com" target="_blank">BSD</a>
   </div>
   <div class="nav-cta">
     <a class="btn btn-ghost" href="https://demo.sapiones.com" target="_blank">Đăng nhập demo</a>
