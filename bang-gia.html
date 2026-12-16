@@ -222,14 +222,6 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 @media(max-width:800px){.strong{grid-template-columns:1fr}}
 .ent{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
 .ent p{color:var(--slate);max-width:720px;margin-top:6px}
-dialog.q{border:0;border-radius:20px;padding:0;max-width:520px;width:92%;box-shadow:0 30px 80px -20px rgba(15,23,42,.45)}
-dialog.q::backdrop{background:rgba(15,23,42,.45)}
-dialog.q form{padding:26px;display:grid;gap:12px}
-dialog.q h3{font-size:20px;font-weight:800}
-dialog.q label{font-size:13.5px;font-weight:600;color:var(--slate);display:grid;gap:5px}
-dialog.q input,dialog.q textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px Inter,sans-serif}
-dialog.q .act{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
-dialog.q .pv{font-size:12.5px;color:var(--slate)}
 #pdf{display:none}
 @media print{
  body>*:not(#pdf){display:none!important}
@@ -269,7 +261,7 @@ dialog.q .pv{font-size:12.5px;color:var(--slate)}
    <div class="row off" id="r-cp"><div class="lab"><b>Mua thêm Chi phí công tác</b><small>Kế hoạch công tác có định mức, tạm ứng, quyết toán. 26.500đ/người/tháng.</small>
      <label class="sw"><input type="checkbox" id="cp-on"> Bật</label></div>
     <div class="step"><button type="button" data-d="-1" data-f="cp">−</button><input id="cp" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="cp">+</button></div></div>
-   <div class="row"><div class="lab"><b>Mua hàng / Sourcing</b> <span class="soon">Sắp có</span><small>Chưa tính vào giá. <a href="#" id="quan-tam" style="color:var(--indigo);font-weight:600">Đăng ký quan tâm</a></small></div></div>
+   <div class="row"><div class="lab"><b>Mua hàng / Sourcing</b> <span class="soon">Sắp có</span><small>Chưa tính vào giá. <a href="https://bsdinsight.com/contact" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600">Đăng ký quan tâm</a></small></div></div>
    <div class="row"><div class="lab"><b>Số ứng viên phỏng vấn AI dự kiến</b><small>53.000đ/ứng viên. 10 ứng viên đầu miễn phí. Tính riêng bằng credit trả trước.</small></div>
     <div class="step"><button type="button" data-d="-1" data-f="ai">−</button><input id="ai" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="ai">+</button></div></div>
   </div>
@@ -281,7 +273,7 @@ dialog.q .pv{font-size:12.5px;color:var(--slate)}
    <table><thead><tr><th>Phần</th><th class="n">Số người</th><th class="n">Miễn phí</th><th class="n">Tính</th><th class="n">Mỗi tháng</th></tr></thead>
     <tbody id="o-t"></tbody></table>
    <div class="ai" id="o-ai" hidden></div>
-   <div class="btns"><a class="btn btn-primary" href="/dang-ky">Tạo workspace miễn phí</a><button type="button" class="btn btn-ghost" id="mo-bg">Nhận báo giá PDF</button></div>
+   <div class="btns"><a class="btn btn-primary" href="/dang-ky">Tạo workspace miễn phí</a><button type="button" class="btn btn-ghost" id="mo-bg">Tải báo giá PDF</button></div>
    <div class="note">Giá không chịu thuế GTGT, tỷ giá cố định 26.500đ/USD. Kỳ mua 6 tháng, không giảm giá.</div>
   </div>
  </div>
@@ -337,16 +329,7 @@ dialog.q .pv{font-size:12.5px;color:var(--slate)}
   <a class="btn btn-ghost" href="https://demo.sapiones.com" target="_blank" rel="noopener">Xem trên bản demo</a></div>
 </div></div></section>
 
-<dialog class="q" id="bg"><form method="dialog" id="bg-f">
-  <h3>Nhận báo giá PDF</h3>
-  <p class="pv">Báo giá theo số bạn đang chọn. Trang tạo PDF ngay trên máy bạn; thông tin dưới đây chỉ in lên báo giá.</p>
-  <label>Họ tên<input name="ten" required autocomplete="name"></label>
-  <label>Công ty<input name="cty" required autocomplete="organization"></label>
-  <label>Email<input name="email" type="email" autocomplete="email"></label>
-  <label>Số điện thoại<input name="sdt" type="tel" autocomplete="tel"></label>
-  <label>Lời nhắn<textarea name="nhan" rows="3"></textarea></label>
-  <div class="act"><button type="button" class="btn btn-ghost" id="bg-huy">Huỷ</button><button class="btn btn-primary" value="ok">Tạo PDF</button></div>
-</form></dialog>
+
 <div id="pdf"></div>
 
 <script>
@@ -381,17 +364,10 @@ document.querySelectorAll('.inp input').forEach(i=>i.addEventListener('input',ca
 document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const [ns,qt,da]=b.dataset.ex.split(',');
   $('ns').value=ns;$('qt').value=qt;$('da').value=da;$('da-on').checked=+da>0;$('cp-on').checked=false;$('cp').value=0;$('ai').value=0;calc();
   $('tinh').scrollIntoView({behavior:'smooth'})});
-const dlg=$('bg');
-$('mo-bg').onclick=()=>dlg.showModal();
-$('bg-huy').onclick=()=>dlg.close();
-$('quan-tam').onclick=e=>{e.preventDefault();dlg.showModal();$('bg-f').nhan.value='Tôi quan tâm phân hệ Mua hàng / Sourcing.'};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('bg-f').addEventListener('submit',e=>{
-  if(e.submitter&&e.submitter.value!=='ok')return;
-  const F=$('bg-f'),d=new Date(),L=last;
+$('mo-bg').addEventListener('click',()=>{
+  const d=new Date(),L=last;
   $('pdf').innerHTML=`<h1>Báo giá Sapiones</h1><div>Ngày ${d.toLocaleDateString('vi-VN')}</div>
-   <p><b>Gửi:</b> ${esc(F.ten.value)} — ${esc(F.cty.value)}${F.email.value?' · '+esc(F.email.value):''}${F.sdt.value?' · '+esc(F.sdt.value):''}</p>
-   ${F.nhan.value?`<p><b>Lời nhắn:</b> ${esc(F.nhan.value)}</p>`:''}
    <table><tr><th>Phần</th><th class="n">Số người</th><th class="n">Miễn phí</th><th class="n">Tính</th><th class="n">Đơn giá/tháng</th><th class="n">Mỗi tháng</th></tr>
    ${L.rows.map((r,i)=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]||'–'}</td><td class="n">${r[3]}</td><td class="n">${f(i?AD:QT)}</td><td class="n">${f(r[4])}</td></tr>`).join('')}
    <tr><td colspan="5"><b>Cộng mỗi tháng</b></td><td class="n"><b>${f(L.m)}</b></td></tr></table>
