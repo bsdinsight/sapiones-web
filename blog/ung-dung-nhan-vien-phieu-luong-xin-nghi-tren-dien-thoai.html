@@ -203,13 +203,13 @@ footer .fcol a:hover{color:#fff}
 .prose h2,article.wrap h2{scroll-margin-top:84px}
 @media(max-width:980px){.postgrid{grid-template-columns:1fr;gap:0}.sidebar{position:static;margin-top:34px}.sb-toc{display:none}}
 .prose figure img{cursor:zoom-in}</style>
-</head><body>
-<header>
+<style>@media(max-width:600px){.cmp-wrap{overflow:visible;border:0;border-radius:0}table.cmp{min-width:0}table.cmp thead{display:none}table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}table.cmp tr{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden}table.cmp td{border-top:1px solid var(--line);padding:9px 14px;display:flex;gap:12px;justify-content:space-between}table.cmp td:first-child{border-top:0;display:block}table.cmp td[data-label]:not(:first-child)::before{content:attr(data-label);color:var(--muted);font-weight:600;flex:0 0 42%;text-align:left}table.cmp td:not(:first-child){text-align:right}table.cmp td:empty{display:none}}</style></head><body>
+<style>.navlinks a,.navcta .btn{white-space:nowrap}.navcta .btn-demo{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.navcta .btn-demo:hover{border-color:var(--dv);color:var(--dv-d)}@media(max-width:1100px){.navlinks{gap:12px}header nav{gap:14px}.navcta{gap:8px}}@media(max-width:995px){.navlinks{display:none}}@media(max-width:820px){.navcta .btn-demo{display:none}}</style><header>
   <nav>
     <a href="/" class="brand"><span class="mk" style="background:linear-gradient(135deg,#4F46E5,#06B6D4)"><svg width="20" height="20" viewBox="0 0 24 24"><text x="12" y="18.5" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="19" font-weight="900" fill="#fff">S</text></svg></span>
       <span>Sapiones</span></a>
-    <div class="navlinks"><a href="/#features">Tính năng</a><a href="/#mfg">Chuyên ngành</a><a href="/bang-gia">Bảng giá</a><a href="/blog/" class=on>Blog</a><a href="https://demo.sapiones.com" target=_blank rel=noopener>Demo</a></div>
-    <div class="navcta"><a href="/dang-ky" class="btn btn-p">Dùng thử miễn phí</a></div>
+    <div class="navlinks"><a href="/#features">Tính năng</a><a href="/#mfg">Chuyên ngành</a><a href="/bang-gia">Bảng giá</a><a href="/huong-dan/">Hướng dẫn</a><a href="/blog/" class=on>Blog</a><a href="https://tuyendung.sapiones.com" target=_blank rel=noopener>Tuyển dụng</a></div>
+    <div class="navcta"><a href="https://demo.sapiones.com" class="btn btn-demo" target="_blank" rel="noopener">Demo Login</a><a href="/dang-ky" class="btn btn-p">Dùng thử miễn phí</a></div>
   </nav>
 </header>
 <div class="post-hero"><div class="wrap">
@@ -238,14 +238,14 @@ footer .fcol a:hover{color:#fff}
 <p>Bảng dưới đây ghép những câu hỏi thường gặp nhất với chỗ nhân viên tự xem trên ứng dụng Sapiones.</p>
 <div class="cmp-wrap"><table class="cmp">
 <thead><tr><th>Câu hỏi thường gặp</th><th>Nhân viên tự xem ở đâu</th></tr></thead><tbody>
-<tr><td>Hôm nay em làm ca nào, mấy giờ, ở đâu?</td><td>Trang chủ: thẻ ca hôm nay và lịch làm việc những ngày tới</td></tr>
-<tr><td>Hôm nay em cần làm những việc gì?</td><td>Trang chủ: danh sách việc được giao trong ngày</td></tr>
-<tr><td>Tháng này em đã đi làm bao nhiêu ngày, tăng ca bao nhiêu giờ?</td><td>Chấm công: lịch sử từng ngày và bảng công tháng</td></tr>
-<tr><td>Em còn mấy ngày phép năm?</td><td>Chấm công: số ngày phép năm còn lại</td></tr>
-<tr><td>Đơn nghỉ của em duyệt chưa?</td><td>Nghỉ phép: trạng thái từng đơn; Thông báo khi đơn được duyệt hoặc bị từ chối</td></tr>
-<tr><td>Lương tháng này bao nhiêu, trừ những khoản gì?</td><td>Phiếu lương: thu nhập, các khoản trừ, thực lĩnh, tải PDF</td></tr>
-<tr><td>KPI tháng này em được bao nhiêu điểm?</td><td>Hiệu suất: chỉ tiêu, tỷ trọng và điểm từng mục</td></tr>
-<tr><td>Quy định, quy trình làm việc thế nào?</td><td>Kho tri thức: tìm theo từ khoá hoặc theo nhóm tài liệu</td></tr>
+<tr><td data-label="Câu hỏi thường gặp">Hôm nay em làm ca nào, mấy giờ, ở đâu?</td><td data-label="Nhân viên tự xem ở đâu">Trang chủ: thẻ ca hôm nay và lịch làm việc những ngày tới</td></tr>
+<tr><td data-label="Câu hỏi thường gặp">Hôm nay em cần làm những việc gì?</td><td data-label="Nhân viên tự xem ở đâu">Trang chủ: danh sách việc được giao trong ngày</td></tr>
+<tr><td data-label="Câu hỏi thường gặp">Tháng này em đã đi làm bao nhiêu ngày, tăng ca bao nhiêu giờ?</td><td data-label="Nhân viên tự xem ở đâu">Chấm công: lịch sử từng ngày và bảng công tháng</td></tr>
+<tr><td data-label="Câu hỏi thường gặp">Em còn mấy ngày phép năm?</td><td data-label="Nhân viên tự xem ở đâu">Chấm công: số ngày phép năm còn lại</td></tr>
+<tr><td data-label="Câu hỏi thường gặp">Đơn nghỉ của em duyệt chưa?</td><td data-label="Nhân viên tự xem ở đâu">Nghỉ phép: trạng thái từng đơn; Thông báo khi đơn được duyệt hoặc bị từ chối</td></tr>
+<tr><td data-label="Câu hỏi thường gặp">Lương tháng này bao nhiêu, trừ những khoản gì?</td><td data-label="Nhân viên tự xem ở đâu">Phiếu lương: thu nhập, các khoản trừ, thực lĩnh, tải PDF</td></tr>
+<tr><td data-label="Câu hỏi thường gặp">KPI tháng này em được bao nhiêu điểm?</td><td data-label="Nhân viên tự xem ở đâu">Hiệu suất: chỉ tiêu, tỷ trọng và điểm từng mục</td></tr>
+<tr><td data-label="Câu hỏi thường gặp">Quy định, quy trình làm việc thế nào?</td><td data-label="Nhân viên tự xem ở đâu">Kho tri thức: tìm theo từ khoá hoặc theo nhóm tài liệu</td></tr>
 </tbody></table></div>
 <p>Phần còn lại của bài đi lần lượt qua từng màn hình, theo thứ tự một nhân viên dùng trong ngày.</p>
 
@@ -288,12 +288,12 @@ footer .fcol a:hover{color:#fff}
 <p>Ứng dụng chỉ hữu ích khi dữ liệu phía sau đã sẵn sàng. Trước khi gửi đường dẫn tải ứng dụng cho nhân viên, phòng nhân sự nên rà lại những mục sau.</p>
 <div class="cmp-wrap"><table class="cmp">
 <thead><tr><th>Việc cần chuẩn bị</th><th>Vì sao cần</th></tr></thead><tbody>
-<tr><td>Mỗi nhân viên có mã nhân viên và email công việc trong hồ sơ</td><td>Nhân viên đăng nhập ứng dụng bằng mã nhân viên của mình; hồ sơ thiếu email thì chưa đăng nhập được</td></tr>
-<tr><td>Ca làm việc và lịch làm việc đã khai báo</td><td>Để thẻ ca hôm nay, lịch làm việc và bảng công tháng hiện đúng</td></tr>
-<tr><td>Danh mục loại nghỉ và số ngày phép năm đã cấp</td><td>Để nhân viên chọn đúng loại nghỉ và xem được số ngày phép còn lại</td></tr>
-<tr><td>Ít nhất một kỳ lương đã tính</td><td>Để nhân viên có phiếu lương để xem ngay lần đầu mở ứng dụng</td></tr>
-<tr><td>Các bài nội quy, quy trình thường được hỏi nhất đã đưa vào kho tri thức</td><td>Để nhân viên tìm được câu trả lời ngay từ tuần đầu</td></tr>
-<tr><td>Thông báo cho nhân viên mã workspace của công ty</td><td>Nhân viên nhập mã này khi mở ứng dụng lần đầu để kết nối đúng công ty</td></tr>
+<tr><td data-label="Việc cần chuẩn bị">Mỗi nhân viên có mã nhân viên và email công việc trong hồ sơ</td><td data-label="Vì sao cần">Nhân viên đăng nhập ứng dụng bằng mã nhân viên của mình; hồ sơ thiếu email thì chưa đăng nhập được</td></tr>
+<tr><td data-label="Việc cần chuẩn bị">Ca làm việc và lịch làm việc đã khai báo</td><td data-label="Vì sao cần">Để thẻ ca hôm nay, lịch làm việc và bảng công tháng hiện đúng</td></tr>
+<tr><td data-label="Việc cần chuẩn bị">Danh mục loại nghỉ và số ngày phép năm đã cấp</td><td data-label="Vì sao cần">Để nhân viên chọn đúng loại nghỉ và xem được số ngày phép còn lại</td></tr>
+<tr><td data-label="Việc cần chuẩn bị">Ít nhất một kỳ lương đã tính</td><td data-label="Vì sao cần">Để nhân viên có phiếu lương để xem ngay lần đầu mở ứng dụng</td></tr>
+<tr><td data-label="Việc cần chuẩn bị">Các bài nội quy, quy trình thường được hỏi nhất đã đưa vào kho tri thức</td><td data-label="Vì sao cần">Để nhân viên tìm được câu trả lời ngay từ tuần đầu</td></tr>
+<tr><td data-label="Việc cần chuẩn bị">Thông báo cho nhân viên mã workspace của công ty</td><td data-label="Vì sao cần">Nhân viên nhập mã này khi mở ứng dụng lần đầu để kết nối đúng công ty</td></tr>
 </tbody></table></div>
 <h3>Cách nhân viên bắt đầu dùng</h3>
 <ul>
@@ -326,7 +326,7 @@ footer .fcol a:hover{color:#fff}
 </div></article>
 
 </div>
-<aside class="sidebar"><div class="sb-card sb-toc"><div class="sb-h">Trong bài viết này</div><nav id="tocNav"></nav></div><div class="sb-card sb-latest"><div class="sb-h">Bài viết mới nhất</div><a href="/blog/kho-tri-thuc-tro-ly-ai-tra-cuu-quy-dinh"><div class="t">Kho tri thức nội bộ, trợ lý AI tra cứu quy định</div><div class="d">2026-12-14</div></a><a href="/blog/sang-loc-ho-so-phong-van-so-bo-bang-ai"><div class="t">Sàng lọc hồ sơ, phỏng vấn sơ bộ bằng AI</div><div class="d">2026-12-14</div></a><a href="/blog/co-cau-to-chuc-nhieu-cap-nha-may-chuoi-cua-hang"><div class="t">Cơ cấu tổ chức nhiều cấp: nhà máy, chuỗi cửa hàng</div><div class="d">2026-12-14</div></a></div><div class="sb-cta"><div class="h">Dùng thử Sapiones miễn phí</div><p>1 người quản trị + 10 nhân viên dùng app, không giới hạn thời gian.</p><a class="sbbtn" href="/dang-ky">Tạo workspace →</a></div></aside>
+<aside class="sidebar"><div class="sb-card sb-toc"><div class="sb-h">Trong bài viết này</div><nav id="tocNav"></nav></div><div class="sb-card sb-latest"><div class="sb-h">Bài viết mới nhất</div><a href="/blog/kho-tri-thuc-tro-ly-ai-tra-cuu-quy-dinh"><div class="t">Kho tri thức nội bộ, trợ lý AI tra cứu quy định</div><div class="d">2026-12-14</div></a><a href="/blog/sang-loc-ho-so-phong-van-so-bo-bang-ai"><div class="t">Sàng lọc hồ sơ, phỏng vấn sơ bộ bằng AI</div><div class="d">2026-12-14</div></a><a href="/blog/co-cau-to-chuc-nhieu-cap-nha-may-chuoi-cua-hang"><div class="t">Cơ cấu tổ chức nhiều cấp: nhà máy, chuỗi cửa hàng</div><div class="d">2026-12-14</div></a></div><div class="sb-cta"><div class="h">Dùng thử Sapiones miễn phí</div><p>1 người quản trị + 10 nhân viên, không giới hạn thời gian.</p><a class="sbbtn" href="/dang-ky">Tạo workspace →</a></div></aside>
 </div>
 <footer><div class="wrap">
     <div class="fgrid">

@@ -203,13 +203,13 @@ footer .fcol a:hover{color:#fff}
 .prose h2,article.wrap h2{scroll-margin-top:84px}
 @media(max-width:980px){.postgrid{grid-template-columns:1fr;gap:0}.sidebar{position:static;margin-top:34px}.sb-toc{display:none}}
 .prose figure img{cursor:zoom-in}</style>
-</head><body>
-<header>
+<style>@media(max-width:600px){.cmp-wrap{overflow:visible;border:0;border-radius:0}table.cmp{min-width:0}table.cmp thead{display:none}table.cmp,table.cmp tbody,table.cmp tr,table.cmp td{display:block;width:100%}table.cmp tr{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden}table.cmp td{border-top:1px solid var(--line);padding:9px 14px;display:flex;gap:12px;justify-content:space-between}table.cmp td:first-child{border-top:0;display:block}table.cmp td[data-label]:not(:first-child)::before{content:attr(data-label);color:var(--muted);font-weight:600;flex:0 0 42%;text-align:left}table.cmp td:not(:first-child){text-align:right}table.cmp td:empty{display:none}}</style></head><body>
+<style>.navlinks a,.navcta .btn{white-space:nowrap}.navcta .btn-demo{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.navcta .btn-demo:hover{border-color:var(--dv);color:var(--dv-d)}@media(max-width:1100px){.navlinks{gap:12px}header nav{gap:14px}.navcta{gap:8px}}@media(max-width:995px){.navlinks{display:none}}@media(max-width:820px){.navcta .btn-demo{display:none}}</style><header>
   <nav>
     <a href="/" class="brand"><span class="mk" style="background:linear-gradient(135deg,#4F46E5,#06B6D4)"><svg width="20" height="20" viewBox="0 0 24 24"><text x="12" y="18.5" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="19" font-weight="900" fill="#fff">S</text></svg></span>
       <span>Sapiones</span></a>
-    <div class="navlinks"><a href="/#features">Tính năng</a><a href="/#mfg">Chuyên ngành</a><a href="/bang-gia">Bảng giá</a><a href="/blog/" class=on>Blog</a><a href="https://demo.sapiones.com" target=_blank rel=noopener>Demo</a></div>
-    <div class="navcta"><a href="/dang-ky" class="btn btn-p">Dùng thử miễn phí</a></div>
+    <div class="navlinks"><a href="/#features">Tính năng</a><a href="/#mfg">Chuyên ngành</a><a href="/bang-gia">Bảng giá</a><a href="/huong-dan/">Hướng dẫn</a><a href="/blog/" class=on>Blog</a><a href="https://tuyendung.sapiones.com" target=_blank rel=noopener>Tuyển dụng</a></div>
+    <div class="navcta"><a href="https://demo.sapiones.com" class="btn btn-demo" target="_blank" rel="noopener">Demo Login</a><a href="/dang-ky" class="btn btn-p">Dùng thử miễn phí</a></div>
   </nav>
 </header>
 <div class="post-hero"><div class="wrap">
@@ -248,11 +248,11 @@ footer .fcol a:hover{color:#fff}
 <h3>Gợi ý chỉ tiêu theo vị trí phổ biến</h3>
 <div class="cmp-wrap"><table class="cmp">
 <thead><tr><th>Vị trí</th><th>Chỉ tiêu kết quả</th><th>Chỉ tiêu hành vi, tuân thủ</th></tr></thead><tbody>
-<tr><td>Nhân viên bán hàng tại cửa hàng</td><td>Doanh số cá nhân; giá trị đơn trung bình</td><td>Trưng bày đúng chuẩn; phản hồi của khách</td></tr>
-<tr><td>Cửa hàng trưởng</td><td>Doanh số cửa hàng; chênh lệch kiểm kê</td><td>Lịch ca đúng hạn; đào tạo nhân viên mới</td></tr>
-<tr><td>Nhân viên kinh doanh</td><td>Doanh số ký mới; số khách hàng mới</td><td>Cập nhật thông tin khách đầy đủ; báo giá đúng hạn</td></tr>
-<tr><td>Công nhân sản xuất</td><td>Sản lượng đạt chuẩn; tỷ lệ hàng lỗi</td><td>Tuân thủ an toàn; vệ sinh khu vực làm việc</td></tr>
-<tr><td>Kế toán, hành chính</td><td>Hồ sơ hoàn thành đúng hạn; số lỗi phải sửa</td><td>Phản hồi yêu cầu nội bộ trong ngày</td></tr>
+<tr><td data-label="Vị trí">Nhân viên bán hàng tại cửa hàng</td><td data-label="Chỉ tiêu kết quả">Doanh số cá nhân; giá trị đơn trung bình</td><td data-label="Chỉ tiêu hành vi, tuân thủ">Trưng bày đúng chuẩn; phản hồi của khách</td></tr>
+<tr><td data-label="Vị trí">Cửa hàng trưởng</td><td data-label="Chỉ tiêu kết quả">Doanh số cửa hàng; chênh lệch kiểm kê</td><td data-label="Chỉ tiêu hành vi, tuân thủ">Lịch ca đúng hạn; đào tạo nhân viên mới</td></tr>
+<tr><td data-label="Vị trí">Nhân viên kinh doanh</td><td data-label="Chỉ tiêu kết quả">Doanh số ký mới; số khách hàng mới</td><td data-label="Chỉ tiêu hành vi, tuân thủ">Cập nhật thông tin khách đầy đủ; báo giá đúng hạn</td></tr>
+<tr><td data-label="Vị trí">Công nhân sản xuất</td><td data-label="Chỉ tiêu kết quả">Sản lượng đạt chuẩn; tỷ lệ hàng lỗi</td><td data-label="Chỉ tiêu hành vi, tuân thủ">Tuân thủ an toàn; vệ sinh khu vực làm việc</td></tr>
+<tr><td data-label="Vị trí">Kế toán, hành chính</td><td data-label="Chỉ tiêu kết quả">Hồ sơ hoàn thành đúng hạn; số lỗi phải sửa</td><td data-label="Chỉ tiêu hành vi, tuân thủ">Phản hồi yêu cầu nội bộ trong ngày</td></tr>
 </tbody></table></div>
 <p>Bảng trên chỉ là điểm khởi đầu. Mỗi doanh nghiệp nên ngồi cùng quản lý trực tiếp của từng vị trí để chọn lại cho đúng thực tế.</p>
 
@@ -279,23 +279,23 @@ footer .fcol a:hover{color:#fff}
 <p>Điểm tổng là bình quân gia quyền: lấy điểm mỗi chỉ tiêu nhân tỷ trọng, cộng lại. Sau đó đối chiếu với thang xếp loại. Một thang năm bậc dễ áp dụng:</p>
 <div class="cmp-wrap"><table class="cmp">
 <thead><tr><th>Điểm tổng</th><th>Xếp loại</th><th>Ý nghĩa gợi ý</th></tr></thead><tbody>
-<tr><td>Từ 90 trở lên</td><td><strong>Xuất sắc</strong></td><td>Vượt kỳ vọng ở hầu hết chỉ tiêu</td></tr>
-<tr><td>Từ 80 đến dưới 90</td><td><strong>Tốt</strong></td><td>Đạt đầy đủ, có điểm nổi bật</td></tr>
-<tr><td>Từ 65 đến dưới 80</td><td><strong>Khá</strong></td><td>Đạt phần lớn, còn chỉ tiêu cần cải thiện</td></tr>
-<tr><td>Từ 50 đến dưới 65</td><td><strong>Đạt</strong></td><td>Đạt mức tối thiểu, cần kèm cặp</td></tr>
-<tr><td>Dưới 50</td><td><strong>Chưa đạt</strong></td><td>Cần trao đổi và kế hoạch cải thiện cụ thể</td></tr>
+<tr><td data-label="Điểm tổng">Từ 90 trở lên</td><td data-label="Xếp loại"><strong>Xuất sắc</strong></td><td data-label="Ý nghĩa gợi ý">Vượt kỳ vọng ở hầu hết chỉ tiêu</td></tr>
+<tr><td data-label="Điểm tổng">Từ 80 đến dưới 90</td><td data-label="Xếp loại"><strong>Tốt</strong></td><td data-label="Ý nghĩa gợi ý">Đạt đầy đủ, có điểm nổi bật</td></tr>
+<tr><td data-label="Điểm tổng">Từ 65 đến dưới 80</td><td data-label="Xếp loại"><strong>Khá</strong></td><td data-label="Ý nghĩa gợi ý">Đạt phần lớn, còn chỉ tiêu cần cải thiện</td></tr>
+<tr><td data-label="Điểm tổng">Từ 50 đến dưới 65</td><td data-label="Xếp loại"><strong>Đạt</strong></td><td data-label="Ý nghĩa gợi ý">Đạt mức tối thiểu, cần kèm cặp</td></tr>
+<tr><td data-label="Điểm tổng">Dưới 50</td><td data-label="Xếp loại"><strong>Chưa đạt</strong></td><td data-label="Ý nghĩa gợi ý">Cần trao đổi và kế hoạch cải thiện cụ thể</td></tr>
 </tbody></table></div>
 
 <h2>Ví dụ: phiếu KPI tháng của một nhân viên bán hàng tại cửa hàng</h2>
 <p>Dưới đây là phiếu minh hoạ của một nhân viên bán hàng tại cửa hàng thời trang. Tất cả số liệu là <strong>số liệu minh hoạ</strong>.</p>
 <div class="cmp-wrap"><table class="cmp">
 <thead><tr><th>Chỉ tiêu</th><th>Tỷ trọng</th><th>Mục tiêu</th><th>Kết quả</th><th>Điểm quản lý</th><th>Điểm có tỷ trọng</th></tr></thead><tbody>
-<tr><td>Doanh số cá nhân</td><td>40%</td><td>120 triệu đồng</td><td>102 triệu đồng</td><td>85</td><td>34,0</td></tr>
-<tr><td>Giá trị đơn trung bình</td><td>20%</td><td>800.000 đồng</td><td>560.000 đồng</td><td>70</td><td>14,0</td></tr>
-<tr><td>Trưng bày đúng chuẩn</td><td>15%</td><td>4/4 lần kiểm tra đạt</td><td>4/4 lần</td><td>100</td><td>15,0</td></tr>
-<tr><td>Phản hồi của khách</td><td>15%</td><td>Không có khiếu nại</td><td>Không có khiếu nại; 1 góp ý nhỏ</td><td>90</td><td>13,5</td></tr>
-<tr><td>Chuyên cần, đúng giờ</td><td>10%</td><td>Không đi muộn</td><td>Không đi muộn</td><td>100</td><td>10,0</td></tr>
-<tr><td colspan="5"><strong>Điểm tổng</strong></td><td><strong>86,5 — Tốt</strong></td></tr>
+<tr><td data-label="Chỉ tiêu">Doanh số cá nhân</td><td data-label="Tỷ trọng">40%</td><td data-label="Mục tiêu">120 triệu đồng</td><td data-label="Kết quả">102 triệu đồng</td><td data-label="Điểm quản lý">85</td><td data-label="Điểm có tỷ trọng">34,0</td></tr>
+<tr><td data-label="Chỉ tiêu">Giá trị đơn trung bình</td><td data-label="Tỷ trọng">20%</td><td data-label="Mục tiêu">800.000 đồng</td><td data-label="Kết quả">560.000 đồng</td><td data-label="Điểm quản lý">70</td><td data-label="Điểm có tỷ trọng">14,0</td></tr>
+<tr><td data-label="Chỉ tiêu">Trưng bày đúng chuẩn</td><td data-label="Tỷ trọng">15%</td><td data-label="Mục tiêu">4/4 lần kiểm tra đạt</td><td data-label="Kết quả">4/4 lần</td><td data-label="Điểm quản lý">100</td><td data-label="Điểm có tỷ trọng">15,0</td></tr>
+<tr><td data-label="Chỉ tiêu">Phản hồi của khách</td><td data-label="Tỷ trọng">15%</td><td data-label="Mục tiêu">Không có khiếu nại</td><td data-label="Kết quả">Không có khiếu nại; 1 góp ý nhỏ</td><td data-label="Điểm quản lý">90</td><td data-label="Điểm có tỷ trọng">13,5</td></tr>
+<tr><td data-label="Chỉ tiêu">Chuyên cần, đúng giờ</td><td data-label="Tỷ trọng">10%</td><td data-label="Mục tiêu">Không đi muộn</td><td data-label="Kết quả">Không đi muộn</td><td data-label="Điểm quản lý">100</td><td data-label="Điểm có tỷ trọng">10,0</td></tr>
+<tr><td data-label="Chỉ tiêu" colspan="5"><strong>Điểm tổng</strong></td><td data-label="Tỷ trọng"><strong>86,5 — Tốt</strong></td></tr>
 </tbody></table></div>
 <p>Đọc phiếu này, nhân viên và quản lý thấy ngay hai điều. Thứ nhất, phần phục vụ và tuân thủ rất tốt. Thứ hai, điểm yếu nằm ở giá trị đơn trung bình: khách mua ít món mỗi lần. Cuộc trao đổi cuối tháng vì thế có trọng tâm: tháng sau tập trung vào gợi ý phối đồ, bán kèm phụ kiện — thay vì một lời nhắc chung chung "cố gắng bán thêm".</p>
 <div class="callout acc"><strong>Mẹo nhỏ:</strong> để nhân viên tự chấm điểm trước khi quản lý chấm. Chỗ hai điểm lệch nhau nhiều chính là chỗ cần nói chuyện. Thường thì nhân viên tự chấm khắt khe hơn quản lý nghĩ.</div>
@@ -304,11 +304,11 @@ footer .fcol a:hover{color:#fff}
 <p>KPI chỉ có sức nặng khi kết quả được dùng vào việc gì đó. Cách đơn giản nhất là gắn xếp loại với một hệ số thưởng. Ví dụ một chính sách minh hoạ:</p>
 <div class="cmp-wrap"><table class="cmp">
 <thead><tr><th>Xếp loại</th><th>Hệ số thưởng hiệu suất (minh hoạ)</th></tr></thead><tbody>
-<tr><td>Xuất sắc</td><td>150% mức thưởng cơ sở</td></tr>
-<tr><td>Tốt</td><td>120%</td></tr>
-<tr><td>Khá</td><td>100%</td></tr>
-<tr><td>Đạt</td><td>60%</td></tr>
-<tr><td>Chưa đạt</td><td>0%</td></tr>
+<tr><td data-label="Xếp loại">Xuất sắc</td><td data-label="Hệ số thưởng hiệu suất (minh hoạ)">150% mức thưởng cơ sở</td></tr>
+<tr><td data-label="Xếp loại">Tốt</td><td data-label="Hệ số thưởng hiệu suất (minh hoạ)">120%</td></tr>
+<tr><td data-label="Xếp loại">Khá</td><td data-label="Hệ số thưởng hiệu suất (minh hoạ)">100%</td></tr>
+<tr><td data-label="Xếp loại">Đạt</td><td data-label="Hệ số thưởng hiệu suất (minh hoạ)">60%</td></tr>
+<tr><td data-label="Xếp loại">Chưa đạt</td><td data-label="Hệ số thưởng hiệu suất (minh hoạ)">0%</td></tr>
 </tbody></table></div>
 <p>Vài điều nên lưu ý khi làm chính sách thưởng theo KPI:</p>
 <ul>
@@ -361,7 +361,7 @@ footer .fcol a:hover{color:#fff}
 </div></article>
 
 </div>
-<aside class="sidebar"><div class="sb-card sb-toc"><div class="sb-h">Trong bài viết này</div><nav id="tocNav"></nav></div><div class="sb-card sb-latest"><div class="sb-h">Bài viết mới nhất</div><a href="/blog/kho-tri-thuc-tro-ly-ai-tra-cuu-quy-dinh"><div class="t">Kho tri thức nội bộ, trợ lý AI tra cứu quy định</div><div class="d">2026-12-14</div></a><a href="/blog/ung-dung-nhan-vien-phieu-luong-xin-nghi-tren-dien-thoai"><div class="t">App nhân viên: phiếu lương, xin nghỉ trên điện thoại</div><div class="d">2026-12-14</div></a><a href="/blog/sang-loc-ho-so-phong-van-so-bo-bang-ai"><div class="t">Sàng lọc hồ sơ, phỏng vấn sơ bộ bằng AI</div><div class="d">2026-12-14</div></a></div><div class="sb-cta"><div class="h">Dùng thử Sapiones miễn phí</div><p>1 người quản trị + 10 nhân viên dùng app, không giới hạn thời gian.</p><a class="sbbtn" href="/dang-ky">Tạo workspace →</a></div></aside>
+<aside class="sidebar"><div class="sb-card sb-toc"><div class="sb-h">Trong bài viết này</div><nav id="tocNav"></nav></div><div class="sb-card sb-latest"><div class="sb-h">Bài viết mới nhất</div><a href="/blog/kho-tri-thuc-tro-ly-ai-tra-cuu-quy-dinh"><div class="t">Kho tri thức nội bộ, trợ lý AI tra cứu quy định</div><div class="d">2026-12-14</div></a><a href="/blog/ung-dung-nhan-vien-phieu-luong-xin-nghi-tren-dien-thoai"><div class="t">App nhân viên: phiếu lương, xin nghỉ trên điện thoại</div><div class="d">2026-12-14</div></a><a href="/blog/sang-loc-ho-so-phong-van-so-bo-bang-ai"><div class="t">Sàng lọc hồ sơ, phỏng vấn sơ bộ bằng AI</div><div class="d">2026-12-14</div></a></div><div class="sb-cta"><div class="h">Dùng thử Sapiones miễn phí</div><p>1 người quản trị + 10 nhân viên, không giới hạn thời gian.</p><a class="sbbtn" href="/dang-ky">Tạo workspace →</a></div></aside>
 </div>
 <footer><div class="wrap">
     <div class="fgrid">
