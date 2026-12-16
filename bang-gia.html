@@ -265,14 +265,14 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
  <div class="calc">
   <div class="inp">
    <div class="row"><div class="lab"><b>Tổng số nhân sự</b><small>Tất cả người có phiếu lương hoặc dùng app/web trong tháng.</small></div>
-    <div class="step"><button type="button" data-d="-1" data-f="ns">−</button><input id="ns" type="number" min="0" value="50" inputmode="numeric"><button type="button" data-d="1" data-f="ns">+</button></div></div>
+    <div class="step"><button type="button" data-d="-1" data-f="ns">−</button><input id="ns" type="number" min="0" value="11" inputmode="numeric"><button type="button" data-d="1" data-f="ns">+</button></div></div>
    <div class="row"><div class="lab"><b>Trong đó, người quản trị nhân sự</b><small>Người có quyền cài đặt, quản lý nhân sự, xem lương toàn công ty.</small></div>
-    <div class="step"><button type="button" data-d="-1" data-f="qt">−</button><input id="qt" type="number" min="1" value="3" inputmode="numeric"><button type="button" data-d="1" data-f="qt">+</button></div></div>
+    <div class="step"><button type="button" data-d="-1" data-f="qt">−</button><input id="qt" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-d="1" data-f="qt">+</button></div></div>
    <div class="row" id="r-cn" hidden><div class="lab"><b>Trong đó, công nhân chỉ nhận phiếu lương</b><small>Người chỉ có phiếu lương, không dùng app/web.</small></div>
     <div class="step"><button type="button" data-d="-1" data-f="cn">−</button><input id="cn" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="cn">+</button></div></div>
    <div class="row" id="r-da"><div class="lab"><b>Mua thêm Dự án</b><small>Số người tạo hoặc sửa dự án, công việc trong tháng. 39.000đ/người/tháng.</small>
-     <label class="sw"><input type="checkbox" id="da-on" checked> Bật</label></div>
-    <div class="step"><button type="button" data-d="-1" data-f="da">−</button><input id="da" type="number" min="0" value="20" inputmode="numeric"><button type="button" data-d="1" data-f="da">+</button></div></div>
+     <label class="sw"><input type="checkbox" id="da-on"> Bật</label></div>
+    <div class="step"><button type="button" data-d="-1" data-f="da">−</button><input id="da" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="da">+</button></div></div>
    <div class="row off" id="r-cp"><div class="lab"><b>Mua thêm Chi phí công tác</b><small>Kế hoạch công tác có định mức, tạm ứng, quyết toán. 39.000đ/người/tháng.</small>
      <label class="sw"><input type="checkbox" id="cp-on"> Bật</label></div>
     <div class="step"><button type="button" data-d="-1" data-f="cp">−</button><input id="cp" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="cp">+</button></div></div>
@@ -300,12 +300,12 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
   <h2>Ví dụ theo quy mô</h2>
   <p style="color:var(--slate);margin-top:8px">Bấm một ví dụ để nạp số vào bộ tính.</p>
   <div class="ex">
-   <button type="button" data-ex="10,1,0"><b>10 người</b><small>1 quản trị</small><div class="t"></div><div class="m"></div><div class="s"></div></button>
-   <button type="button" data-ex="50,3,20"><b>50 người</b><small>3 quản trị · 20 dùng Dự án</small><div class="t"></div><div class="m"></div><div class="s"></div></button>
-   <button type="button" data-ex="100,3,40"><b>100 người</b><small>3 quản trị · 40 dùng Dự án</small><div class="t"></div><div class="m"></div><div class="s"></div></button>
-   <button type="button" data-ex="300,5,120"><b>300 người</b><small>5 quản trị · 120 dùng Dự án</small><div class="t"></div><div class="m"></div><div class="s"></div></button>
+   <button type="button" data-ex="11,1,0"><b>11 người</b><small>1 quản trị + 10 nhân viên</small><div class="t"></div><div class="m"></div><div class="s"></div></button>
+   <button type="button" data-ex="50,3,0"><b>50 người</b><small>3 quản trị</small><div class="t"></div><div class="m"></div><div class="s"></div></button>
+   <button type="button" data-ex="100,3,0"><b>100 người</b><small>3 quản trị</small><div class="t"></div><div class="m"></div><div class="s"></div></button>
+   <button type="button" data-ex="300,5,0"><b>300 người</b><small>5 quản trị</small><div class="t"></div><div class="m"></div><div class="s"></div></button>
   </div>
-  <p class="gia-nho"><span id="ex-k">Tổng 6 tháng</span>. Giả định 40% nhân sự dùng Dự án, không dùng Chi phí công tác, chưa tính phỏng vấn AI.</p>
+  <p class="gia-nho"><span id="ex-k">Tổng 6 tháng</span>. Chưa bật Dự án, Chi phí công tác, chưa tính phỏng vấn AI.</p>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -380,7 +380,7 @@ function calc(){
   $('o-k').textContent=y?'Tổng 1 năm':'Tổng 6 tháng';
   $('o-6').textContent=f(y?10*m:6*m);
   $('o-save').hidden=!(y&&m>0);$('o-save').textContent='Tiết kiệm '+f(2*m)+' (2 tháng)';
-  $('o-sub').innerHTML=y?`Quy ra mỗi tháng <b>${f(Math.round(10*m/12))}</b> · giá tháng thường ${f(m)}`:(m?`Mỗi tháng <b>${f(m)}</b> · <a href="#" class="to-y">Mua 1 năm: <b>${f(10*m)}</b>, tiết kiệm ${f(2*m)} →</a>`:`Mỗi tháng <b>${f(m)}</b>`);
+  $('o-sub').innerHTML=!m?'<b>Miễn phí.</b> Thêm người để xem giá.':y?`Quy ra mỗi tháng <b>${f(Math.round(10*m/12))}</b> · giá tháng thường ${f(m)}`:(m?`Mỗi tháng <b>${f(m)}</b> · <a href="#" class="to-y">Mua 1 năm: <b>${f(10*m)}</b>, tiết kiệm ${f(2*m)} →</a>`:`Mỗi tháng <b>${f(m)}</b>`);
   exs();
   $('o-t').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]||'–'}</td><td class="n">${r[3]}</td><td class="n">${f(r[4])}</td></tr>`).join('')
     +`<tr class="sum"><td>Cộng mỗi tháng</td><td></td><td colspan="2"></td><td class="n">${f(m)}</td></tr>`;
