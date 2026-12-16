@@ -270,10 +270,10 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
     <div class="step"><button type="button" data-d="-1" data-f="qt">−</button><input id="qt" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-d="1" data-f="qt">+</button></div></div>
    <div class="row" id="r-cn" hidden><div class="lab"><b>Trong đó, công nhân chỉ nhận phiếu lương</b><small>Người chỉ có phiếu lương, không dùng app/web.</small></div>
     <div class="step"><button type="button" data-d="-1" data-f="cn">−</button><input id="cn" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="cn">+</button></div></div>
-   <div class="row" id="r-da"><div class="lab"><b>Mua thêm Dự án</b><small>Số người tạo hoặc sửa dự án, công việc trong tháng. 39.000đ/người/tháng.</small>
+   <div class="row" id="r-da"><div class="lab"><b>Mua thêm Dự án</b><small>Số người tạo hoặc sửa dự án, công việc trong tháng. 99.000đ/người/tháng.</small>
      <label class="sw"><input type="checkbox" id="da-on"> Bật</label></div>
     <div class="step"><button type="button" data-d="-1" data-f="da">−</button><input id="da" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="da">+</button></div></div>
-   <div class="row off" id="r-cp"><div class="lab"><b>Mua thêm Chi phí công tác</b><small>Kế hoạch công tác có định mức, tạm ứng, quyết toán. 39.000đ/người/tháng.</small>
+   <div class="row off" id="r-cp"><div class="lab"><b>Mua thêm Chi phí công tác</b><small>Kế hoạch công tác có định mức, tạm ứng, quyết toán. 99.000đ/người/tháng.</small>
      <label class="sw"><input type="checkbox" id="cp-on"> Bật</label></div>
     <div class="step"><button type="button" data-d="-1" data-f="cp">−</button><input id="cp" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="cp">+</button></div></div>
    <div class="row"><div class="lab"><b>Mua hàng / Sourcing</b> <span class="soon">Sắp có</span><small>Chưa tính vào giá. <a href="https://bsdinsight.com/contact" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600">Đăng ký quan tâm</a></small></div></div>
@@ -301,7 +301,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
   <div class="dong">
    <div class="card"><h3>Nhân viên</h3><p><b style="font-size:22px;color:var(--ink)">139.000đ</b>/người/tháng. 10 người đầu miễn phí. Tính người có phiếu lương HOẶC dùng app/web trong tháng, mỗi người tối đa 1 lần.</p></div>
    <div class="card"><h3>Người quản trị</h3><p><b style="font-size:22px;color:var(--ink)">1.999.000đ</b>/người/tháng. Người quản trị đầu tiên miễn phí.</p></div>
-   <div class="card"><h3>Mua thêm</h3><p><b>Dự án</b> và <b>Chi phí công tác</b>: mỗi phần 39.000đ/người dùng/tháng, chỉ tính người thật sự dùng trong tháng. Mỗi người tối đa 217.000đ/tháng. <b>Mua hàng / Sourcing</b>: sắp có.</p></div>
+   <div class="card"><h3>Mua thêm</h3><p><b>Dự án</b> và <b>Chi phí công tác</b>: mỗi phần 99.000đ/người dùng/tháng, chỉ tính người thật sự dùng trong tháng. Mỗi người tối đa 337.000đ/tháng. <b>Mua hàng / Sourcing</b>: sắp có.</p></div>
    <div class="card"><h3>Phỏng vấn AI</h3><p><b style="font-size:22px;color:var(--ink)">53.000đ</b>/ứng viên. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn.</p></div>
    <div class="card"><h3>Kỳ mua</h3><p>Chọn kỳ 6 tháng, hoặc 1 năm chỉ trả 10 tháng (tặng 2 tháng). Phần miễn phí luôn được trừ, kể cả khi vượt mức. Thanh toán bằng chuyển khoản VietQR.</p></div>
    <div class="card"><h3>Thuế</h3><p>Giá không chịu thuế GTGT, tính bằng đồng Việt Nam.</p></div>
@@ -340,7 +340,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 
 <script>
 (()=>{
-const QT=1999000,NV=139000,AD=39000,AI=53000;
+const QT=1999000,NV=139000,AD=99000,AI=53000;
 // Giá riêng cho người chỉ nhận phiếu lương: đặt PL và CN_ON=true để bật ô nhập.
 const PL=139000,CN_ON=false;
 const $=id=>document.getElementById(id);
