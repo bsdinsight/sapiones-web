@@ -232,6 +232,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 .ky button.on{background:#fff;color:var(--indigo)}
 .ky button em{font-style:normal;font-size:12px;font-weight:700;background:#FDE68A;color:#92400E;border-radius:6px;padding:2px 6px;margin-left:6px}
 .save[hidden],.row[hidden]{display:none}
+.to-y{color:#fff;text-decoration:underline;text-underline-offset:3px}.to-y:hover{opacity:.85}
 .save{display:inline-block;margin-top:10px;background:#FDE68A;color:#92400E;font-weight:800;border-radius:10px;padding:6px 12px;font-size:15px}
 .ex .s{font-size:12.5px;font-weight:700;color:#B45309;margin-top:2px}
 @media print{
@@ -379,7 +380,7 @@ function calc(){
   $('o-k').textContent=y?'Tổng 1 năm':'Tổng 6 tháng';
   $('o-6').textContent=f(y?10*m:6*m);
   $('o-save').hidden=!(y&&m>0);$('o-save').textContent='Tiết kiệm '+f(2*m)+' (2 tháng)';
-  $('o-sub').innerHTML=y?`Quy ra mỗi tháng <b>${f(Math.round(10*m/12))}</b> · giá tháng thường ${f(m)}`:`Mỗi tháng <b>${f(m)}</b> · Quy ra năm <b>${f(12*m)}</b>`;
+  $('o-sub').innerHTML=y?`Quy ra mỗi tháng <b>${f(Math.round(10*m/12))}</b> · giá tháng thường ${f(m)}`:(m?`Mỗi tháng <b>${f(m)}</b> · <a href="#" class="to-y">Mua 1 năm: <b>${f(10*m)}</b>, tiết kiệm ${f(2*m)} →</a>`:`Mỗi tháng <b>${f(m)}</b>`);
   exs();
   $('o-t').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]||'–'}</td><td class="n">${r[3]}</td><td class="n">${f(r[4])}</td></tr>`).join('')
     +`<tr class="sum"><td>Cộng mỗi tháng</td><td></td><td colspan="2"></td><td class="n">${f(m)}</td></tr>`;
@@ -390,6 +391,7 @@ function calc(){
   }else box.hidden=true;
   last={ns,qt,da,cp,ai,rows,m,aiT,aiM};
 }
+$('o-sub').addEventListener('click',e=>{const a=e.target.closest('.to-y');if(!a)return;e.preventDefault();document.querySelector('[data-ky="12"]').click()});
 document.querySelectorAll('.ky button').forEach(b=>b.onclick=()=>{KY=+b.dataset.ky;document.querySelectorAll('.ky button').forEach(x=>x.classList.toggle('on',x===b));calc()});
 document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const i=$(b.dataset.f);i.value=Math.max(+i.min||0,(parseInt(i.value,10)||0)+ +b.dataset.d);calc()});
 document.querySelectorAll('.inp input').forEach(i=>i.addEventListener('input',calc));
