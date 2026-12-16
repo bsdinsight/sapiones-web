@@ -297,18 +297,6 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <h2>Ví dụ theo quy mô</h2>
-  <p style="color:var(--slate);margin-top:8px">Bấm một ví dụ để nạp số vào bộ tính.</p>
-  <div class="ex">
-   <button type="button" data-ex="11,1,0"><b>11 người</b><small>1 quản trị + 10 nhân viên</small><div class="t"></div><div class="m"></div><div class="s"></div></button>
-   <button type="button" data-ex="50,3,0"><b>50 người</b><small>3 quản trị</small><div class="t"></div><div class="m"></div><div class="s"></div></button>
-   <button type="button" data-ex="100,3,0"><b>100 người</b><small>3 quản trị</small><div class="t"></div><div class="m"></div><div class="s"></div></button>
-   <button type="button" data-ex="300,5,0"><b>300 người</b><small>5 quản trị</small><div class="t"></div><div class="m"></div><div class="s"></div></button>
-  </div>
-  <p class="gia-nho"><span id="ex-k">Tổng 6 tháng</span>. Chưa bật Dự án, Chi phí công tác, chưa tính phỏng vấn AI.</p>
-</div></section>
-
-<section class="sec"><div class="wrap">
   <h2>Đơn giá</h2>
   <div class="dong">
    <div class="card"><h3>Nhân viên</h3><p><b style="font-size:22px;color:var(--ink)">39.000đ</b>/người/tháng. 10 người đầu miễn phí. Tính người có phiếu lương HOẶC dùng app/web trong tháng, mỗi người tối đa 1 lần.</p></div>
@@ -323,11 +311,12 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 <section class="sec"><div class="wrap">
   <h2>Vì sao chọn Sapiones</h2>
   <div class="strong">
-   <div class="card"><h3>Miễn phí thật</h3><p>1 quản trị + 10 nhân viên, không giới hạn thời gian. Tự tạo workspace trong vài phút, không cần hợp đồng.</p></div>
-   <div class="card"><h3>Mỗi người tối đa 117.000đ/tháng</h3><p>Nhân viên 39.000đ; dùng thêm Dự án, Chi phí công tác thì cộng từng phần, tối đa 117.000đ/người/tháng. Đã có phiếu lương thì dùng app không mất thêm.</p></div>
-   <div class="card"><h3>Mua thêm từng phần, chỉ tính người dùng</h3><p>Mỗi phần 39.000đ/người/tháng, chỉ tính người thật sự dùng. Đặt phòng, đặt xe, yêu cầu nội bộ, ma trận duyệt có sẵn.</p></div>
-   <div class="card"><h3>AI trả theo ứng viên</h3><p>Phỏng vấn AI tính theo từng ứng viên, credit không hết hạn.</p></div>
-   <div class="card" style="grid-column:1/-1"><h3>Nghiệp vụ Việt Nam</h3><p>Tờ khai thuế 05/KK, BHXH D02-LT, nghỉ việc theo Bộ luật Lao động 2019, an toàn vệ sinh lao động nhóm 1–6, lương sản phẩm và lương khoán.</p></div>
+   <div class="card"><h3>Miễn phí thật</h3><p>1 quản trị và 10 nhân viên, không giới hạn thời gian. Tự tạo workspace trong vài phút, không cần hợp đồng.</p></div>
+   <div class="card"><h3>Trả theo người thật sự dùng</h3><p>Chỉ tính người có phiếu lương hoặc dùng app/web trong tháng. Công nhân chỉ nhận phiếu lương tính như nhân viên. Đã có phiếu lương thì dùng app không mất thêm.</p></div>
+   <div class="card"><h3>Mua thêm từng phần khi cần</h3><p>Dự án, Chi phí công tác: bật khi cần, chỉ tính người dùng. Đặt phòng, đặt xe, yêu cầu nội bộ, duyệt nhiều cấp có sẵn, không tính thêm.</p></div>
+   <div class="card"><h3>Đúng nghiệp vụ Việt Nam</h3><p>Lương gross–net, BHXH, BHYT, BHTN, thuế TNCN. Tờ khai 05/KK, D02-LT. Nghỉ việc theo Bộ luật Lao động 2019. An toàn vệ sinh lao động nhóm 1–6. Lương sản phẩm, lương khoán, máy chấm công.</p></div>
+   <div class="card"><h3>Tuyển dụng có AI</h3><p>Đăng tin lên tuyendung.sapiones.com. Phỏng vấn AI miễn phí 10 ứng viên đầu, sau đó trả theo ứng viên. Credit không hết hạn.</p></div>
+   <div class="card"><h3>App cho nhân viên</h3><p>Xem phiếu lương, chấm công, xin nghỉ ngay trên điện thoại. Có trên App Store và Google Play.</p></div>
   </div>
 </div></section>
 
@@ -360,7 +349,7 @@ const f=n=>n.toLocaleString('vi-VN')+'đ';
 if(CN_ON)$('r-cn').hidden=false;
 let last={},KY=6;
 const mon=(ns,qt,da)=>Math.max(0,qt-1)*QT+Math.max(0,ns-qt-10)*NV+da*AD;
-function exs(){const y=KY===12;$('ex-k').textContent=y?'Tổng 1 năm (trả 10 tháng)':'Tổng 6 tháng';
+function exs(){if(!$('ex-k'))return;const y=KY===12;$('ex-k').textContent=y?'Tổng 1 năm (trả 10 tháng)':'Tổng 6 tháng';
   document.querySelectorAll('[data-ex]').forEach(b=>{const [ns,qt,da]=b.dataset.ex.split(',').map(Number),m=mon(ns,qt,da);
    b.querySelector('.t').textContent=f(y?10*m:6*m);b.querySelector('.m').textContent=m?f(m)+'/tháng':'Miễn phí';
    b.querySelector('.s').textContent=y&&m?'Tiết kiệm '+f(2*m):''})}
