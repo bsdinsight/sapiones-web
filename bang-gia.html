@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bảng giá Sapiones: miễn phí 1 quản trị + 10 nhân viên</title>
+<title>Bảng giá Sapiones: tính ngay chi phí 6 tháng cho công ty bạn</title>
 <link rel="canonical" href="https://sapiones.com/bang-gia">
-<meta name="description" content="Bảng giá phần mềm nhân sự Sapiones: miễn phí 1 người quản trị và 10 nhân viên, đủ phân hệ trừ Dự án. Mỗi nhân viên tính tối đa 1 USD/tháng. Phỏng vấn AI 53.000 đ/ứng viên, tặng 10 ứng viên.">
-<meta property="og:title" content="Bảng giá Sapiones: miễn phí 1 quản trị + 10 nhân viên">
-<meta property="og:description" content="Bảng giá phần mềm nhân sự Sapiones: miễn phí 1 người quản trị và 10 nhân viên, đủ phân hệ trừ Dự án. Mỗi nhân viên tính tối đa 1 USD/tháng. Phỏng vấn AI 53.000 đ/ứng viên, tặng 10 ứng viên.">
+<meta name="description" content="Tính ngay chi phí phần mềm nhân sự Sapiones theo số người của công ty bạn. Miễn phí 1 quản trị + 10 nhân viên. Nhân viên 26.500đ/tháng, quản trị 662.500đ/tháng. Kỳ mua 6 tháng, không thuế GTGT.">
+<meta property="og:title" content="Bảng giá Sapiones: tính ngay chi phí 6 tháng cho công ty bạn">
+<meta property="og:description" content="Tính ngay chi phí phần mềm nhân sự Sapiones theo số người của công ty bạn. Miễn phí 1 quản trị + 10 nhân viên. Nhân viên 26.500đ/tháng, quản trị 662.500đ/tháng. Kỳ mua 6 tháng, không thuế GTGT.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sapiones.com/bang-gia">
 <meta property="og:image" content="https://sapiones.com/img/og/bang-gia.jpg">
@@ -174,8 +174,74 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 .nav-links a,.nav-cta .btn{white-space:nowrap}
 @media(max-width:1100px){.nav-links{gap:12px}}
 @media(max-width:995px){.nav-links{display:none}}
+
+/* ---- bộ tính giá ---- */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+.inp{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0;padding-top:4px}
+.row .lab b{display:block;font-size:16px}
+.row .lab small{display:block;color:var(--slate);font-size:13.5px;margin-top:3px;max-width:360px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
+.step button{width:40px;height:42px;border:0;background:var(--soft);font-size:20px;font-weight:700;color:var(--indigo);cursor:pointer}
+.step button:hover{background:#EEF2FF}
+.step input{width:72px;height:42px;border:0;text-align:center;font:700 17px Inter,sans-serif;color:var(--ink);-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{-webkit-appearance:none}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--slate);margin-top:8px;cursor:pointer}
+.sw input{width:18px;height:18px;accent-color:#4F46E5}
+.row.off .step{opacity:.4;pointer-events:none}
+.soon{display:inline-block;font-size:12px;font-weight:700;color:#B45309;background:#FEF3C7;border-radius:8px;padding:3px 8px;margin-left:6px}
+.res{background:var(--grad);color:#fff;border-radius:22px;padding:30px;box-shadow:0 24px 50px -20px rgba(79,70,229,.55);position:sticky;top:90px}
+.res .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.res .big{font-size:46px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-top:6px}
+.res .sub{font-size:16px;opacity:.95;margin-top:8px}
+.res table{width:100%;border-collapse:collapse;margin-top:20px;background:rgba(255,255,255,.12);border-radius:14px;overflow:hidden;font-size:14.5px}
+.res td,.res th{padding:9px 12px;text-align:left}
+.res th{font-size:12px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.04em}
+.res td.n,.res th.n{text-align:right;white-space:nowrap}
+.res tr+tr td{border-top:1px solid rgba(255,255,255,.18)}
+.res tr.sum td{font-weight:800;border-top:2px solid rgba(255,255,255,.4)}
+.res .ai{margin-top:14px;background:rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.res .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.res .btn-primary{background:#fff;color:var(--indigo)}
+.res .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.res .note{font-size:12.5px;opacity:.85;margin-top:12px}
+.ex{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+@media(max-width:900px){.ex{grid-template-columns:1fr 1fr}}
+.ex button{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:.2s}
+.ex button:hover{border-color:var(--indigo);box-shadow:var(--shadow)}
+.ex b{display:block;font-size:17px}
+.ex small{display:block;color:var(--slate);font-size:13px;margin-top:2px}
+.ex .t{font-size:22px;font-weight:850;margin-top:10px;color:var(--indigo)}
+.ex .m{font-size:13px;color:var(--slate)}
+.gia-nho{font-size:13px;color:var(--slate);margin-top:12px}
+.dong{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+@media(max-width:900px){.dong{grid-template-columns:1fr}}
+.strong{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+@media(max-width:800px){.strong{grid-template-columns:1fr}}
+.ent{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.ent p{color:var(--slate);max-width:720px;margin-top:6px}
+dialog.q{border:0;border-radius:20px;padding:0;max-width:520px;width:92%;box-shadow:0 30px 80px -20px rgba(15,23,42,.45)}
+dialog.q::backdrop{background:rgba(15,23,42,.45)}
+dialog.q form{padding:26px;display:grid;gap:12px}
+dialog.q h3{font-size:20px;font-weight:800}
+dialog.q label{font-size:13.5px;font-weight:600;color:var(--slate);display:grid;gap:5px}
+dialog.q input,dialog.q textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px Inter,sans-serif}
+dialog.q .act{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+dialog.q .pv{font-size:12.5px;color:var(--slate)}
+#pdf{display:none}
+@media print{
+ body>*:not(#pdf){display:none!important}
+ #pdf{display:block;font:13px/1.5 Inter,sans-serif;color:#0F172A;padding:10mm}
+ #pdf h1{font-size:22px;margin-bottom:4px}
+ #pdf table{width:100%;border-collapse:collapse;margin:12px 0}
+ #pdf td,#pdf th{border:1px solid #CBD5E1;padding:6px 8px;text-align:left}
+ #pdf td.n,#pdf th.n{text-align:right}
+ #pdf .tot{font-size:20px;font-weight:800;margin-top:8px}
+}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gói miễn phí có giới hạn thời gian không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Gói miễn phí dùng lâu dài cho 1 người quản trị và 10 nhân viên, đủ các phân hệ trừ Dự án."}}, {"@type": "Question", "name": "Nhân viên được tính thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi nhân viên tính tối đa 1 USD mỗi tháng. Trong tháng, nhân viên có phiếu lương hoặc có dùng app, web thì tính một lần. Đã có phiếu lương thì dùng app không mất thêm tiền."}}, {"@type": "Question", "name": "Xưởng có nhiều công nhân không dùng app thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Nhân viên có phiếu lương trên Sapiones trong tháng vẫn được tính, dù không mở app. Mỗi người vẫn chỉ tính một lần."}}, {"@type": "Question", "name": "Phỏng vấn AI tính tiền ra sao?", "acceptedAnswer": {"@type": "Answer", "text": "53.000 đ cho mỗi ứng viên. Mỗi công ty được tặng 10 ứng viên một lần. Từ ứng viên thứ 11 trừ vào credit AI mua trước theo gói 500.000 đ hoặc 1.000.000 đ. Credit không hết hạn."}}, {"@type": "Question", "name": "Bản Sapiones trên Odoo Apps có gì?", "acceptedAnswer": {"@type": "Answer", "text": "Bản trên Odoo Apps chỉ có phần miễn phí: tuyển dụng, đăng tin lên sàn tuyển dụng, hồ sơ nhân sự Việt Nam, chứng chỉ nhân viên. Lương, chấm công, tổ chức, đánh giá và Dự án chỉ có trên bản dùng trực tuyến tại sapiones.com."}}, {"@type": "Question", "name": "Giá đã gồm thuế chưa?", "acceptedAnswer": {"@type": "Answer", "text": "Giá dịch vụ Sapiones không chịu thuế GTGT."}}, {"@type": "Question", "name": "Chậm thanh toán thì dữ liệu có mất không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Quá hạn 14 ngày, workspace chỉ tạm dừng thao tác mới; dữ liệu vẫn còn, vẫn xem và xuất được."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Đếm nhân viên thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi tháng, một người được tính khi có phiếu lương trong tháng HOẶC có dùng app/web trong tháng. Mỗi người chỉ tính một lần, dù có cả hai."}}, {"@type": "Question", "name": "Công nhân không dùng app có tính không?", "acceptedAnswer": {"@type": "Answer", "text": "Có phiếu lương trong tháng thì tính 26.500đ. Đã có phiếu lương thì dùng thêm app không mất thêm tiền."}}, {"@type": "Question", "name": "Vượt 10 người thì 10 người đầu có còn miễn phí?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Phần miễn phí (1 quản trị và 10 nhân viên) luôn được trừ, kể cả khi công ty vượt mức đó."}}, {"@type": "Question", "name": "Ai là người quản trị?", "acceptedAnswer": {"@type": "Answer", "text": "Người có quyền cài đặt hệ thống, quản lý nhân sự và xem lương toàn công ty. Người quản trị đầu tiên miễn phí."}}, {"@type": "Question", "name": "Phỏng vấn AI tính khi nào?", "acceptedAnswer": {"@type": "Answer", "text": "Tính 53.000đ cho mỗi ứng viên được AI phỏng vấn. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn."}}, {"@type": "Question", "name": "Hết kỳ 6 tháng thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Gia hạn kỳ 6 tháng tiếp theo, tính theo số người thực tế. Kỳ mua 6 tháng, không giảm giá."}}, {"@type": "Question", "name": "Giá đã gồm thuế chưa?", "acceptedAnswer": {"@type": "Answer", "text": "Giá không chịu thuế GTGT. Giá tính bằng đồng theo tỷ giá cố định 26.500đ/USD."}}, {"@type": "Question", "name": "Dữ liệu ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi công ty có một cơ sở dữ liệu riêng, không dùng chung với công ty khác. Xem thêm trang Quyền riêng tư."}}]}</script>
 </head>
 <body>
 <nav><div class="wrap nav">
@@ -183,89 +249,162 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
   <div class="nav-links"><a href="/#features">Tính năng</a><a href="/#mfg">Chuyên ngành</a><a href="/bang-gia">Bảng giá</a><a href="/huong-dan/">Hướng dẫn</a><a href="/blog/">Blog</a><a href="https://tuyendung.sapiones.com" target=_blank rel=noopener>Tuyển dụng</a></div>
   <div class="nav-cta"><a class="btn btn-ghost" href="https://demo.sapiones.com" target="_blank" rel="noopener">Demo Login</a><a class="btn btn-primary" href="/dang-ky">Dùng thử miễn phí</a></div>
 </div></nav>
+
 <header class="ph"><div class="wrap">
   <div class="crumb"><a href="/">Sapiones</a> › Bảng giá</div>
-  <h1>Bắt đầu <span class="g">miễn phí</span>, trả theo người dùng khi doanh nghiệp lớn lên</h1>
-  <p class="lead">Gói miễn phí gồm 1 người quản trị và 10 nhân viên, đủ các phân hệ trừ Dự án, không giới hạn thời gian. Mỗi nhân viên tính tối đa 1 USD mỗi tháng.</p>
-  <div class="cta"><a class="btn btn-primary" href="/dang-ky">Dùng thử miễn phí</a>
-  <a class="btn btn-ghost" href="https://demo.sapiones.com" target="_blank" rel="noopener">Xem trên bản demo</a></div>
+  <h1>Tính ngay <span class="g">chi phí 6 tháng</span> cho công ty bạn</h1>
+  <p class="lead">Miễn phí 1 người quản trị và 10 nhân viên, không giới hạn thời gian. Vượt mức đó, mỗi nhân viên chỉ 26.500đ/tháng. Nhập số người của công ty bạn để thấy tổng tiền.</p>
 </div></header>
 
-<section class="sec" style="border-top:0;padding-top:20px"><div class="wrap">
-  <div class="tiers">
-    <div class="tier"><h3>Miễn phí</h3>
-      <div class="price-big">0 đ</div><div class="price">Không giới hạn thời gian</div>
-      <ul><li><b>1 người quản trị</b></li>
-      <li><b>10 nhân viên</b></li>
-      <li>Đủ các phân hệ: hồ sơ, chấm công, nghỉ phép, tính lương, tuyển dụng, KPI, đào tạo, tri thức. Chưa gồm Dự án</li>
-      <li>Tặng 10 ứng viên phỏng vấn AI</li>
-      <li>Không cần thẻ thanh toán</li></ul>
-      <a class="btn btn-ghost" href="/dang-ky">Tạo workspace miễn phí</a></div>
-    <div class="tier hot"><span class="tag">Khi doanh nghiệp lớn lên</span><h3>Trả theo người dùng</h3>
-      <div class="price">Không chịu thuế GTGT</div>
-      <ul><li>Nhân viên: <b>tối đa 1 USD</b>/người/tháng</li>
-      <li>Người quản trị thêm: <b>Liên hệ</b></li>
-      <li>Phân hệ Dự án (mua thêm): <b>Liên hệ</b></li>
-      <li>Chuyển khoản theo bản kê có mã VietQR</li></ul>
-      <a class="btn btn-primary" href="/dang-ky">Bắt đầu miễn phí</a></div>
-    <div class="tier"><h3>Doanh nghiệp lớn</h3>
-      <div class="price-big" style="font-size:26px">Liên hệ</div><div class="price">Nhiều pháp nhân · triển khai riêng</div>
-      <ul><li>Toàn bộ tính năng của gói trả theo người dùng</li>
-      <li>Nhiều pháp nhân, cơ cấu nhiều cấp</li>
-      <li>Chuyển dữ liệu từ hệ thống cũ</li>
-      <li>Triển khai trên hạ tầng riêng</li>
-      <li>Hỗ trợ theo cam kết dịch vụ</li></ul>
-      <a class="btn btn-ghost" href="https://bsdinsight.com/contact" target="_blank" rel="noopener">Liên hệ BSD</a></div>
+<section class="sec" style="border-top:0;padding-top:16px" id="tinh"><div class="wrap">
+ <div class="calc">
+  <div class="inp">
+   <div class="row"><div class="lab"><b>Tổng số nhân sự</b><small>Tất cả người có phiếu lương hoặc dùng app/web trong tháng.</small></div>
+    <div class="step"><button type="button" data-d="-1" data-f="ns">−</button><input id="ns" type="number" min="0" value="50" inputmode="numeric"><button type="button" data-d="1" data-f="ns">+</button></div></div>
+   <div class="row"><div class="lab"><b>Trong đó, người quản trị nhân sự</b><small>Người có quyền cài đặt, quản lý nhân sự, xem lương toàn công ty.</small></div>
+    <div class="step"><button type="button" data-d="-1" data-f="qt">−</button><input id="qt" type="number" min="1" value="3" inputmode="numeric"><button type="button" data-d="1" data-f="qt">+</button></div></div>
+   <div class="row" id="r-da"><div class="lab"><b>Mua thêm Dự án</b><small>Số người tạo hoặc sửa dự án, công việc trong tháng. 26.500đ/người/tháng.</small>
+     <label class="sw"><input type="checkbox" id="da-on" checked> Bật</label></div>
+    <div class="step"><button type="button" data-d="-1" data-f="da">−</button><input id="da" type="number" min="0" value="20" inputmode="numeric"><button type="button" data-d="1" data-f="da">+</button></div></div>
+   <div class="row off" id="r-cp"><div class="lab"><b>Mua thêm Chi phí công tác</b><small>Kế hoạch công tác có định mức, tạm ứng, quyết toán. 26.500đ/người/tháng.</small>
+     <label class="sw"><input type="checkbox" id="cp-on"> Bật</label></div>
+    <div class="step"><button type="button" data-d="-1" data-f="cp">−</button><input id="cp" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="cp">+</button></div></div>
+   <div class="row"><div class="lab"><b>Mua hàng / Sourcing</b> <span class="soon">Sắp có</span><small>Chưa tính vào giá. <a href="#" id="quan-tam" style="color:var(--indigo);font-weight:600">Đăng ký quan tâm</a></small></div></div>
+   <div class="row"><div class="lab"><b>Số ứng viên phỏng vấn AI dự kiến</b><small>53.000đ/ứng viên. 10 ứng viên đầu miễn phí. Tính riêng bằng credit trả trước.</small></div>
+    <div class="step"><button type="button" data-d="-1" data-f="ai">−</button><input id="ai" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="ai">+</button></div></div>
+  </div>
+
+  <div class="res" aria-live="polite">
+   <div class="k">Tổng 6 tháng</div>
+   <div class="big" id="o-6">0đ</div>
+   <div class="sub">Mỗi tháng <b id="o-m">0đ</b> · Quy ra năm <b id="o-y">0đ</b></div>
+   <table><thead><tr><th>Phần</th><th class="n">Số người</th><th class="n">Miễn phí</th><th class="n">Tính</th><th class="n">Mỗi tháng</th></tr></thead>
+    <tbody id="o-t"></tbody></table>
+   <div class="ai" id="o-ai" hidden></div>
+   <div class="btns"><a class="btn btn-primary" href="/dang-ky">Tạo workspace miễn phí</a><button type="button" class="btn btn-ghost" id="mo-bg">Nhận báo giá PDF</button></div>
+   <div class="note">Giá không chịu thuế GTGT, tỷ giá cố định 26.500đ/USD. Kỳ mua 6 tháng, không giảm giá.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Ví dụ theo quy mô</h2>
+  <p style="color:var(--slate);margin-top:8px">Bấm một ví dụ để nạp số vào bộ tính.</p>
+  <div class="ex">
+   <button type="button" data-ex="10,1,0"><b>10 người</b><small>1 quản trị</small><div class="t">0đ</div><div class="m">Miễn phí</div></button>
+   <button type="button" data-ex="50,3,20"><b>50 người</b><small>3 quản trị · 20 dùng Dự án</small><div class="t">17.013.000đ</div><div class="m">2.835.500đ/tháng</div></button>
+   <button type="button" data-ex="100,3,40"><b>100 người</b><small>3 quản trị · 40 dùng Dự án</small><div class="t">28.143.000đ</div><div class="m">4.690.500đ/tháng</div></button>
+   <button type="button" data-ex="300,5,120"><b>300 người</b><small>5 quản trị · 120 dùng Dự án</small><div class="t">80.295.000đ</div><div class="m">13.382.500đ/tháng</div></button>
+  </div>
+  <p class="gia-nho">Tổng 6 tháng. Giả định 40% nhân sự dùng Dự án, không dùng Chi phí công tác, chưa tính phỏng vấn AI.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Đơn giá</h2>
+  <div class="dong">
+   <div class="card"><h3>Nhân viên</h3><p><b style="font-size:22px;color:var(--ink)">26.500đ</b>/người/tháng (1 USD). 10 người đầu miễn phí. Tính người có phiếu lương HOẶC dùng app/web trong tháng, mỗi người tối đa 1 lần.</p></div>
+   <div class="card"><h3>Người quản trị</h3><p><b style="font-size:22px;color:var(--ink)">662.500đ</b>/người/tháng (25 USD). Người quản trị đầu tiên miễn phí.</p></div>
+   <div class="card"><h3>Mua thêm</h3><p><b>Dự án</b> và <b>Chi phí công tác</b>: mỗi phần 26.500đ/người dùng/tháng, chỉ tính người thật sự dùng trong tháng. <b>Mua hàng / Sourcing</b>: sắp có.</p></div>
+   <div class="card"><h3>Phỏng vấn AI</h3><p><b style="font-size:22px;color:var(--ink)">53.000đ</b>/ứng viên. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn.</p></div>
+   <div class="card"><h3>Kỳ mua</h3><p>Mỗi kỳ 6 tháng, không giảm giá. Phần miễn phí luôn được trừ, kể cả khi vượt mức. Thanh toán bằng chuyển khoản VietQR.</p></div>
+   <div class="card"><h3>Thuế</h3><p>Giá không chịu thuế GTGT. Tính bằng đồng theo tỷ giá cố định 26.500đ/USD.</p></div>
   </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <h2>Ai được tính là người dùng?</h2>
-  <p class="sub">Sapiones tự đếm. Chủ doanh nghiệp xem được số đếm trong mục Gói dịch vụ.</p>
-  <table class="t">
-    <tr><th style="width:26%">Loại</th><th>Cách đếm</th><th class="n">Giá</th></tr>
-    <tr><td><b>Nhân viên</b></td><td>Trong tháng, nhân viên <b>có phiếu lương HOẶC có dùng app, web</b> thì tính <b>một lần</b>. Không tính chồng: đã có phiếu lương thì dùng app không mất thêm tiền. Trưởng bộ phận chỉ duyệt đơn, chấm KPI được tính như nhân viên.</td><td class="n">tối đa 1 USD/người/tháng</td></tr>
-    <tr><td><b>Người quản trị</b></td><td>Tài khoản có quyền quản trị: phòng nhân sự, kế toán lương. Tài khoản hỗ trợ của BSD không tính.</td><td class="n">Liên hệ</td></tr>
-    <tr><td><b>Dự án (mua thêm)</b></td><td>Người tạo hoặc sửa dự án trong tháng. Chỉ xem thì không tính.</td><td class="n">Liên hệ</td></tr>
-    <tr><td><b>Phỏng vấn AI</b></td><td>Mỗi ứng viên được AI phỏng vấn tính một lần. Mỗi công ty được tặng 10 ứng viên một lần, không làm mới hằng tháng.</td><td class="n">53.000 đ/ứng viên</td></tr>
-  </table>
-  <p class="note">Giá quy đổi sang VND theo tỷ giá cố định 26.500 đ/USD.</p>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2>Credit AI</h2>
-  <div class="prose">
-    <p>Sau 10 ứng viên được tặng, phỏng vấn AI trừ vào <b>credit AI mua trước</b>.</p>
-    <ul><li>Mua theo gói <b>500.000 đ</b> hoặc <b>1.000.000 đ</b>.</li>
-    <li>Credit <b>không hết hạn</b>.</li>
-    <li>Credit AI tách riêng, không nằm trên bản kê hằng tháng.</li></ul>
+  <h2>Vì sao chọn Sapiones</h2>
+  <div class="strong">
+   <div class="card"><h3>Miễn phí thật</h3><p>1 quản trị + 10 nhân viên, không giới hạn thời gian. Tự tạo workspace trong vài phút, không cần hợp đồng.</p></div>
+   <div class="card"><h3>Nhân viên tối đa 1 USD/tháng</h3><p>Công nhân chỉ nhận phiếu lương cũng chỉ 26.500đ. Đã có phiếu lương thì dùng app không mất thêm.</p></div>
+   <div class="card"><h3>Mua thêm từng phần, chỉ tính người dùng</h3><p>Mỗi phần vài USD, chỉ tính người thật sự dùng. Đặt phòng, đặt xe, yêu cầu nội bộ, ma trận duyệt có sẵn.</p></div>
+   <div class="card"><h3>AI trả theo ứng viên</h3><p>Phỏng vấn AI tính theo từng ứng viên, credit không hết hạn.</p></div>
+   <div class="card" style="grid-column:1/-1"><h3>Nghiệp vụ Việt Nam</h3><p>Tờ khai thuế 05/KK, BHXH D02-LT, nghỉ việc theo Bộ luật Lao động 2019, an toàn vệ sinh lao động nhóm 1–6, lương sản phẩm và lương khoán.</p></div>
   </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <h2>Sapiones trên Odoo Apps</h2>
-  <div class="prose">
-    <p>Doanh nghiệp đang dùng Odoo có thể cài ứng dụng <b>Sapiones</b> từ Odoo Apps. Bản này chỉ gồm <b>phần miễn phí</b>: tuyển dụng, đăng tin lên sàn tuyển dụng, hồ sơ nhân sự Việt Nam, chứng chỉ nhân viên. Phỏng vấn AI dùng credit như trên.</p>
-    <p><b>Lương, chấm công, tổ chức, đánh giá và Dự án chỉ có trên bản dùng trực tuyến tại sapiones.com.</b></p>
-  </div>
+  <div class="ent"><div><h2 style="font-size:24px">Doanh nghiệp lớn</h2>
+   <p>Tích hợp với hệ thống nhân sự toàn cầu của tập đoàn (Workday, SAP SuccessFactors…). Báo giá theo dự án, gồm bản quyền và triển khai.</p></div>
+   <a class="btn btn-primary" href="https://bsdinsight.com/contact" target="_blank" rel="noopener">Đặt lịch tư vấn</a></div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <h2>Thanh toán thế nào?</h2>
-  <ol class="steps">
-    <li><div><b>Nhận bản kê</b><span>Người quản trị thấy thông báo ngay trong Sapiones kèm nút "Xem bản kê": số người dùng, số tiền, hạn thanh toán.</span></div></li>
-    <li><div><b>Quét mã VietQR để chuyển khoản</b><span>Bản kê có sẵn mã VietQR với đúng số tiền và nội dung chuyển khoản. Giá không chịu thuế GTGT.</span></div></li>
-    <li><div><b>Quá hạn 14 ngày thì khoá mềm</b><span>Workspace tạm dừng thao tác mới cho tới khi thanh toán; dữ liệu vẫn còn nguyên, vẫn xem và xuất được.</span></div></li>
-  </ol>
-</div></section>
+<section class="sec"><div class="wrap"><h2>Câu hỏi thường gặp</h2><div class="faq"><details><summary>Đếm nhân viên thế nào?</summary><p>Mỗi tháng, một người được tính khi có phiếu lương trong tháng HOẶC có dùng app/web trong tháng. Mỗi người chỉ tính một lần, dù có cả hai.</p></details><details><summary>Công nhân không dùng app có tính không?</summary><p>Có phiếu lương trong tháng thì tính 26.500đ. Đã có phiếu lương thì dùng thêm app không mất thêm tiền.</p></details><details><summary>Vượt 10 người thì 10 người đầu có còn miễn phí?</summary><p>Có. Phần miễn phí (1 quản trị và 10 nhân viên) luôn được trừ, kể cả khi công ty vượt mức đó.</p></details><details><summary>Ai là người quản trị?</summary><p>Người có quyền cài đặt hệ thống, quản lý nhân sự và xem lương toàn công ty. Người quản trị đầu tiên miễn phí.</p></details><details><summary>Phỏng vấn AI tính khi nào?</summary><p>Tính 53.000đ cho mỗi ứng viên được AI phỏng vấn. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn.</p></details><details><summary>Hết kỳ 6 tháng thì sao?</summary><p>Gia hạn kỳ 6 tháng tiếp theo, tính theo số người thực tế. Kỳ mua 6 tháng, không giảm giá.</p></details><details><summary>Giá đã gồm thuế chưa?</summary><p>Giá không chịu thuế GTGT. Giá tính bằng đồng theo tỷ giá cố định 26.500đ/USD.</p></details><details><summary>Dữ liệu ở đâu?</summary><p>Mỗi công ty có một cơ sở dữ liệu riêng, không dùng chung với công ty khác. Xem thêm trang Quyền riêng tư.</p></details></div></div></section>
 
-<section class="sec"><div class="wrap"><h2>Câu hỏi thường gặp</h2><div class="faq"><details><summary>Gói miễn phí có giới hạn thời gian không?</summary><p>Không. Gói miễn phí dùng lâu dài cho 1 người quản trị và 10 nhân viên, đủ các phân hệ trừ Dự án.</p></details><details><summary>Nhân viên được tính thế nào?</summary><p>Mỗi nhân viên tính tối đa 1 USD mỗi tháng. Trong tháng, nhân viên có phiếu lương hoặc có dùng app, web thì tính một lần. Đã có phiếu lương thì dùng app không mất thêm tiền.</p></details><details><summary>Xưởng có nhiều công nhân không dùng app thì sao?</summary><p>Nhân viên có phiếu lương trên Sapiones trong tháng vẫn được tính, dù không mở app. Mỗi người vẫn chỉ tính một lần.</p></details><details><summary>Phỏng vấn AI tính tiền ra sao?</summary><p>53.000 đ cho mỗi ứng viên. Mỗi công ty được tặng 10 ứng viên một lần. Từ ứng viên thứ 11 trừ vào credit AI mua trước theo gói 500.000 đ hoặc 1.000.000 đ. Credit không hết hạn.</p></details><details><summary>Bản Sapiones trên Odoo Apps có gì?</summary><p>Bản trên Odoo Apps chỉ có phần miễn phí: tuyển dụng, đăng tin lên sàn tuyển dụng, hồ sơ nhân sự Việt Nam, chứng chỉ nhân viên. Lương, chấm công, tổ chức, đánh giá và Dự án chỉ có trên bản dùng trực tuyến tại sapiones.com.</p></details><details><summary>Giá đã gồm thuế chưa?</summary><p>Giá dịch vụ Sapiones không chịu thuế GTGT.</p></details><details><summary>Chậm thanh toán thì dữ liệu có mất không?</summary><p>Không. Quá hạn 14 ngày, workspace chỉ tạm dừng thao tác mới; dữ liệu vẫn còn, vẫn xem và xuất được.</p></details></div></div></section>
 <section class="pad"><div class="wrap"><div class="band">
-  <h2>Dùng thử Sapiones bằng dữ liệu thật</h2>
-  <p>Miễn phí cho 1 người quản trị và 10 nhân viên, không giới hạn thời gian.</p>
+  <h2>Bắt đầu miễn phí ngay hôm nay</h2>
+  <p>1 người quản trị và 10 nhân viên, không giới hạn thời gian.</p>
   <div class="cta"><a class="btn btn-primary" href="/dang-ky">Tạo workspace miễn phí</a>
-  <a class="btn btn-ghost" href="https://demo.sapiones.com" target="_blank" rel="noopener">Xem bản demo</a></div>
+  <a class="btn btn-ghost" href="https://demo.sapiones.com" target="_blank" rel="noopener">Xem trên bản demo</a></div>
 </div></div></section>
+
+<dialog class="q" id="bg"><form method="dialog" id="bg-f">
+  <h3>Nhận báo giá PDF</h3>
+  <p class="pv">Báo giá theo số bạn đang chọn. Trang tạo PDF ngay trên máy bạn; thông tin dưới đây chỉ in lên báo giá.</p>
+  <label>Họ tên<input name="ten" required autocomplete="name"></label>
+  <label>Công ty<input name="cty" required autocomplete="organization"></label>
+  <label>Email<input name="email" type="email" autocomplete="email"></label>
+  <label>Số điện thoại<input name="sdt" type="tel" autocomplete="tel"></label>
+  <label>Lời nhắn<textarea name="nhan" rows="3"></textarea></label>
+  <div class="act"><button type="button" class="btn btn-ghost" id="bg-huy">Huỷ</button><button class="btn btn-primary" value="ok">Tạo PDF</button></div>
+</form></dialog>
+<div id="pdf"></div>
+
+<script>
+(()=>{
+const QT=662500,NV=26500,AD=26500,AI=53000;
+const $=id=>document.getElementById(id);
+const v=id=>Math.max(0,parseInt($(id).value,10)||0);
+const f=n=>n.toLocaleString('vi-VN')+'đ';
+let last={};
+function calc(){
+  let ns=v('ns'),qt=Math.max(1,v('qt'));
+  if(qt>ns&&ns>0){qt=ns}
+  const daOn=$('da-on').checked,cpOn=$('cp-on').checked;
+  const da=daOn?v('da'):0,cp=cpOn?v('cp'):0,ai=v('ai');
+  $('r-da').classList.toggle('off',!daOn);$('r-cp').classList.toggle('off',!cpOn);
+  const qtT=Math.max(0,qt-1),nvN=Math.max(0,ns-qt),nvT=Math.max(0,nvN-10);
+  const rows=[['Quản trị',qt,Math.min(1,qt),qtT,qtT*QT],['Nhân viên',nvN,Math.min(10,nvN),nvT,nvT*NV],
+    ['Dự án',da,0,da,da*AD],['Chi phí công tác',cp,0,cp,cp*AD]];
+  const m=rows.reduce((a,r)=>a+r[4],0);
+  $('o-6').textContent=f(6*m);$('o-m').textContent=f(m);$('o-y').textContent=f(12*m);
+  $('o-t').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]||'–'}</td><td class="n">${r[3]}</td><td class="n">${f(r[4])}</td></tr>`).join('')
+    +`<tr class="sum"><td colspan="4">Cộng mỗi tháng</td><td class="n">${f(m)}</td></tr>`;
+  const aiT=Math.max(0,ai-10),aiM=aiT*AI,box=$('o-ai');
+  if(ai>0){box.hidden=false;
+    const goi=aiM===0?'Nằm trong 10 ứng viên miễn phí.':aiM<=500000?'Gợi ý: gói 500.000đ.':aiM<=1000000?'Gợi ý: gói 1.000.000đ.':`Gợi ý: ${Math.ceil(aiM/1000000)} gói 1.000.000đ.`;
+    box.innerHTML=`<b>Credit AI cần mua: ${f(aiM)}</b> (${ai} ứng viên, miễn phí 10, tính ${aiT}). Tính riêng, không cộng vào tổng 6 tháng. ${goi}`;
+  }else box.hidden=true;
+  last={ns,qt,da,cp,ai,rows,m,aiT,aiM};
+}
+document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const i=$(b.dataset.f);i.value=Math.max(+i.min||0,(parseInt(i.value,10)||0)+ +b.dataset.d);calc()});
+document.querySelectorAll('.inp input').forEach(i=>i.addEventListener('input',calc));
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const [ns,qt,da]=b.dataset.ex.split(',');
+  $('ns').value=ns;$('qt').value=qt;$('da').value=da;$('da-on').checked=+da>0;$('cp-on').checked=false;$('cp').value=0;$('ai').value=0;calc();
+  $('tinh').scrollIntoView({behavior:'smooth'})});
+const dlg=$('bg');
+$('mo-bg').onclick=()=>dlg.showModal();
+$('bg-huy').onclick=()=>dlg.close();
+$('quan-tam').onclick=e=>{e.preventDefault();dlg.showModal();$('bg-f').nhan.value='Tôi quan tâm phân hệ Mua hàng / Sourcing.'};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('bg-f').addEventListener('submit',e=>{
+  if(e.submitter&&e.submitter.value!=='ok')return;
+  const F=$('bg-f'),d=new Date(),L=last;
+  $('pdf').innerHTML=`<h1>Báo giá Sapiones</h1><div>Ngày ${d.toLocaleDateString('vi-VN')}</div>
+   <p><b>Gửi:</b> ${esc(F.ten.value)} — ${esc(F.cty.value)}${F.email.value?' · '+esc(F.email.value):''}${F.sdt.value?' · '+esc(F.sdt.value):''}</p>
+   ${F.nhan.value?`<p><b>Lời nhắn:</b> ${esc(F.nhan.value)}</p>`:''}
+   <table><tr><th>Phần</th><th class="n">Số người</th><th class="n">Miễn phí</th><th class="n">Tính</th><th class="n">Đơn giá/tháng</th><th class="n">Mỗi tháng</th></tr>
+   ${L.rows.map((r,i)=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]||'–'}</td><td class="n">${r[3]}</td><td class="n">${f(i?AD:QT)}</td><td class="n">${f(r[4])}</td></tr>`).join('')}
+   <tr><td colspan="5"><b>Cộng mỗi tháng</b></td><td class="n"><b>${f(L.m)}</b></td></tr></table>
+   <div class="tot">Tổng 6 tháng: ${f(6*L.m)}</div><div>Quy ra năm: ${f(12*L.m)}</div>
+   ${L.ai?`<p>Credit AI cần mua (tính riêng): ${f(L.aiM)} — ${L.ai} ứng viên, miễn phí 10.</p>`:''}
+   <p style="margin-top:14px;font-size:12px">Giá không chịu thuế GTGT, tỷ giá cố định 26.500đ/USD. Kỳ mua 6 tháng, không giảm giá. Miễn phí 1 quản trị + 10 nhân viên luôn được trừ. Gia hạn kỳ tiếp theo theo số người thực tế. Thanh toán chuyển khoản VietQR.</p>
+   <p style="font-size:12px">Sapiones — sản phẩm của BSD · sapiones.com</p>`;
+  setTimeout(()=>window.print(),50);
+});
+calc();
+})();
+</script>
+
 <footer><div class="wrap">
   <div class="foot">
     <a class="brand" href="/"><span class="mark">S</span>Sapiones</a>
