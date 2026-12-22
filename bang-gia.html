@@ -221,6 +221,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 .ex .t{font-size:22px;font-weight:850;margin-top:10px;color:var(--indigo)}
 .ex .m{font-size:13px;color:var(--slate)}
 .gia-nho{font-size:13px;color:var(--slate);margin-top:12px}
+.bac{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}.bac th,.bac td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}.bac .n{text-align:right}.bac th{color:var(--slate);font-weight:600}
 .dong{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
 @media(max-width:900px){.dong{grid-template-columns:1fr}}
 .strong{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
@@ -247,7 +248,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 }
 @media(max-width:600px){.ex{grid-template-columns:1fr}.res{padding:18px}.res th{font-size:10.5px;letter-spacing:0}.res td{font-size:12.5px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Đếm nhân viên thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi tháng, một người được tính khi có phiếu lương trong tháng HOẶC có dùng app/web trong tháng. Mỗi người chỉ tính một lần, dù có cả hai."}}, {"@type": "Question", "name": "Công nhân không dùng app có tính không?", "acceptedAnswer": {"@type": "Answer", "text": "Có phiếu lương trong tháng thì tính 79.000đ. Đã có phiếu lương thì dùng thêm app không mất thêm tiền."}}, {"@type": "Question", "name": "Vượt mức miễn phí thì tính thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị. Từ người thứ 11 hoặc từ quản trị thứ 2 thì tính phí cho tất cả mọi người, gồm cả quản trị."}}, {"@type": "Question", "name": "Ai là người quản trị?", "acceptedAnswer": {"@type": "Answer", "text": "Người có quyền cài đặt hệ thống, quản lý nhân sự và xem lương toàn công ty. Người quản trị đầu tiên miễn phí khi công ty còn trong mức 10 người."}}, {"@type": "Question", "name": "Phỏng vấn AI tính khi nào?", "acceptedAnswer": {"@type": "Answer", "text": "Tính 53.000đ cho mỗi ứng viên được AI phỏng vấn. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn."}}, {"@type": "Question", "name": "Hết kỳ thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Gia hạn kỳ tiếp theo (quý, 6 tháng hoặc 1 năm) theo số người thực tế. Kỳ 6 tháng giảm 5%. Kỳ 1 năm chỉ trả 10 tháng, tức được tặng 2 tháng. Ưu đãi kỳ áp cho phí quản trị và nhân viên; Dự án, Chi phí công tác tính theo người dùng thật từng tháng."}}, {"@type": "Question", "name": "Giá đã gồm thuế chưa?", "acceptedAnswer": {"@type": "Answer", "text": "Giá không chịu thuế GTGT, tính bằng đồng Việt Nam."}}, {"@type": "Question", "name": "Dữ liệu ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi công ty có một cơ sở dữ liệu riêng, không dùng chung với công ty khác. Xem thêm trang Quyền riêng tư."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Đếm nhân viên thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi tháng, một người được tính khi có phiếu lương trong tháng HOẶC có dùng app/web trong tháng. Mỗi người chỉ tính một lần: dùng app/web thì 79.000đ (đã gồm phiếu lương), chỉ có phiếu lương thì tính theo bậc, từ 39.000đ. Hệ thống tự đếm theo tháng."}}, {"@type": "Question", "name": "Công nhân không dùng app có tính không?", "acceptedAnswer": {"@type": "Answer", "text": "Có, với giá thấp hơn. Người có phiếu lương mà cả tháng không dùng app/web tính lũy tiến theo bậc: người thứ 1–200: 39.000đ; 201–500: 32.000đ; 501–1.000: 26.000đ; 1.001–3.000: 19.000đ; trên 3.000 người: liên hệ báo giá. Giá của bậc nào chỉ áp cho những người nằm trong bậc đó. Tháng nào người đó dùng app/web thì tính 79.000đ, đã gồm phiếu lương."}}, {"@type": "Question", "name": "Vượt mức miễn phí thì tính thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị. Từ người thứ 11 hoặc từ quản trị thứ 2 thì tính phí cho tất cả mọi người, gồm cả quản trị."}}, {"@type": "Question", "name": "Ai là người quản trị?", "acceptedAnswer": {"@type": "Answer", "text": "Người có quyền cài đặt hệ thống, quản lý nhân sự và xem lương toàn công ty. Người quản trị đầu tiên miễn phí khi công ty còn trong mức 10 người."}}, {"@type": "Question", "name": "Phỏng vấn AI tính khi nào?", "acceptedAnswer": {"@type": "Answer", "text": "Tính 53.000đ cho mỗi ứng viên được AI phỏng vấn. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn."}}, {"@type": "Question", "name": "Hết kỳ thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Gia hạn kỳ tiếp theo (quý, 6 tháng hoặc 1 năm) theo số người thực tế. Kỳ 6 tháng giảm 5%. Kỳ 1 năm chỉ trả 10 tháng, tức được tặng 2 tháng. Ưu đãi kỳ áp cho phí quản trị, nhân viên và phiếu lương; Dự án, Chi phí công tác tính theo người dùng thật từng tháng."}}, {"@type": "Question", "name": "Giá đã gồm thuế chưa?", "acceptedAnswer": {"@type": "Answer", "text": "Giá không chịu thuế GTGT, tính bằng đồng Việt Nam."}}, {"@type": "Question", "name": "Dữ liệu ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi công ty có một cơ sở dữ liệu riêng, không dùng chung với công ty khác. Xem thêm trang Quyền riêng tư."}}]}</script>
 </head>
 <body>
 <nav><div class="wrap nav">
@@ -269,7 +270,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
     <div class="step"><button type="button" data-d="-1" data-f="ns">−</button><input id="ns" type="number" min="0" value="11" inputmode="numeric"><button type="button" data-d="1" data-f="ns">+</button></div></div>
    <div class="row"><div class="lab"><b>Trong đó, người quản trị nhân sự</b><small>Người có quyền cài đặt, quản lý nhân sự, xem lương toàn công ty.</small></div>
     <div class="step"><button type="button" data-d="-1" data-f="qt">−</button><input id="qt" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-d="1" data-f="qt">+</button></div></div>
-   <div class="row" id="r-cn" hidden><div class="lab"><b>Trong đó, công nhân chỉ nhận phiếu lương</b><small>Người chỉ có phiếu lương, không dùng app/web.</small></div>
+   <div class="row" id="r-cn" hidden><div class="lab"><b>Trong đó, người chỉ nhận phiếu lương</b><small>Có phiếu lương nhưng cả tháng không dùng app/web. Tính theo bậc, từ 39.000đ.</small></div>
     <div class="step"><button type="button" data-d="-1" data-f="cn">−</button><input id="cn" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="cn">+</button></div></div>
    <div class="row" id="r-da"><div class="lab"><b>Mua thêm Dự án</b><small>Số người tạo hoặc sửa dự án, công việc trong tháng. 79.000đ/người/tháng.</small>
      <label class="sw"><input type="checkbox" id="da-on"> Bật</label></div>
@@ -292,7 +293,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
     <tbody id="o-t"></tbody></table>
    <div class="ai" id="o-ai" hidden></div>
    <div class="btns"><a class="btn btn-primary" href="/dang-ky">Tạo workspace miễn phí</a><button type="button" class="btn btn-ghost" id="mo-bg">Tải báo giá PDF</button></div>
-   <div class="note">Giá không chịu thuế GTGT. Kỳ mua theo quý (3 tháng), 6 tháng giảm 5%, hoặc 1 năm chỉ trả 10 tháng. Ưu đãi kỳ áp cho phí quản trị và nhân viên; Dự án, Chi phí công tác tính theo tháng.</div>
+   <div class="note">Giá không chịu thuế GTGT. Kỳ mua theo quý (3 tháng), 6 tháng giảm 5%, hoặc 1 năm chỉ trả 10 tháng. Ưu đãi kỳ áp cho phí quản trị, nhân viên và phiếu lương; Dự án, Chi phí công tác tính theo tháng.</div>
   </div>
  </div>
 </div></section>
@@ -300,11 +301,14 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 <section class="sec"><div class="wrap">
   <h2>Đơn giá</h2>
   <div class="dong">
-   <div class="card"><h3>Nhân viên</h3><p><b style="font-size:22px;color:var(--ink)">79.000đ</b>/người/tháng. Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị. Vượt mức thì tính phí cho tất cả mọi người. Tính người có phiếu lương HOẶC dùng app/web trong tháng, mỗi người tối đa 1 lần.</p></div>
+   <div class="card"><h3>Nhân viên dùng app/web</h3><p><b style="font-size:22px;color:var(--ink)">79.000đ</b>/người/tháng, đã gồm phiếu lương. Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị. Vượt mức thì tính phí cho tất cả mọi người. Mỗi người tính tối đa 1 lần mỗi tháng.</p></div>
+   <div class="card"><h3>Người chỉ nhận phiếu lương</h3><p>Có phiếu lương nhưng cả tháng không dùng app/web. Tính lũy tiến như thuế TNCN: giá của bậc nào chỉ áp cho những người nằm trong bậc đó.</p>
+    <table class="bac"><tr><th>Người thứ</th><th class="n">Đơn giá/người/tháng</th></tr><tr><td>1 – 200</td><td class="n">39.000đ</td></tr><tr><td>201 – 500</td><td class="n">32.000đ</td></tr><tr><td>501 – 1.000</td><td class="n">26.000đ</td></tr><tr><td>1.001 – 3.000</td><td class="n">19.000đ</td></tr><tr><td>Trên 3.000</td><td class="n">Liên hệ báo giá</td></tr></table>
+    <p style="margin-top:8px">Ví dụ 300 người: 200 × 39.000đ + 100 × 32.000đ = 11.000.000đ/tháng. Tháng nào người đó dùng app/web thì tính 79.000đ thay cho giá phiếu lương.</p></div>
    <div class="card"><h3>Người quản trị</h3><p><b style="font-size:22px;color:var(--ink)">1.399.000đ</b>/người/tháng. Miễn phí khi công ty có tối đa 10 người và 1 quản trị. Mỗi người quản trị chỉ tính một lần, không tính thêm phí nhân viên.</p></div>
    <div class="card"><h3>Mua thêm</h3><p><b>Dự án</b> 79.000đ, <b>Chi phí công tác</b> 59.000đ mỗi người dùng/tháng, chỉ tính người thật sự dùng trong tháng, kể cả khi phần nhân sự đang miễn phí. Một người dùng cả hai phần: 138.000đ/tháng. Hai phần này tính theo tháng, không áp ưu đãi kỳ. <b>Mua hàng / Sourcing</b>: sắp có.</p></div>
    <div class="card"><h3>Phỏng vấn AI</h3><p><b style="font-size:22px;color:var(--ink)">53.000đ</b>/ứng viên. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn.</p></div>
-   <div class="card"><h3>Kỳ mua</h3><p>Chọn kỳ theo quý (3 tháng), 6 tháng giảm 5%, hoặc 1 năm chỉ trả 10 tháng (tặng 2 tháng). Ưu đãi kỳ áp cho phí quản trị và nhân viên, trả trước đầu kỳ. Dự án và Chi phí công tác tính theo số người dùng thật từng tháng, không áp ưu đãi kỳ. Thanh toán bằng chuyển khoản VietQR.</p></div>
+   <div class="card"><h3>Kỳ mua</h3><p>Chọn kỳ theo quý (3 tháng), 6 tháng giảm 5%, hoặc 1 năm chỉ trả 10 tháng (tặng 2 tháng). Ưu đãi kỳ áp cho phí quản trị, nhân viên và phiếu lương, trả trước đầu kỳ. Dự án và Chi phí công tác tính theo số người dùng thật từng tháng, không áp ưu đãi kỳ. Thanh toán bằng chuyển khoản VietQR.</p></div>
    <div class="card"><h3>Thuế</h3><p>Giá không chịu thuế GTGT, tính bằng đồng Việt Nam.</p></div>
   </div>
 </div></section>
@@ -313,7 +317,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
   <h2>Vì sao chọn Sapiones</h2>
   <div class="strong">
    <div class="card"><h3>Miễn phí</h3><p>Tới 10 người, trong đó có 1 quản trị, không giới hạn thời gian. Tự tạo workspace trong vài phút, không cần hợp đồng.</p></div>
-   <div class="card"><h3>Trả theo người thật sự dùng</h3><p>Chỉ tính người có phiếu lương hoặc dùng app/web trong tháng. Công nhân chỉ nhận phiếu lương tính như nhân viên. Đã có phiếu lương thì dùng app không mất thêm.</p></div>
+   <div class="card"><h3>Trả theo người thật sự dùng</h3><p>Chỉ tính người có phiếu lương hoặc dùng app/web trong tháng. Người chỉ nhận phiếu lương tính theo bậc, từ 39.000đ xuống 19.000đ. Người dùng app/web tính 79.000đ, đã gồm phiếu lương.</p></div>
    <div class="card"><h3>Mua thêm từng phần khi cần</h3><p>Dự án, Chi phí công tác: bật khi cần, chỉ tính người dùng. Đặt phòng, đặt xe, yêu cầu nội bộ, duyệt nhiều cấp có sẵn, không tính thêm.</p></div>
    <div class="card"><h3>Đúng nghiệp vụ Việt Nam</h3><p>Lương gross–net, BHXH, BHYT, BHTN, thuế TNCN. Tờ khai 05/KK, D02-LT. Nghỉ việc theo Bộ luật Lao động 2019. An toàn vệ sinh lao động nhóm 1–6. Lương sản phẩm, lương khoán, máy chấm công.</p></div>
    <div class="card"><h3>Tuyển dụng có AI</h3><p>Đăng tin lên tuyendung.sapiones.com. Phỏng vấn AI miễn phí 10 ứng viên đầu, sau đó trả theo ứng viên. Credit không hết hạn.</p></div>
@@ -327,7 +331,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
    <a class="btn btn-primary" href="https://bsdinsight.com/contact" target="_blank" rel="noopener">Đặt lịch tư vấn</a></div>
 </div></section>
 
-<section class="sec"><div class="wrap"><h2>Câu hỏi thường gặp</h2><div class="faq"><details><summary>Đếm nhân viên thế nào?</summary><p>Mỗi tháng, một người được tính khi có phiếu lương trong tháng HOẶC có dùng app/web trong tháng. Mỗi người chỉ tính một lần, dù có cả hai.</p></details><details><summary>Công nhân không dùng app có tính không?</summary><p>Có phiếu lương trong tháng thì tính 79.000đ. Đã có phiếu lương thì dùng thêm app không mất thêm tiền.</p></details><details><summary>Vượt mức miễn phí thì tính thế nào?</summary><p>Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị. Từ người thứ 11 hoặc từ quản trị thứ 2 thì tính phí cho tất cả mọi người, gồm cả quản trị.</p></details><details><summary>Ai là người quản trị?</summary><p>Người có quyền cài đặt hệ thống, quản lý nhân sự và xem lương toàn công ty. Người quản trị đầu tiên miễn phí khi công ty còn trong mức 10 người.</p></details><details><summary>Phỏng vấn AI tính khi nào?</summary><p>Tính 53.000đ cho mỗi ứng viên được AI phỏng vấn. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn.</p></details><details><summary>Hết kỳ thì sao?</summary><p>Gia hạn kỳ tiếp theo (quý, 6 tháng hoặc 1 năm) theo số người thực tế. Kỳ 6 tháng giảm 5%. Kỳ 1 năm chỉ trả 10 tháng, tức được tặng 2 tháng. Ưu đãi kỳ áp cho phí quản trị và nhân viên; Dự án, Chi phí công tác tính theo người dùng thật từng tháng.</p></details><details><summary>Giá đã gồm thuế chưa?</summary><p>Giá không chịu thuế GTGT, tính bằng đồng Việt Nam.</p></details><details><summary>Dữ liệu ở đâu?</summary><p>Mỗi công ty có một cơ sở dữ liệu riêng, không dùng chung với công ty khác. Xem thêm trang Quyền riêng tư.</p></details></div></div></section>
+<section class="sec"><div class="wrap"><h2>Câu hỏi thường gặp</h2><div class="faq"><details><summary>Đếm nhân viên thế nào?</summary><p>Mỗi tháng, một người được tính khi có phiếu lương trong tháng HOẶC có dùng app/web trong tháng. Mỗi người chỉ tính một lần: dùng app/web thì 79.000đ (đã gồm phiếu lương), chỉ có phiếu lương thì tính theo bậc, từ 39.000đ. Hệ thống tự đếm theo tháng.</p></details><details><summary>Công nhân không dùng app có tính không?</summary><p>Có, với giá thấp hơn. Người có phiếu lương mà cả tháng không dùng app/web tính lũy tiến theo bậc: người thứ 1–200: 39.000đ; 201–500: 32.000đ; 501–1.000: 26.000đ; 1.001–3.000: 19.000đ; trên 3.000 người: liên hệ báo giá. Giá của bậc nào chỉ áp cho những người nằm trong bậc đó. Tháng nào người đó dùng app/web thì tính 79.000đ, đã gồm phiếu lương.</p></details><details><summary>Vượt mức miễn phí thì tính thế nào?</summary><p>Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị. Từ người thứ 11 hoặc từ quản trị thứ 2 thì tính phí cho tất cả mọi người, gồm cả quản trị.</p></details><details><summary>Ai là người quản trị?</summary><p>Người có quyền cài đặt hệ thống, quản lý nhân sự và xem lương toàn công ty. Người quản trị đầu tiên miễn phí khi công ty còn trong mức 10 người.</p></details><details><summary>Phỏng vấn AI tính khi nào?</summary><p>Tính 53.000đ cho mỗi ứng viên được AI phỏng vấn. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn.</p></details><details><summary>Hết kỳ thì sao?</summary><p>Gia hạn kỳ tiếp theo (quý, 6 tháng hoặc 1 năm) theo số người thực tế. Kỳ 6 tháng giảm 5%. Kỳ 1 năm chỉ trả 10 tháng, tức được tặng 2 tháng. Ưu đãi kỳ áp cho phí quản trị, nhân viên và phiếu lương; Dự án, Chi phí công tác tính theo người dùng thật từng tháng.</p></details><details><summary>Giá đã gồm thuế chưa?</summary><p>Giá không chịu thuế GTGT, tính bằng đồng Việt Nam.</p></details><details><summary>Dữ liệu ở đâu?</summary><p>Mỗi công ty có một cơ sở dữ liệu riêng, không dùng chung với công ty khác. Xem thêm trang Quyền riêng tư.</p></details></div></div></section>
 
 <section class="pad"><div class="wrap"><div class="band">
   <h2>Bắt đầu miễn phí ngay hôm nay</h2>
@@ -342,8 +346,9 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 <script>
 (()=>{
 const QT=1399000,NV=79000,AD=79000,CPG=59000,AI=53000;
-// Giá riêng cho người chỉ nhận phiếu lương: đặt PL và CN_ON=true để bật ô nhập.
-const PL=79000,CN_ON=false;
+// Người chỉ nhận phiếu lương: lũy tiến từng phần như thuế TNCN. Trên 3.000 người: Enterprise, liên hệ báo giá.
+const CN_ON=true,BAC=[[200,39000],[500,32000],[1000,26000],[3000,19000]],PL_MAX=3000;
+const plT=n=>{let s=0,p=0;for(const [c,g] of BAC){if(n>p)s+=(Math.min(n,c)-p)*g;p=c}return s};
 const $=id=>document.getElementById(id);
 const v=id=>Math.max(0,parseInt($(id).value,10)||0);
 const f=n=>n.toLocaleString('vi-VN')+'đ';
@@ -364,8 +369,9 @@ function calc(){
   // Trong mức miễn phí (tối đa 10 người gồm cả QT, tối đa 1 QT) = 0đ; vượt thì tính tất cả, không trừ suất miễn phí.
   const all=Math.max(0,ns-qt),cn=CN_ON?Math.min(v('cn'),all):0,nvN=all-cn,free=qt<=1&&ns<=10;
   const qtF=free?qt:0,nvF=free?nvN:0,cnF=free?cn:0,qtT=qt-qtF,nvT=nvN-nvF,cnT=cn-cnF;
-  const rows=[['Quản trị',qt,qtF,qtT,qtT*QT,QT],['Nhân viên',nvN,nvF,nvT,nvT*NV,NV]];
-  if(CN_ON)rows.push(['Công nhân chỉ nhận phiếu lương',cn,cnF,cnT,cnT*PL,PL]);
+  const rows=[['Quản trị',qt,qtF,qtT,qtT*QT,QT],['Nhân viên dùng app/web',nvN,nvF,nvT,nvT*NV,NV]];
+  const ent=cnT>PL_MAX;
+  if(CN_ON)rows.push(['Chỉ nhận phiếu lương',cn,cnF,cnT,ent?0:plT(cnT),'theo bậc']);
   rows.push(['Dự án',da,0,da,da*AD,AD],['Chi phí công tác',cp,0,cp,cp*CPG,CPG]);
   const m=rows.reduce((a,r)=>a+r[4],0);
   // Ưu đãi kỳ (6 tháng giảm 5%, 1 năm trả 10) chỉ áp phí quản trị + nhân viên; Dự án, Chi phí công tác tính theo tháng, không giảm.
@@ -376,15 +382,17 @@ function calc(){
   $('o-6').textContent=f(tot);
   $('o-save').hidden=!(KY!==3&&sv>0);$('o-save').textContent=y?'Tặng 2 tháng phí nhân sự: −'+f(sv)+' so với trả theo quý':'Giảm 5% phí nhân sự: −'+f(sv)+' so với trả theo quý';
   $('o-sub').innerHTML=!m?'<b>Miễn phí.</b> Thêm người để xem giá.':KY!==3&&h?`Quy ra mỗi tháng <b>${f(Math.round(tot/KY))}</b> · giá tháng thường ${f(m)}${d?`<br>Gồm phí nhân sự trả trước ${f(pre)}${mn}`:''}`:(h?`Mỗi tháng <b>${f(m)}</b> · <a href="#" class="to-y">Mua 1 năm: <b>${f(10*h+12*d)}</b>, tiết kiệm ${f(2*h)} →</a>`:`Mỗi tháng <b>${f(m)}</b>${d?' · phí nhân sự đang miễn phí; Dự án, Chi phí công tác tính theo người dùng thật từng tháng':''}`);
+  if(ent){$('o-6').textContent='Liên hệ báo giá';$('o-save').hidden=true;
+    $('o-sub').innerHTML=`Trên ${PL_MAX.toLocaleString('vi-VN')} người chỉ nhận phiếu lương: gói Enterprise. <a href="https://bsdinsight.com/contact" target="_blank" rel="noopener">Đặt lịch tư vấn →</a>`}
   exs();
-  $('o-t').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]||'–'}</td><td class="n">${r[3]}</td><td class="n">${f(r[4])}</td></tr>`).join('')
-    +`<tr class="sum"><td>Cộng mỗi tháng</td><td></td><td colspan="2"></td><td class="n">${f(m)}</td></tr>`;
+  $('o-t').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]||'–'}</td><td class="n">${r[3]}</td><td class="n">${ent&&r[5]==='theo bậc'?'Liên hệ':f(r[4])}</td></tr>`).join('')
+    +`<tr class="sum"><td>Cộng mỗi tháng</td><td></td><td colspan="2"></td><td class="n">${ent?'Liên hệ báo giá':f(m)}</td></tr>`;
   const aiT=Math.max(0,ai-10),aiM=aiT*AI,box=$('o-ai');
   if(ai>0){box.hidden=false;
     const goi=aiM===0?'Nằm trong 10 ứng viên miễn phí.':aiM<=500000?'Gợi ý: gói 500.000đ.':aiM<=1000000?'Gợi ý: gói 1.000.000đ.':`Gợi ý: ${Math.ceil(aiM/1000000)} gói 1.000.000đ.`;
     box.innerHTML=`<b>Credit AI cần mua: ${f(aiM)}</b> (${ai} ứng viên, miễn phí 10, tính ${aiT}). Tính riêng, không cộng vào tổng của kỳ. ${goi}`;
   }else box.hidden=true;
-  last={ns,qt,da,cp,ai,rows,m,d,h,pre,tot,sv,aiT,aiM};
+  last={ns,qt,da,cp,ai,rows,m,d,h,pre,tot,sv,aiT,aiM,ent,cnT};
 }
 $('o-sub').addEventListener('click',e=>{const a=e.target.closest('.to-y');if(!a)return;e.preventDefault();document.querySelector('[data-ky="12"]').click()});
 document.querySelectorAll('.ky button').forEach(b=>b.onclick=()=>{KY=+b.dataset.ky;document.querySelectorAll('.ky button').forEach(x=>x.classList.toggle('on',x===b));calc()});
@@ -398,15 +406,16 @@ $('mo-bg').addEventListener('click',()=>{
   const d=new Date(),L=last;
   $('pdf').innerHTML=`<h1>Báo giá Sapiones</h1><div>Ngày ${d.toLocaleDateString('vi-VN')}</div>
    <table><tr><th>Phần</th><th class="n">Số người</th><th class="n">Miễn phí</th><th class="n">Tính</th><th class="n">Đơn giá/tháng</th><th class="n">Mỗi tháng</th></tr>
-   ${L.rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]||'–'}</td><td class="n">${r[3]}</td><td class="n">${f(r[5])}</td><td class="n">${f(r[4])}</td></tr>`).join('')}
-   <tr><td colspan="5"><b>Cộng mỗi tháng</b></td><td class="n"><b>${f(L.m)}</b></td></tr></table>
-   <div class="tot">${KL[KY]}: ${f(L.tot)}</div>
-   <div>Phí quản trị và nhân viên trả trước cho kỳ: ${f(L.pre)}${KY===12?' (1 năm trả 10 tháng)':''}</div>
+   ${L.rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]||'–'}</td><td class="n">${r[3]}</td><td class="n">${typeof r[5]==='number'?f(r[5]):r[5]}</td><td class="n">${L.ent&&r[5]==='theo bậc'?'Liên hệ':f(r[4])}</td></tr>`).join('')}
+   <tr><td colspan="5"><b>Cộng mỗi tháng</b></td><td class="n"><b>${L.ent?'Liên hệ báo giá':f(L.m)}</b></td></tr></table>
+   ${L.ent?`<div class="tot">${KL[KY]}: Liên hệ báo giá (gói Enterprise, trên 3.000 người chỉ nhận phiếu lương)</div>`:`<div class="tot">${KL[KY]}: ${f(L.tot)}</div>`}
+   ${L.cnT&&!L.ent?`<div>Phiếu lương ${L.cnT} người, lũy tiến: 1–200: 39.000đ; 201–500: 32.000đ; 501–1.000: 26.000đ; 1.001–3.000: 19.000đ. Giá bậc nào chỉ áp cho người nằm trong bậc đó.</div>`:''}
+   <div>Phí quản trị, nhân viên và phiếu lương trả trước cho kỳ: ${f(L.pre)}${KY===12?' (1 năm trả 10 tháng)':''}</div>
    ${L.sv?`<div><b>${KY===12?'Tặng 2 tháng phí nhân sự':'Giảm 5% phí nhân sự'}: −${f(L.sv)}</b> so với trả theo quý</div>`:''}<div></div>
    ${L.d?`<div>Dự án, Chi phí công tác: ${f(L.d)}/tháng × ${KY} tháng = ${f(KY*L.d)}, tính theo người dùng thật từng tháng, không áp ưu đãi kỳ.</div>`:''}
    ${KY===3&&L.h?`<div>Mua 1 năm: ${f(10*L.h+12*L.d)}, tiết kiệm ${f(2*L.h)}</div>`:''}
    ${L.ai?`<p>Credit AI cần mua (tính riêng): ${f(L.aiM)} — ${L.ai} ứng viên, miễn phí 10.</p>`:''}
-   <p style="margin-top:14px;font-size:12px">Giá không chịu thuế GTGT. Kỳ mua theo quý (3 tháng), 6 tháng giảm 5%, hoặc 1 năm chỉ trả 10 tháng; ưu đãi kỳ áp cho phí quản trị và nhân viên. Dự án, Chi phí công tác tính theo người dùng thật từng tháng. Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị. Vượt mức thì tính phí cho tất cả mọi người. Gia hạn kỳ tiếp theo theo số người thực tế. Thanh toán chuyển khoản VietQR.</p>
+   <p style="margin-top:14px;font-size:12px">Giá không chịu thuế GTGT. Kỳ mua theo quý (3 tháng), 6 tháng giảm 5%, hoặc 1 năm chỉ trả 10 tháng; ưu đãi kỳ áp cho phí quản trị, nhân viên và phiếu lương. Dự án, Chi phí công tác tính theo người dùng thật từng tháng. Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị. Vượt mức thì tính phí cho tất cả mọi người. Gia hạn kỳ tiếp theo theo số người thực tế. Thanh toán chuyển khoản VietQR.</p>
    <p style="font-size:12px">Sapiones — sản phẩm của BSD · sapiones.com</p>`;
   setTimeout(()=>window.print(),50);
 });
