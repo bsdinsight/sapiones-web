@@ -186,12 +186,29 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 .shots{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 4px}
 .shots figure{width:230px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
 .shots img{display:block;width:100%;height:auto}
+.shots.wide figure{width:100%;border-radius:12px}
 .shots figcaption{font-size:13px;color:var(--slate);padding:8px 10px;border-top:1px solid var(--line);background:var(--soft)}
 .soon{margin-top:46px;border:2px dashed #C7D2FE;background:#F5F7FF;border-radius:18px;padding:22px 26px}
 .soon p:first-child{margin-top:0}
-.toc{margin:24px 0 6px;padding:18px 22px;background:var(--soft);border:1px solid var(--line);border-radius:14px;font-size:15.5px}
-.toc ol{margin:8px 0 0 22px;display:grid;gap:4px;grid-template-columns:repeat(2,1fr)}
-@media(max-width:700px){.toc ol{grid-template-columns:1fr}.shots figure{width:46%}}
+/* mục lục: cột phải bám theo khi cuộn; màn hẹp thì thu gọn ở đầu bài */
+.docgrid{max-width:1140px;margin:0 auto;padding:10px 24px 70px;display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:0 48px;align-items:start}
+.ph h1{max-width:none}
+.docgrid .doc{max-width:none;margin:0;padding:0;grid-column:1;grid-row:1}
+.docgrid .doc>p:first-child{margin-top:0}
+.docgrid .doc h2{scroll-margin-top:84px}
+.toc{grid-column:2;grid-row:1;position:sticky;top:92px;max-height:calc(100vh - 116px);overflow-y:auto;font-size:14.5px;line-height:1.4}
+.toc summary{font-weight:700;color:var(--ink);list-style:none;pointer-events:none;padding-left:14px}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;border-left:2px solid var(--line)}
+.toc a{display:block;padding:5px 0 5px 12px;margin-left:-2px;border-left:2px solid transparent;color:var(--slate)}
+.toc a.on{color:var(--indigo);border-left-color:var(--indigo);font-weight:600}
+@media(max-width:960px){
+.docgrid{grid-template-columns:minmax(0,1fr)}
+.docgrid .doc{grid-row:2}
+.toc{grid-column:1;position:static;max-height:none;margin-bottom:20px;padding:12px 16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:15.5px}
+.toc summary{pointer-events:auto;cursor:pointer;padding-left:0}
+.toc summary::after{content:"▾";float:right;color:var(--slate)}.toc details[open] summary::after{content:"▴"}}
+@media(max-width:700px){.shots figure{width:46%}.shots.wide figure{width:100%}}
 .toc a:hover,.doc a{color:var(--indigo)}
 .vai{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}
 .vai a,.vai div{display:block;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:#fff}
@@ -208,8 +225,8 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 </div></nav>
 <header class="ph"><div class="wrap">
   <div class="crumb"><a href="/">Sapiones</a> › <a href="/huong-dan/">Hướng dẫn</a> › Nhân viên</div>
-  <h1>Hướng dẫn cho nhân viên: dùng app Sapiones</h1></div></header><article class="doc"><p>App Sapiones giúp bạn chấm công, xin nghỉ, xem phiếu lương và gửi yêu cầu ngay trên điện thoại.
-Bạn không cần tài khoản riêng. Chỉ cần mã công ty và mã nhân viên do phòng Nhân sự đưa.</p><nav class="toc"><b>Trong trang này</b><ol><li><a href="#1-cai-app">Cài app</a></li><li><a href="#2-ket-noi-voi-cong-ty">Kết nối với công ty</a></li><li><a href="#3-ang-nhap">Đăng nhập</a></li><li><a href="#4-trang-chu">Trang chủ</a></li><li><a href="#5-cham-cong">Chấm công</a></li><li><a href="#6-xin-nghi-phep">Xin nghỉ phép</a></li><li><a href="#7-xem-phieu-luong">Xem phiếu lương</a></li><li><a href="#8-gui-yeu-cau">Gửi yêu cầu</a></li><li><a href="#9-viec-cua-toi">Việc của tôi</a></li><li><a href="#10-hieu-suat-tu-anh-gia-kpi">Hiệu suất: tự đánh giá KPI</a></li><li><a href="#11-tri-thuc">Tri thức</a></li><li><a href="#12-ca-nhan">Cá nhân</a></li><li><a href="#cau-hoi-thuong-gap">Câu hỏi thường gặp</a></li></ol></nav>
+  <h1>Hướng dẫn cho nhân viên: dùng app Sapiones</h1></div></header><div class="docgrid"><aside class="toc" aria-label="Mục lục"><details open><summary>Trong trang này</summary><ol><li><a href="#1-cai-app">1. Cài app</a></li><li><a href="#2-ket-noi-voi-cong-ty">2. Kết nối với công ty</a></li><li><a href="#3-ang-nhap">3. Đăng nhập</a></li><li><a href="#4-trang-chu">4. Trang chủ</a></li><li><a href="#5-cham-cong">5. Chấm công</a></li><li><a href="#6-xin-nghi-phep">6. Xin nghỉ phép</a></li><li><a href="#7-xem-phieu-luong">7. Xem phiếu lương</a></li><li><a href="#8-gui-yeu-cau">8. Gửi yêu cầu</a></li><li><a href="#9-viec-cua-toi">9. Việc của tôi</a></li><li><a href="#10-hieu-suat-tu-anh-gia-kpi">10. Hiệu suất: tự đánh giá KPI</a></li><li><a href="#11-tri-thuc">11. Tri thức</a></li><li><a href="#12-ca-nhan">12. Cá nhân</a></li><li><a href="#cau-hoi-thuong-gap">13. Câu hỏi thường gặp</a></li></ol></details></aside><article class="doc"><p>App Sapiones giúp bạn chấm công, xin nghỉ, xem phiếu lương và gửi yêu cầu ngay trên điện thoại.
+Bạn không cần tài khoản riêng. Chỉ cần mã công ty và mã nhân viên do phòng Nhân sự đưa.</p>
 <h2 id="1-cai-app">1. Cài app</h2>
 <ul>
 <li>iPhone: tìm "Sapiones" trên App Store.</li>
@@ -361,7 +378,17 @@ Mục <strong>Mục tiêu (OKR)</strong> cho xem mục tiêu của bạn trong k
 <li><strong>Đơn vị của tôi</strong> (cho trưởng bộ phận): xem nhân viên, duyệt đơn nghỉ phép, xem bảng công, chấm đánh giá KPI của nhân viên, xem đơn nghỉ việc.</li>
 <li><strong>Nghỉ việc:</strong> nộp đơn, ghi ngày làm việc cuối, rút đơn khi đổi ý.</li>
 </ul>
-<p>Mỗi mục chỉ hiện khi công ty bạn đã bật tính năng đó. Hướng dẫn chi tiết sẽ thêm khi bản 1.2 lên kho ứng dụng.</p></div></article>
+<p>Mỗi mục chỉ hiện khi công ty bạn đã bật tính năng đó. Hướng dẫn chi tiết sẽ thêm khi bản 1.2 lên kho ứng dụng.</p></div></article></div><script>
+(()=>{const t=document.querySelector('.toc'),d=t.querySelector('details'),q=matchMedia('(max-width:960px)');
+const fit=()=>{d.open=!q.matches};fit();q.addEventListener('change',fit);
+const L=[...t.querySelectorAll('a')],H=L.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+let cur=-1;const mark=()=>{let k=0;H.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<130)k=i});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=H.length-1;
+if(k===cur)return;cur=k;L.forEach((a,i)=>a.classList.toggle('on',i===k));
+if(!q.matches){const a=L[k];if(a.offsetTop<t.scrollTop||a.offsetTop+a.offsetHeight>t.scrollTop+t.clientHeight)t.scrollTop=a.offsetTop-t.clientHeight/2}};
+addEventListener('scroll',mark,{passive:true});mark();
+L.forEach(a=>a.addEventListener('click',()=>{if(q.matches)d.open=false}))})();
+</script>
 <footer><div class="wrap">
   <div class="foot">
     <a class="brand" href="/"><span class="mark">S</span>Sapiones</a>
