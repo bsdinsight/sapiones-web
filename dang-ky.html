@@ -93,7 +93,7 @@
   .sub-wrap:focus-within{border-color:var(--indigo);background:#fff}
   .sub-wrap.ok{border-color:#10B981}
   .sub-wrap.bad{border-color:#E11D48}
-  .sub-input{flex:1;min-width:0;font-family:var(--font-body);font-size:1.02rem;font-weight:600;color:var(--ink);
+  .sub-input{flex:1;width:0;min-width:0;font-family:var(--font-body);font-size:1.02rem;font-weight:600;color:var(--ink);
        background:transparent;border:0;border-radius:12px 0 0 12px;padding:.8rem .2rem .8rem .95rem;letter-spacing:.01em}
   .sub-input:focus{outline:none}
   .sub-input::placeholder{font-weight:400;color:var(--mute)}
@@ -110,6 +110,12 @@
   .otp-resend button{background:none;border:0;color:var(--indigo);font-weight:600;cursor:pointer}
   .otp-resend button:disabled{color:var(--mute);cursor:default}
   .spam-note{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:.85rem;border-radius:10px;padding:.6rem .8rem;margin:.2rem 0 1rem}
+
+  .login-link{background:none;border:0;padding:0;font:inherit;color:var(--indigo);font-weight:600;text-decoration:underline;cursor:pointer}
+  .login-box{margin-top:1rem;padding-top:1.1rem;border-top:1px solid var(--line)}
+  .login-box label{display:block;font-size:.88rem;font-weight:600;color:var(--slate);margin-bottom:.4rem}
+  .login-box .btn{margin-top:.9rem}
+  .login-box[hidden],#step1.hidden + .login-box{display:none}
 
   .reg-done{text-align:center}
   .reg-done .dot{width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(79,70,229,.6)}
@@ -198,7 +204,19 @@
       </div>
       <div class="reg-err" id="err1"></div>
       <button class="btn btn-primary btn-lg" type="submit" id="btn1">Gửi mã xác nhận</button>
-      <p class="reg-hint" style="text-align:center;margin-top:.8rem">Đã có workspace? <a href="https://demo.sapiones.com" style="color:var(--indigo);font-weight:600">Đăng nhập</a></p>
+      <p class="reg-hint" style="text-align:center;margin-top:.8rem">Đã có workspace? <button type="button" class="login-link" id="loginToggle" aria-expanded="false" aria-controls="loginForm">Đăng nhập</button></p>
+    </form>
+
+    <!-- Đã có workspace: nhập địa chỉ công ty → https://<tên>.sapiones.com/web/login -->
+    <form id="loginForm" class="login-box" novalidate hidden>
+      <label for="f-login">Địa chỉ workspace của công ty bạn</label>
+      <div class="sub-wrap" id="loginWrap">
+        <input class="sub-input" id="f-login" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="url" placeholder="ten-cong-ty" aria-describedby="loginHint loginErr">
+        <span class="sub-suffix">.sapiones.com</span>
+      </div>
+      <div class="reg-err" id="loginErr" role="alert"></div>
+      <div class="reg-hint" id="loginHint">Địa chỉ có trong email chào mừng Sapiones gửi khi đăng ký.</div>
+      <button class="btn btn-primary" type="submit" style="width:100%">Tới trang đăng nhập</button>
     </form>
 
     <!-- STEP 2 -->
@@ -240,6 +258,6 @@
   </div>
 </div></section>
 
-<script src="assets/register.js"></script>
+<script src="assets/register.js?v=20261223"></script>
 </body>
 </html>

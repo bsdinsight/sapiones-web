@@ -204,6 +204,41 @@
     return b;
   }
 
+  // ===== ĐÃ CÓ WORKSPACE: tới trang đăng nhập của công ty =====
+  // Nhận "ten", "ten.sapiones.com", "https://ten.sapiones.com/…". Luôn ghép vào .sapiones.com;
+  // cùng quy tắc tên với provision-api (_TENANT_ID_RE). Trả '' nếu không hợp lệ.
+  var NOT_WORKSPACE = ['www', 'api', 'register', 'tuyendung', 'mail', 'cdn', 'static'];
+  function workspaceOf(raw) {
+    var v = (raw || '').trim().toLowerCase()
+      .replace(/^https?:\/\//, '').replace(/[\/?#].*$/, '')
+      .replace(/\.sapiones\.com\.?$/, '');
+    return /^[a-z0-9][a-z0-9-]{2,30}$/.test(v) && NOT_WORKSPACE.indexOf(v) < 0 ? v : '';
+  }
+  (function initLogin() {
+    var toggle = $('loginToggle'), form = $('loginForm'), input = $('f-login'), err = $('loginErr'), wrap = $('loginWrap');
+    if (!toggle || !form) return;
+    toggle.addEventListener('click', function () {
+      form.hidden = !form.hidden;
+      toggle.setAttribute('aria-expanded', String(!form.hidden));
+      if (!form.hidden) { input.focus({ preventScroll: true }); form.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    });
+    function clear() { clearErr(err); wrap.classList.remove('bad'); input.removeAttribute('aria-invalid'); }
+    input.addEventListener('input', clear);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clear();
+      var slug = workspaceOf(input.value);
+      if (!slug) {
+        showErr(err, input.value.trim()
+          ? 'Địa chỉ chưa đúng. Chỉ gồm chữ không dấu, số và dấu gạch ngang, ví dụ ten-cong-ty.'
+          : 'Vui lòng nhập địa chỉ workspace của công ty bạn.');
+        wrap.classList.add('bad'); input.setAttribute('aria-invalid', 'true'); input.focus();
+        return;
+      }
+      window.location.href = 'https://' + slug + '.sapiones.com/web/login';
+    });
+  })();
+
   // ===== STEP 2 =====
   var otpInputs = Array.prototype.slice.call(document.querySelectorAll('#otpRow .otp-box'));
   otpInputs.forEach(function (box, i) {
