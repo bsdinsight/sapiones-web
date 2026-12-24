@@ -189,9 +189,9 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 .step button:hover{background:#EEF2FF}
 .step input{width:72px;height:42px;border:0;text-align:center;font:700 17px Inter,sans-serif;color:var(--ink);-moz-appearance:textfield}
 .step input::-webkit-inner-spin-button{-webkit-appearance:none}
-.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--slate);margin-top:8px;cursor:pointer}
-.sw input{width:18px;height:18px;accent-color:#4F46E5}
-.row.off .step{opacity:.4;pointer-events:none}
+.tick{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:28px}.tick input{width:20px;height:20px;margin:0;flex:none;accent-color:#4F46E5;cursor:pointer}
+.step[hidden]{display:none}
+.tong{background:var(--soft);border-radius:12px;padding:14px 16px;margin:4px 0 16px}.tong b{display:block;font-size:17px}.tong small{display:block;color:var(--slate);font-size:13.5px;margin-top:2px}.tong+.row{border-top:0}
 .soon{display:inline-block;font-size:12px;font-weight:700;color:#B45309;background:#FEF3C7;border-radius:8px;padding:3px 8px;margin-left:6px}
 .res{background:var(--grad);color:#fff;border-radius:22px;padding:30px;box-shadow:0 24px 50px -20px rgba(79,70,229,.55);position:sticky;top:90px}
 .res .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
@@ -275,27 +275,25 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 <header class="ph"><div class="wrap">
   <div class="crumb"><a href="/">Sapiones</a> › Bảng giá</div>
   <h1>Tính ngay <span class="g">chi phí theo quý, 6 tháng hoặc 1 năm</span> cho công ty bạn</h1>
-  <p class="lead">Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị, không giới hạn thời gian. Từ người thứ 11 hoặc từ quản trị thứ 2 thì tính phí cho tất cả mọi người. Nhập số người của công ty bạn để thấy tổng tiền.</p>
+  <p class="lead">Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị, không giới hạn thời gian. Từ người thứ 11 hoặc từ quản trị thứ 2 thì tính phí cho tất cả mọi người. Nhập số người của từng nhóm, tổng nhân sự và số tiền tự tính.</p>
 </div></header>
 
 <section class="sec" style="border-top:0;padding-top:16px" id="tinh"><div class="wrap">
  <div class="calc">
   <div class="inp">
-   <div class="row"><div class="lab"><b>Tổng số nhân sự</b><small>Tất cả người có phiếu lương hoặc dùng app/web trong tháng. <a class="xcn" href="/chuc-nang-theo-goi#nhan-vien">Xem chức năng của nhân viên</a></small></div>
-    <div class="step"><button type="button" data-d="-1" data-f="ns">−</button><input id="ns" type="number" min="0" value="11" inputmode="numeric"><button type="button" data-d="1" data-f="ns">+</button></div></div>
-   <div class="row"><div class="lab"><b>Trong đó, người quản trị nhân sự</b><small>Người có quyền cài đặt, quản lý nhân sự, xem lương toàn công ty. <a class="xcn" href="/chuc-nang-theo-goi#quan-tri">Xem chức năng</a></small></div>
-    <div class="step"><button type="button" data-d="-1" data-f="qt">−</button><input id="qt" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-d="1" data-f="qt">+</button></div></div>
-   <div class="row" id="r-cn" hidden><div class="lab"><b>Trong đó, người chỉ nhận phiếu lương</b><small>Có phiếu lương nhưng cả tháng không dùng app/web. 19.000đ–39.000đ/người/tháng, theo số người. <a class="xcn" href="/chuc-nang-theo-goi#phieu-luong">Xem chức năng</a></small></div>
-    <div class="step"><button type="button" data-d="-1" data-f="cn">−</button><input id="cn" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="cn">+</button></div></div>
-   <div class="row" id="r-da"><div class="lab"><b>Mua thêm Dự án</b><small>Số người tạo hoặc sửa dự án, công việc trong tháng. 79.000đ/người/tháng. <a class="xcn" href="/chuc-nang-theo-goi#du-an">Xem chức năng</a></small>
-     <label class="sw"><input type="checkbox" id="da-on"> Bật</label></div>
-    <div class="step"><button type="button" data-d="-1" data-f="da">−</button><input id="da" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="da">+</button></div></div>
-   <div class="row off" id="r-cp"><div class="lab"><b>Mua thêm Chi phí công tác</b><small>Kế hoạch công tác có định mức, tạm ứng, quyết toán. 59.000đ/người/tháng. <a class="xcn" href="/chuc-nang-theo-goi#cong-tac">Xem chức năng</a></small>
-     <label class="sw"><input type="checkbox" id="cp-on"> Bật</label></div>
-    <div class="step"><button type="button" data-d="-1" data-f="cp">−</button><input id="cp" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="cp">+</button></div></div>
-   <div class="row off" id="r-mh"><div class="lab"><b>Mua thêm Mua hàng / Sourcing</b><small>79.000đ/người/tháng. Triển khai theo yêu cầu, <a href="https://bsdinsight.com/contact" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600">liên hệ để đăng ký</a>.</small>
-     <label class="sw"><input type="checkbox" id="mh-on"> Bật</label></div>
-    <div class="step"><button type="button" data-d="-1" data-f="mh">−</button><input id="mh" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="mh">+</button></div></div>
+   <div class="row"><div class="lab"><b id="t-qt">Người quản trị nhân sự</b><small>Phòng nhân sự, người làm lương. <a class="xcn" href="/chuc-nang-theo-goi#quan-tri">Xem chức năng</a></small></div>
+    <div class="step" id="s-qt"><button type="button" data-d="-1" data-f="qt" aria-label="Bớt 1">−</button><input id="qt" type="number" min="1" value="1" inputmode="numeric" aria-labelledby="t-qt"><button type="button" data-d="1" data-f="qt" aria-label="Thêm 1">+</button></div></div>
+   <div class="row"><div class="lab"><b id="t-nv">Nhân viên dùng app hoặc web</b><small>Nhân viên văn phòng, trưởng bộ phận. 79.000đ/người/tháng. <a class="xcn" href="/chuc-nang-theo-goi#nhan-vien">Xem chức năng</a></small></div>
+    <div class="step" id="s-nv"><button type="button" data-d="-1" data-f="nv" aria-label="Bớt 1">−</button><input id="nv" type="number" min="0" value="10" inputmode="numeric" aria-labelledby="t-nv"><button type="button" data-d="1" data-f="nv" aria-label="Thêm 1">+</button></div></div>
+   <div class="row"><div class="lab"><b id="t-cn">Công nhân chỉ nhận phiếu lương</b><small>Không dùng app hay web. 19.000đ–39.000đ/người/tháng, theo số người. <a class="xcn" href="/chuc-nang-theo-goi#phieu-luong">Xem chức năng</a></small></div>
+    <div class="step" id="s-cn"><button type="button" data-d="-1" data-f="cn" aria-label="Bớt 1">−</button><input id="cn" type="number" min="0" value="0" inputmode="numeric" aria-labelledby="t-cn"><button type="button" data-d="1" data-f="cn" aria-label="Thêm 1">+</button></div></div>
+   <div class="tong"><b>Tổng nhân sự: <output id="o-ns" for="qt nv cn">11</output> người</b><small>Mỗi người chỉ nhập vào một nhóm.</small></div>
+   <div class="row"><div class="lab"><label class="tick"><input type="checkbox" id="da-on"><b id="t-da">Mua thêm Dự án</b></label><small>Số người tạo hoặc sửa dự án, công việc trong tháng. 79.000đ/người/tháng. <a class="xcn" href="/chuc-nang-theo-goi#du-an">Xem chức năng</a></small></div>
+    <div class="step" id="s-da" hidden><button type="button" data-d="-1" data-f="da" aria-label="Bớt 1">−</button><input id="da" type="number" min="0" value="0" inputmode="numeric" aria-labelledby="t-da"><button type="button" data-d="1" data-f="da" aria-label="Thêm 1">+</button></div></div>
+   <div class="row"><div class="lab"><label class="tick"><input type="checkbox" id="cp-on"><b id="t-cp">Mua thêm Chi phí công tác</b></label><small>Kế hoạch công tác có định mức, tạm ứng, quyết toán. 59.000đ/người/tháng. <a class="xcn" href="/chuc-nang-theo-goi#cong-tac">Xem chức năng</a></small></div>
+    <div class="step" id="s-cp" hidden><button type="button" data-d="-1" data-f="cp" aria-label="Bớt 1">−</button><input id="cp" type="number" min="0" value="0" inputmode="numeric" aria-labelledby="t-cp"><button type="button" data-d="1" data-f="cp" aria-label="Thêm 1">+</button></div></div>
+   <div class="row"><div class="lab"><label class="tick"><input type="checkbox" id="mh-on"><b id="t-mh">Mua thêm Mua hàng / Sourcing</b></label><small>79.000đ/người/tháng. Triển khai theo yêu cầu, <a href="https://bsdinsight.com/contact" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600">liên hệ để đăng ký</a>.</small></div>
+    <div class="step" id="s-mh" hidden><button type="button" data-d="-1" data-f="mh" aria-label="Bớt 1">−</button><input id="mh" type="number" min="0" value="0" inputmode="numeric" aria-labelledby="t-mh"><button type="button" data-d="1" data-f="mh" aria-label="Thêm 1">+</button></div></div>
    <div class="row"><div class="lab"><b>Số ứng viên phỏng vấn AI dự kiến</b><small>53.000đ/ứng viên. 10 ứng viên đầu miễn phí. Tính riêng bằng credit trả trước. <a class="xcn" href="/chuc-nang-theo-goi#phong-van-ai">Xem chức năng</a></small></div>
     <div class="step"><button type="button" data-d="-1" data-f="ai">−</button><input id="ai" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="ai">+</button></div></div>
   </div>
@@ -366,31 +364,26 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 (()=>{
 const QT=1399000,NV=79000,AD=79000,CPG=59000,MHG=79000,AI=53000;
 // Người chỉ nhận phiếu lương: tổng số người ở mức nào thì tất cả tính đơn giá mức đó. Trên 3.000 người: Enterprise, liên hệ báo giá.
-const CN_ON=true,BAC=[[200,39000],[500,32000],[1000,26000],[3000,19000]],PL_MAX=3000;
+const BAC=[[200,39000],[500,32000],[1000,26000],[3000,19000]],PL_MAX=3000;
 const plG=n=>(BAC.find(([c])=>n<=c)||[0,0])[1],plT=n=>n*plG(n);
 const $=id=>document.getElementById(id);
 const v=id=>Math.max(0,parseInt($(id).value,10)||0);
 const f=n=>n.toLocaleString('vi-VN')+'đ';
-if(CN_ON)$('r-cn').hidden=false;
 let last={},KY=3;
 const KM={3:3,6:5.7,12:10},KL={3:'Tổng 1 quý',6:'Tổng 6 tháng',12:'Tổng 1 năm'};
-const mon=(ns,qt,da)=>(qt<=1&&ns<=10?0:qt*QT+Math.max(0,ns-qt)*NV)+da*AD;
-function exs(){if(!$('ex-k'))return;const y=KY===12;$('ex-k').textContent=y?'Tổng 1 năm (trả 10 tháng)':'Tổng 6 tháng';
-  document.querySelectorAll('[data-ex]').forEach(b=>{const [ns,qt,da]=b.dataset.ex.split(',').map(Number),m=mon(ns,qt,da);
-   b.querySelector('.t').textContent=f(y?10*m:6*m);b.querySelector('.m').textContent=m?f(m)+'/tháng':'Miễn phí';
-   b.querySelector('.s').textContent=y&&m?'Tiết kiệm '+f(2*m):''})}
 function calc(){
-  let ns=v('ns'),qt=Math.max(1,v('qt'));
-  if(qt>ns&&ns>0){qt=ns}
+  // Ba nhóm nhập riêng, không ai nằm ở hai nhóm; tổng nhân sự là số cộng.
+  const qt=Math.max(1,v('qt')),nvN=v('nv'),cn=v('cn'),ns=qt+nvN+cn;
+  $('o-ns').textContent=ns.toLocaleString('vi-VN');
   const daOn=$('da-on').checked,cpOn=$('cp-on').checked,mhOn=$('mh-on').checked;
   const da=daOn?Math.min(v('da'),ns):0,cp=cpOn?Math.min(v('cp'),ns):0,mh=mhOn?Math.min(v('mh'),ns):0,ai=v('ai');
-  $('r-da').classList.toggle('off',!daOn);$('r-cp').classList.toggle('off',!cpOn);$('r-mh').classList.toggle('off',!mhOn);
+  $('s-da').hidden=!daOn;$('s-cp').hidden=!cpOn;$('s-mh').hidden=!mhOn;
   // Trong mức miễn phí (tối đa 10 người gồm cả QT, tối đa 1 QT) = 0đ; vượt thì tính tất cả, không trừ suất miễn phí.
-  const all=Math.max(0,ns-qt),cn=CN_ON?Math.min(v('cn'),all):0,nvN=all-cn,free=qt<=1&&ns<=10;
+  const free=qt<=1&&ns<=10;
   const qtF=free?qt:0,nvF=free?nvN:0,cnF=free?cn:0,qtT=qt-qtF,nvT=nvN-nvF,cnT=cn-cnF;
   const rows=[['Quản trị',qt,qtF,qtT,qtT*QT,QT],['Nhân viên dùng app/web',nvN,nvF,nvT,nvT*NV,NV]];
   const ent=cnT>PL_MAX;
-  if(CN_ON)rows.push(['Chỉ nhận phiếu lương',cn,cnF,cnT,ent?0:plT(cnT),'theo mức']);
+  rows.push(['Chỉ nhận phiếu lương',cn,cnF,cnT,ent?0:plT(cnT),'theo mức']);
   rows.push(['Dự án',da,0,da,da*AD,AD],['Chi phí công tác',cp,0,cp,cp*CPG,CPG],['Mua hàng / Sourcing',mh,0,mh,mh*MHG,MHG]);
   const m=rows.reduce((a,r)=>a+r[4],0);
   // Ưu đãi kỳ (6 tháng giảm 5%, 1 năm trả 10) chỉ áp phí quản trị + nhân viên; Dự án, Chi phí công tác, Mua hàng tính theo tháng, không giảm.
@@ -403,7 +396,6 @@ function calc(){
   $('o-sub').innerHTML=!m?'<b>Miễn phí.</b> Thêm người để xem giá.':KY!==3&&h?`Quy ra mỗi tháng <b>${f(Math.round(tot/KY))}</b> · giá tháng thường ${f(m)}${d?`<br>Gồm phí nhân sự trả trước ${f(pre)}${mn}`:''}`:(h?`Mỗi tháng <b>${f(m)}</b> · <a href="#" class="to-y">Mua 1 năm: <b>${f(10*h+12*d)}</b>, tiết kiệm ${f(2*h)} →</a>`:`Mỗi tháng <b>${f(m)}</b>${d?' · phí nhân sự đang miễn phí; Dự án, Chi phí công tác, Mua hàng tính theo người dùng thật từng tháng':''}`);
   if(ent){$('o-6').textContent='Liên hệ báo giá';$('o-save').hidden=true;
     $('o-sub').innerHTML=`Trên ${PL_MAX.toLocaleString('vi-VN')} người chỉ nhận phiếu lương: gói Enterprise. <a href="https://bsdinsight.com/contact" target="_blank" rel="noopener">Đặt lịch tư vấn →</a>`}
-  exs();
   $('o-t').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1].toLocaleString('vi-VN')}</td><td class="n">${ent&&r[5]==='theo mức'?'Liên hệ':r[2]?'Miễn phí':f(r[4])}</td></tr>`).join('')
     +`<tr class="sum"><td colspan="2">Cộng mỗi tháng</td><td class="n">${ent?'Liên hệ':f(m)}</td></tr>`;
   const aiT=Math.max(0,ai-10),aiM=aiT*AI,box=$('o-ai');
@@ -417,9 +409,8 @@ $('o-sub').addEventListener('click',e=>{const a=e.target.closest('.to-y');if(!a)
 document.querySelectorAll('.ky button').forEach(b=>b.onclick=()=>{KY=+b.dataset.ky;document.querySelectorAll('.ky button').forEach(x=>x.classList.toggle('on',x===b));calc()});
 document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{const i=$(b.dataset.f);i.value=Math.max(+i.min||0,(parseInt(i.value,10)||0)+ +b.dataset.d);calc()});
 document.querySelectorAll('.inp input').forEach(i=>i.addEventListener('input',calc));
-document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const [ns,qt,da]=b.dataset.ex.split(',');
-  $('ns').value=ns;$('qt').value=qt;$('da').value=da;$('da-on').checked=+da>0;$('cp-on').checked=false;$('cp').value=0;$('mh-on').checked=false;$('mh').value=0;$('ai').value=0;calc();
-  $('tinh').scrollIntoView({behavior:'smooth'})});
+// Rời ô: số trống, âm hoặc lẻ được viết lại đúng số đang tính.
+document.querySelectorAll('.step input').forEach(i=>i.addEventListener('change',()=>{i.value=Math.max(+i.min||0,v(i.id));calc()}));
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // Báo giá: chi tiết chức năng lấy từ trang /chuc-nang-theo-goi để chỉ có một nơi giữ nội dung.
 let cnP=null;
