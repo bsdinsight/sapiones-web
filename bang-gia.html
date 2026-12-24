@@ -256,7 +256,6 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
  #pdf td,#pdf th{border:1px solid #CBD5E1;padding:1.6mm 2.4mm;text-align:left;vertical-align:top}
  #pdf tr{break-inside:avoid}
  #pdf td.n,#pdf th.n{text-align:right;white-space:nowrap}
- #pdf tr.phu td:first-child{padding-left:7mm}
  #pdf tr.cong td{font-weight:800}
  #pdf tr.tot td{font-weight:800;font-size:12.5pt;border-top:2px solid #4F46E5}
  #pdf ul{margin:1mm 0 0 5mm}#pdf li{margin-top:.8mm;break-inside:avoid}
@@ -430,15 +429,11 @@ const taiCN=()=>cnP||(cnP=fetch('/chuc-nang-theo-goi').then(r=>{if(!r.ok)throw 0
   if(!o['quan-tri'])throw 0;return o}).catch(e=>{cnP=null;throw e}));
 const so=n=>n.toLocaleString('vi-VN');
 function inBaoGia(CN){
-  const L=last,cty=$('cty').value.trim(),[qt,nv,cn,da,cp,mh]=L.rows,dong=(ten,n,gia,tien,c='')=>`<tr class="${c}"><td>${ten}</td><td class="n">${n}</td><td class="n">${gia}</td><td class="n">${tien}</td></tr>`;
+  const L=last,cty=$('cty').value.trim(),[qt,nv,cn,da,cp,mh]=L.rows,dong=(ten,n,gia,tien)=>`<tr><td>${ten}</td><td class="n">${n}</td><td class="n">${gia}</td><td class="n">${tien}</td></tr>`;
   const hang=r=>r[1]?dong(r[0],so(r[1]),f(r[5]),r[2]?'Miễn phí':f(r[4])):'';
-  let pl='';
-  if(cn[1]){
-    if(L.ent)pl=dong(cn[0],so(cn[1]),'Liên hệ báo giá','Liên hệ báo giá');
-    else if(cn[2])pl=dong(cn[0],so(cn[1]),'theo bậc','Miễn phí');
-    else{pl=dong(cn[0],so(cn[1]),'theo bậc',f(cn[4]));let p=0;
-      for(const [c,g] of BAC){if(cn[1]>p){const k=Math.min(cn[1],c)-p;pl+=dong(`Người thứ ${so(p+1)} – ${so(p+k)}`,so(k),f(g),f(k*g),'phu')}p=c}}
-  }
+  // Phiếu lương chỉ một dòng. Thành tiền tính theo bậc; đơn giá bình quân chỉ để hiển thị, không dùng để nhân lại.
+  const bq=!L.ent&&cn[1]>BAC[0][0];
+  const pl=!cn[1]?'':L.ent?dong(cn[0],so(cn[1]),'Liên hệ báo giá','Liên hệ báo giá'):dong(cn[0],so(cn[1]),bq?'bình quân '+f(Math.round(cn[4]/cn[1])):f(BAC[0][1]),cn[2]?'Miễn phí':f(cn[4]));
   const ky=KY===3?'Quý (3 tháng)':KY===6?'6 tháng (giảm 5% phí nhân sự)':'1 năm (trả 10 tháng phí nhân sự)';
   const muc=['quan-tri',nv[1]&&'nhan-vien',cn[1]&&'phieu-luong',da[1]&&'du-an',cp[1]&&'cong-tac',mh[1]&&'mua-hang',L.ai&&'phong-van-ai','bat-them'].filter(Boolean);
   $('pdf').innerHTML=`<div class="dau"><div><b>Sapiones</b><br>Quản trị nhân sự, sản phẩm của BSD</div><div>sapiones.com<br>Ngày lập: ${new Date().toLocaleDateString('vi-VN')}</div></div>
@@ -456,9 +451,9 @@ function inBaoGia(CN){
    ${L.d?`<tr><td>Phần mua thêm: ${f(L.d)} × ${KY} tháng (không áp ưu đãi kỳ)</td><td class="n">${f(L.d*KY)}</td></tr>`:''}
    <tr class="tot"><td>${KL[KY]}</td><td class="n">${f(L.tot)}</td></tr></tbody></table>`}
    ${L.ai?`<p>Phỏng vấn AI, tính riêng bằng credit trả trước: ${so(L.ai)} ứng viên, miễn phí 10 ứng viên đầu, tính ${so(L.aiT)} × ${f(AI)} = <b>${f(L.aiM)}</b>. Không cộng vào tổng của kỳ.</p>`:''}
-   <p class="nho">Giá không chịu thuế GTGT. Phí quản trị, nhân viên và phiếu lương trả trước đầu kỳ. Dự án, Chi phí công tác, Mua hàng tính theo người dùng thật từng tháng, nên số tiền thực tế có thể khác.${cn[1]&&!L.ent&&!cn[2]?' Phiếu lương tính lũy tiến: giá của bậc nào chỉ áp cho những người nằm trong bậc đó.':''} Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị; vượt mức thì tính phí cho tất cả mọi người. Thanh toán bằng chuyển khoản VietQR.</p>
+   <p class="nho">Giá không chịu thuế GTGT. Phí quản trị, nhân viên và phiếu lương trả trước đầu kỳ. Dự án, Chi phí công tác, Mua hàng tính theo người dùng thật từng tháng, nên số tiền thực tế có thể khác.${bq?' Đơn giá phiếu lương là mức bình quân cho số người ở trên, đã làm tròn; số người thay đổi thì đơn giá thay đổi.':''} Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị; vượt mức thì tính phí cho tất cả mọi người. Thanh toán bằng chuyển khoản VietQR.</p>
    <h2 class="trang">3. Chức năng của các hạng mục đã chọn</h2>
-   ${muc.map(k=>CN[k]).map(c=>`<h3>${esc(c.ten)}${c.gia?` <span>· ${esc(c.gia)}</span>`:''}</h3>${c.mo?`<div>${esc(c.mo)}</div>`:''}<ul>${c.y.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
+   ${muc.map(k=>k==='phieu-luong'?{...CN[k],gia:''}:CN[k]).map(c=>`<h3>${esc(c.ten)}${c.gia?` <span>· ${esc(c.gia)}</span>`:''}</h3>${c.mo?`<div>${esc(c.mo)}</div>`:''}<ul>${c.y.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
    <div class="nho cuoi">Danh sách chức năng: sapiones.com/chuc-nang-theo-goi · Bảng giá: sapiones.com/bang-gia · Liên hệ: bsdinsight.com/contact</div>`;
 }
 $('mo-bg').addEventListener('click',async()=>{
