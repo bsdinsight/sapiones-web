@@ -219,6 +219,8 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 .ex small{display:block;color:var(--slate);font-size:13px;margin-top:2px}
 .ex .t{font-size:22px;font-weight:850;margin-top:10px;color:var(--indigo)}
 .ex .m{font-size:13px;color:var(--slate)}
+.xcn{color:var(--indigo);font-weight:600;white-space:nowrap}.xcn:hover{text-decoration:underline}
+.res .cty{display:block;margin-top:20px;font-size:14px;font-weight:600}.res .cty input{display:block;width:100%;margin-top:6px;height:44px;border:0;border-radius:12px;padding:0 14px;font:500 16px Inter,sans-serif;color:var(--ink);background:#fff}.res .cty small{display:block;font-weight:400;font-size:12.5px;margin-top:5px;opacity:.95}.res .bg-loi{margin-top:10px;font-size:14px;font-weight:600}.res .bg-loi[hidden]{display:none}
 .gia-nho{font-size:13px;color:var(--slate);margin-top:12px}
 .bac{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}.bac th,.bac td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}.bac .n{text-align:right}.bac th{color:var(--slate);font-weight:600}
 .dong{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
@@ -237,16 +239,30 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 .to-y{color:#fff;text-decoration:underline;text-underline-offset:3px}.to-y:hover{opacity:.85}
 .save{display:inline-block;margin-top:10px;background:#FDE68A;color:#92400E;font-weight:800;border-radius:10px;padding:6px 12px;font-size:15px}
 .ex .s{font-size:12.5px;font-weight:700;color:#B45309;margin-top:2px}
+@page{size:A4;margin:14mm 13mm 15mm}
 @media print{
+ html,body{background:#fff}
  body>*:not(#pdf){display:none!important}
- #pdf{display:block;font:13px/1.5 Inter,sans-serif;color:#0F172A;padding:10mm}
- #pdf h1{font-size:22px;margin-bottom:4px}
- #pdf table{width:100%;border-collapse:collapse;margin:12px 0}
- #pdf td,#pdf th{border:1px solid #CBD5E1;padding:6px 8px;text-align:left}
- #pdf td.n,#pdf th.n{text-align:right}
- #pdf .tot{font-size:20px;font-weight:800;margin-top:8px}
+ #pdf{display:block;font:10.5pt/1.5 Inter,Arial,sans-serif;color:#0F172A}
+ #pdf .dau{display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;border-bottom:2px solid #4F46E5;padding-bottom:4mm;margin-bottom:5mm}
+ #pdf .dau b{font-size:14pt}#pdf .dau div:last-child{text-align:right}
+ #pdf h1{font-size:20pt;line-height:1.2;margin-bottom:2mm}
+ #pdf h2{font-size:13pt;margin:7mm 0 2mm;break-after:avoid}
+ #pdf h2.trang{break-before:page;margin-top:0}
+ #pdf h3{font-size:11pt;margin-top:4.5mm;break-after:avoid}
+ #pdf h3 span{font-weight:600;color:#4F46E5}
+ #pdf .kh{overflow-wrap:anywhere}
+ #pdf table{width:100%;border-collapse:collapse;margin:2mm 0}
+ #pdf td,#pdf th{border:1px solid #CBD5E1;padding:1.6mm 2.4mm;text-align:left;vertical-align:top}
+ #pdf tr{break-inside:avoid}
+ #pdf td.n,#pdf th.n{text-align:right;white-space:nowrap}
+ #pdf tr.phu td:first-child{padding-left:7mm}
+ #pdf tr.cong td{font-weight:800}
+ #pdf tr.tot td{font-weight:800;font-size:12.5pt;border-top:2px solid #4F46E5}
+ #pdf ul{margin:1mm 0 0 5mm}#pdf li{margin-top:.8mm;break-inside:avoid}
+ #pdf .nho{font-size:9pt;color:#334155;margin-top:3mm}
+ #pdf .cuoi{margin-top:7mm;border-top:1px solid #CBD5E1;padding-top:3mm}
 }
-@media(max-width:600px){.ex{grid-template-columns:1fr}.res{padding:18px}.res th{font-size:10.5px;letter-spacing:0}.res td{font-size:12.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Đếm nhân viên thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi tháng, một người được tính khi có phiếu lương trong tháng HOẶC có dùng app/web trong tháng. Mỗi người chỉ tính một lần: dùng app/web thì 79.000đ (đã gồm phiếu lương), chỉ có phiếu lương thì tính theo bậc, từ 39.000đ. Hệ thống tự đếm theo tháng."}}, {"@type": "Question", "name": "Công nhân không dùng app có tính không?", "acceptedAnswer": {"@type": "Answer", "text": "Có, với giá thấp hơn. Người có phiếu lương mà cả tháng không dùng app/web tính lũy tiến theo bậc: người thứ 1–200: 39.000đ; 201–500: 32.000đ; 501–1.000: 26.000đ; 1.001–3.000: 19.000đ; trên 3.000 người: liên hệ báo giá. Giá của bậc nào chỉ áp cho những người nằm trong bậc đó. Tháng nào người đó dùng app/web thì tính 79.000đ, đã gồm phiếu lương."}}, {"@type": "Question", "name": "Vượt mức miễn phí thì tính thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị. Từ người thứ 11 hoặc từ quản trị thứ 2 thì tính phí cho tất cả mọi người, gồm cả quản trị."}}, {"@type": "Question", "name": "Ai là người quản trị?", "acceptedAnswer": {"@type": "Answer", "text": "Người có quyền cài đặt hệ thống, quản lý nhân sự và xem lương toàn công ty. Người quản trị đầu tiên miễn phí khi công ty còn trong mức 10 người."}}, {"@type": "Question", "name": "Phỏng vấn AI tính khi nào?", "acceptedAnswer": {"@type": "Answer", "text": "Tính 53.000đ cho mỗi ứng viên được AI phỏng vấn. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn."}}, {"@type": "Question", "name": "Hết kỳ thì sao?", "acceptedAnswer": {"@type": "Answer", "text": "Gia hạn kỳ tiếp theo (quý, 6 tháng hoặc 1 năm) theo số người thực tế. Kỳ 6 tháng giảm 5%. Kỳ 1 năm chỉ trả 10 tháng, tức được tặng 2 tháng. Ưu đãi kỳ áp cho phí quản trị, nhân viên và phiếu lương; Dự án, Chi phí công tác, Mua hàng tính theo người dùng thật từng tháng."}}, {"@type": "Question", "name": "Giá đã gồm thuế chưa?", "acceptedAnswer": {"@type": "Answer", "text": "Giá không chịu thuế GTGT, tính bằng đồng Việt Nam."}}, {"@type": "Question", "name": "Dữ liệu ở đâu?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi công ty có một cơ sở dữ liệu riêng, không dùng chung với công ty khác. Xem thêm trang Quyền riêng tư."}}]}</script>
 </head>
@@ -266,22 +282,22 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 <section class="sec" style="border-top:0;padding-top:16px" id="tinh"><div class="wrap">
  <div class="calc">
   <div class="inp">
-   <div class="row"><div class="lab"><b>Tổng số nhân sự</b><small>Tất cả người có phiếu lương hoặc dùng app/web trong tháng.</small></div>
+   <div class="row"><div class="lab"><b>Tổng số nhân sự</b><small>Tất cả người có phiếu lương hoặc dùng app/web trong tháng. <a class="xcn" href="/chuc-nang-theo-goi#nhan-vien">Xem chức năng của nhân viên</a></small></div>
     <div class="step"><button type="button" data-d="-1" data-f="ns">−</button><input id="ns" type="number" min="0" value="11" inputmode="numeric"><button type="button" data-d="1" data-f="ns">+</button></div></div>
-   <div class="row"><div class="lab"><b>Trong đó, người quản trị nhân sự</b><small>Người có quyền cài đặt, quản lý nhân sự, xem lương toàn công ty.</small></div>
+   <div class="row"><div class="lab"><b>Trong đó, người quản trị nhân sự</b><small>Người có quyền cài đặt, quản lý nhân sự, xem lương toàn công ty. <a class="xcn" href="/chuc-nang-theo-goi#quan-tri">Xem chức năng</a></small></div>
     <div class="step"><button type="button" data-d="-1" data-f="qt">−</button><input id="qt" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-d="1" data-f="qt">+</button></div></div>
-   <div class="row" id="r-cn" hidden><div class="lab"><b>Trong đó, người chỉ nhận phiếu lương</b><small>Có phiếu lương nhưng cả tháng không dùng app/web. Tính theo bậc, từ 39.000đ.</small></div>
+   <div class="row" id="r-cn" hidden><div class="lab"><b>Trong đó, người chỉ nhận phiếu lương</b><small>Có phiếu lương nhưng cả tháng không dùng app/web. Tính theo bậc, từ 39.000đ. <a class="xcn" href="/chuc-nang-theo-goi#phieu-luong">Xem chức năng</a></small></div>
     <div class="step"><button type="button" data-d="-1" data-f="cn">−</button><input id="cn" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="cn">+</button></div></div>
-   <div class="row" id="r-da"><div class="lab"><b>Mua thêm Dự án</b><small>Số người tạo hoặc sửa dự án, công việc trong tháng. 79.000đ/người/tháng.</small>
+   <div class="row" id="r-da"><div class="lab"><b>Mua thêm Dự án</b><small>Số người tạo hoặc sửa dự án, công việc trong tháng. 79.000đ/người/tháng. <a class="xcn" href="/chuc-nang-theo-goi#du-an">Xem chức năng</a></small>
      <label class="sw"><input type="checkbox" id="da-on"> Bật</label></div>
     <div class="step"><button type="button" data-d="-1" data-f="da">−</button><input id="da" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="da">+</button></div></div>
-   <div class="row off" id="r-cp"><div class="lab"><b>Mua thêm Chi phí công tác</b><small>Kế hoạch công tác có định mức, tạm ứng, quyết toán. 59.000đ/người/tháng.</small>
+   <div class="row off" id="r-cp"><div class="lab"><b>Mua thêm Chi phí công tác</b><small>Kế hoạch công tác có định mức, tạm ứng, quyết toán. 59.000đ/người/tháng. <a class="xcn" href="/chuc-nang-theo-goi#cong-tac">Xem chức năng</a></small>
      <label class="sw"><input type="checkbox" id="cp-on"> Bật</label></div>
     <div class="step"><button type="button" data-d="-1" data-f="cp">−</button><input id="cp" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="cp">+</button></div></div>
    <div class="row off" id="r-mh"><div class="lab"><b>Mua thêm Mua hàng / Sourcing</b><small>79.000đ/người/tháng. Triển khai theo yêu cầu, <a href="https://bsdinsight.com/contact" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600">liên hệ để đăng ký</a>.</small>
      <label class="sw"><input type="checkbox" id="mh-on"> Bật</label></div>
     <div class="step"><button type="button" data-d="-1" data-f="mh">−</button><input id="mh" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="mh">+</button></div></div>
-   <div class="row"><div class="lab"><b>Số ứng viên phỏng vấn AI dự kiến</b><small>53.000đ/ứng viên. 10 ứng viên đầu miễn phí. Tính riêng bằng credit trả trước.</small></div>
+   <div class="row"><div class="lab"><b>Số ứng viên phỏng vấn AI dự kiến</b><small>53.000đ/ứng viên. 10 ứng viên đầu miễn phí. Tính riêng bằng credit trả trước. <a class="xcn" href="/chuc-nang-theo-goi#phong-van-ai">Xem chức năng</a></small></div>
     <div class="step"><button type="button" data-d="-1" data-f="ai">−</button><input id="ai" type="number" min="0" value="0" inputmode="numeric"><button type="button" data-d="1" data-f="ai">+</button></div></div>
   </div>
 
@@ -294,7 +310,9 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
    <table><thead><tr><th>Phần</th><th class="n">Số người</th><th class="n">Mỗi tháng</th></tr></thead>
     <tbody id="o-t"></tbody></table>
    <div class="ai" id="o-ai" hidden></div>
+   <label class="cty">Tên công ty trên báo giá (không bắt buộc)<input id="cty" type="text" maxlength="120" autocomplete="off"><small>Chỉ dùng trên trình duyệt này để in báo giá, không gửi đi và không lưu lại.</small></label>
    <div class="btns"><a class="btn btn-primary" href="/dang-ky">Tạo workspace miễn phí</a><button type="button" class="btn btn-ghost" id="mo-bg">Tải báo giá PDF</button></div>
+   <div class="bg-loi" id="bg-loi" role="alert" hidden>Chưa tải được danh sách chức năng. Kiểm tra mạng rồi bấm lại.</div>
    <div class="note">Giá không chịu thuế GTGT. Kỳ mua theo quý (3 tháng), 6 tháng giảm 5%, hoặc 1 năm chỉ trả 10 tháng. Ưu đãi kỳ áp cho phí quản trị, nhân viên và phiếu lương; Dự án, Chi phí công tác, Mua hàng tính theo tháng.</div>
   </div>
  </div>
@@ -303,13 +321,13 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 <section class="sec"><div class="wrap">
   <h2>Đơn giá</h2>
   <div class="dong">
-   <div class="card"><h3>Nhân viên dùng app/web</h3><p><b style="font-size:22px;color:var(--ink)">79.000đ</b>/người/tháng, đã gồm phiếu lương. Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị. Vượt mức thì tính phí cho tất cả mọi người. Mỗi người tính tối đa 1 lần mỗi tháng.</p></div>
+   <div class="card"><h3>Nhân viên dùng app/web</h3><p><b style="font-size:22px;color:var(--ink)">79.000đ</b>/người/tháng, đã gồm phiếu lương. Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị. Vượt mức thì tính phí cho tất cả mọi người. Mỗi người tính tối đa 1 lần mỗi tháng.</p><p><a class="xcn" href="/chuc-nang-theo-goi#nhan-vien">Xem chức năng</a></p></div>
    <div class="card"><h3>Người chỉ nhận phiếu lương</h3><p>Có phiếu lương nhưng cả tháng không dùng app/web. Tính lũy tiến như thuế TNCN: giá của bậc nào chỉ áp cho những người nằm trong bậc đó.</p>
     <table class="bac"><tr><th>Người thứ</th><th class="n">Đơn giá/người/tháng</th></tr><tr><td>1 – 200</td><td class="n">39.000đ</td></tr><tr><td>201 – 500</td><td class="n">32.000đ</td></tr><tr><td>501 – 1.000</td><td class="n">26.000đ</td></tr><tr><td>1.001 – 3.000</td><td class="n">19.000đ</td></tr><tr><td>Trên 3.000</td><td class="n">Liên hệ báo giá</td></tr></table>
-    <p style="margin-top:8px">Ví dụ 300 người: 200 × 39.000đ + 100 × 32.000đ = 11.000.000đ/tháng. Tháng nào người đó dùng app/web thì tính 79.000đ thay cho giá phiếu lương.</p></div>
-   <div class="card"><h3>Người quản trị</h3><p><b style="font-size:22px;color:var(--ink)">1.399.000đ</b>/người/tháng. Miễn phí khi công ty có tối đa 10 người và 1 quản trị. Mỗi người quản trị chỉ tính một lần, không tính thêm phí nhân viên.</p></div>
-   <div class="card"><h3>Mua thêm</h3><p><b>Dự án</b> 79.000đ, <b>Chi phí công tác</b> 59.000đ, <b>Mua hàng / Sourcing</b> 79.000đ mỗi người dùng/tháng, chỉ tính người thật sự dùng trong tháng, kể cả khi phần nhân sự đang miễn phí. Một người dùng cả ba phần: 217.000đ/tháng. Ba phần này tính theo tháng, không áp ưu đãi kỳ. Mua hàng / Sourcing: triển khai theo yêu cầu, <a href="https://bsdinsight.com/contact" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600">liên hệ để đăng ký</a>.</p></div>
-   <div class="card"><h3>Phỏng vấn AI</h3><p><b style="font-size:22px;color:var(--ink)">53.000đ</b>/ứng viên. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn.</p></div>
+    <p style="margin-top:8px">Ví dụ 300 người: 200 × 39.000đ + 100 × 32.000đ = 11.000.000đ/tháng. Tháng nào người đó dùng app/web thì tính 79.000đ thay cho giá phiếu lương.</p><p><a class="xcn" href="/chuc-nang-theo-goi#phieu-luong">Xem chức năng</a></p></div>
+   <div class="card"><h3>Người quản trị</h3><p><b style="font-size:22px;color:var(--ink)">1.399.000đ</b>/người/tháng. Miễn phí khi công ty có tối đa 10 người và 1 quản trị. Mỗi người quản trị chỉ tính một lần, không tính thêm phí nhân viên.</p><p><a class="xcn" href="/chuc-nang-theo-goi#quan-tri">Xem chức năng</a></p></div>
+   <div class="card"><h3>Mua thêm</h3><p><b>Dự án</b> 79.000đ, <b>Chi phí công tác</b> 59.000đ, <b>Mua hàng / Sourcing</b> 79.000đ mỗi người dùng/tháng, chỉ tính người thật sự dùng trong tháng, kể cả khi phần nhân sự đang miễn phí. Một người dùng cả ba phần: 217.000đ/tháng. Ba phần này tính theo tháng, không áp ưu đãi kỳ. Mua hàng / Sourcing: triển khai theo yêu cầu, <a href="https://bsdinsight.com/contact" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600">liên hệ để đăng ký</a>.</p><p>Xem chức năng: <a class="xcn" href="/chuc-nang-theo-goi#du-an">Dự án</a> · <a class="xcn" href="/chuc-nang-theo-goi#cong-tac">Chi phí công tác</a></p></div>
+   <div class="card"><h3>Phỏng vấn AI</h3><p><b style="font-size:22px;color:var(--ink)">53.000đ</b>/ứng viên. 10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Trả trước bằng gói credit 500.000đ hoặc 1.000.000đ, credit không hết hạn.</p><p><a class="xcn" href="/chuc-nang-theo-goi#phong-van-ai">Xem chức năng</a></p></div>
    <div class="card"><h3>Kỳ mua</h3><p>Chọn kỳ theo quý (3 tháng), 6 tháng giảm 5%, hoặc 1 năm chỉ trả 10 tháng (tặng 2 tháng). Ưu đãi kỳ áp cho phí quản trị, nhân viên và phiếu lương, trả trước đầu kỳ. Dự án, Chi phí công tác, Mua hàng tính theo số người dùng thật từng tháng, không áp ưu đãi kỳ. Thanh toán bằng chuyển khoản VietQR.</p></div>
    <div class="card"><h3>Thuế</h3><p>Giá không chịu thuế GTGT, tính bằng đồng Việt Nam.</p></div>
   </div>
@@ -320,7 +338,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
   <div class="strong">
    <div class="card"><h3>Miễn phí</h3><p>Tới 10 người, trong đó có 1 quản trị, không giới hạn thời gian. Tự tạo workspace trong vài phút, không cần hợp đồng.</p></div>
    <div class="card"><h3>Trả theo người thật sự dùng</h3><p>Chỉ tính người có phiếu lương hoặc dùng app/web trong tháng. Người chỉ nhận phiếu lương tính theo bậc, từ 39.000đ xuống 19.000đ. Người dùng app/web tính 79.000đ, đã gồm phiếu lương.</p></div>
-   <div class="card"><h3>Mua thêm từng phần khi cần</h3><p>Dự án, Chi phí công tác, Mua hàng: bật khi cần, chỉ tính người dùng. Đặt phòng, đặt xe, yêu cầu nội bộ, duyệt nhiều cấp có sẵn, không tính thêm.</p></div>
+   <div class="card"><h3>Mua thêm từng phần khi cần</h3><p>Dự án, Chi phí công tác, Mua hàng: bật khi cần, chỉ tính người dùng. Duyệt nhiều cấp có sẵn. Đặt phòng, đặt xe, yêu cầu nội bộ: bật thêm khi cần, không tính thêm tiền. <a class="xcn" href="/chuc-nang-theo-goi#bat-them">Xem các phần bật thêm</a></p></div>
    <div class="card"><h3>Đúng nghiệp vụ Việt Nam</h3><p>Lương gross–net, BHXH, BHYT, BHTN, thuế TNCN. Tờ khai 05/KK, D02-LT. Nghỉ việc theo Bộ luật Lao động 2019. An toàn vệ sinh lao động nhóm 1–6. Lương sản phẩm, lương khoán, máy chấm công.</p></div>
    <div class="card"><h3>Tuyển dụng có AI</h3><p>Đăng tin lên tuyendung.sapiones.com. Phỏng vấn AI miễn phí 10 ứng viên đầu, sau đó trả theo ứng viên. Credit không hết hạn.</p></div>
    <div class="card"><h3>App cho nhân viên</h3><p>Xem phiếu lương, chấm công, xin nghỉ ngay trên điện thoại. Có trên App Store và Google Play.</p></div>
@@ -404,22 +422,50 @@ document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const [ns,qt,da
   $('ns').value=ns;$('qt').value=qt;$('da').value=da;$('da-on').checked=+da>0;$('cp-on').checked=false;$('cp').value=0;$('mh-on').checked=false;$('mh').value=0;$('ai').value=0;calc();
   $('tinh').scrollIntoView({behavior:'smooth'})});
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('mo-bg').addEventListener('click',()=>{
-  const d=new Date(),L=last;
-  $('pdf').innerHTML=`<h1>Báo giá Sapiones</h1><div>Ngày ${d.toLocaleDateString('vi-VN')}</div>
-   <table><tr><th>Phần</th><th class="n">Số người</th><th class="n">Miễn phí</th><th class="n">Tính</th><th class="n">Đơn giá/tháng</th><th class="n">Mỗi tháng</th></tr>
-   ${L.rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]||'–'}</td><td class="n">${r[3]}</td><td class="n">${typeof r[5]==='number'?f(r[5]):r[5]}</td><td class="n">${L.ent&&r[5]==='theo bậc'?'Liên hệ':f(r[4])}</td></tr>`).join('')}
-   <tr><td colspan="5"><b>Cộng mỗi tháng</b></td><td class="n"><b>${L.ent?'Liên hệ báo giá':f(L.m)}</b></td></tr></table>
-   ${L.ent?`<div class="tot">${KL[KY]}: Liên hệ báo giá (gói Enterprise, trên 3.000 người chỉ nhận phiếu lương)</div>`:`<div class="tot">${KL[KY]}: ${f(L.tot)}</div>`}
-   ${L.cnT&&!L.ent?`<div>Phiếu lương ${L.cnT} người, lũy tiến: 1–200: 39.000đ; 201–500: 32.000đ; 501–1.000: 26.000đ; 1.001–3.000: 19.000đ. Giá bậc nào chỉ áp cho người nằm trong bậc đó.</div>`:''}
-   <div>Phí quản trị, nhân viên và phiếu lương trả trước cho kỳ: ${f(L.pre)}${KY===12?' (1 năm trả 10 tháng)':''}</div>
-   ${L.sv?`<div><b>${KY===12?'Tặng 2 tháng phí nhân sự':'Giảm 5% phí nhân sự'}: −${f(L.sv)}</b> so với trả theo quý</div>`:''}<div></div>
-   ${L.d?`<div>Dự án, Chi phí công tác, Mua hàng: ${f(L.d)}/tháng × ${KY} tháng = ${f(KY*L.d)}, tính theo người dùng thật từng tháng, không áp ưu đãi kỳ.</div>`:''}
-   ${L.mh?`<div>Mua hàng / Sourcing: triển khai theo yêu cầu, liên hệ để đăng ký (bsdinsight.com/contact).</div>`:''}
-   ${KY===3&&L.h?`<div>Mua 1 năm: ${f(10*L.h+12*L.d)}, tiết kiệm ${f(2*L.h)}</div>`:''}
-   ${L.ai?`<p>Credit AI cần mua (tính riêng): ${f(L.aiM)} — ${L.ai} ứng viên, miễn phí 10.</p>`:''}
-   <p style="margin-top:14px;font-size:12px">Giá không chịu thuế GTGT. Kỳ mua theo quý (3 tháng), 6 tháng giảm 5%, hoặc 1 năm chỉ trả 10 tháng; ưu đãi kỳ áp cho phí quản trị, nhân viên và phiếu lương. Dự án, Chi phí công tác, Mua hàng tính theo người dùng thật từng tháng. Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị. Vượt mức thì tính phí cho tất cả mọi người. Gia hạn kỳ tiếp theo theo số người thực tế. Thanh toán chuyển khoản VietQR.</p>
-   <p style="font-size:12px">Sapiones — sản phẩm của BSD · sapiones.com</p>`;
+// Báo giá: chi tiết chức năng lấy từ trang /chuc-nang-theo-goi để chỉ có một nơi giữ nội dung.
+let cnP=null;
+const taiCN=()=>cnP||(cnP=fetch('/chuc-nang-theo-goi').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+  const d=new DOMParser().parseFromString(t,'text/html'),o={};
+  d.querySelectorAll('.cn').forEach(e=>o[e.id]={ten:e.dataset.ten,gia:(e.querySelector('.cn-g')||{}).textContent||'',mo:(e.querySelector('.cn-i')||{}).textContent||'',y:[...e.querySelectorAll('li')].map(x=>x.textContent)});
+  if(!o['quan-tri'])throw 0;return o}).catch(e=>{cnP=null;throw e}));
+const so=n=>n.toLocaleString('vi-VN');
+function inBaoGia(CN){
+  const L=last,cty=$('cty').value.trim(),[qt,nv,cn,da,cp,mh]=L.rows,dong=(ten,n,gia,tien,c='')=>`<tr class="${c}"><td>${ten}</td><td class="n">${n}</td><td class="n">${gia}</td><td class="n">${tien}</td></tr>`;
+  const hang=r=>r[1]?dong(r[0],so(r[1]),f(r[5]),r[2]?'Miễn phí':f(r[4])):'';
+  let pl='';
+  if(cn[1]){
+    if(L.ent)pl=dong(cn[0],so(cn[1]),'Liên hệ báo giá','Liên hệ báo giá');
+    else if(cn[2])pl=dong(cn[0],so(cn[1]),'theo bậc','Miễn phí');
+    else{pl=dong(cn[0],so(cn[1]),'theo bậc',f(cn[4]));let p=0;
+      for(const [c,g] of BAC){if(cn[1]>p){const k=Math.min(cn[1],c)-p;pl+=dong(`Người thứ ${so(p+1)} – ${so(p+k)}`,so(k),f(g),f(k*g),'phu')}p=c}}
+  }
+  const ky=KY===3?'Quý (3 tháng)':KY===6?'6 tháng (giảm 5% phí nhân sự)':'1 năm (trả 10 tháng phí nhân sự)';
+  const muc=['quan-tri',nv[1]&&'nhan-vien',cn[1]&&'phieu-luong',da[1]&&'du-an',cp[1]&&'cong-tac',mh[1]&&'mua-hang',L.ai&&'phong-van-ai','bat-them'].filter(Boolean);
+  $('pdf').innerHTML=`<div class="dau"><div><b>Sapiones</b><br>Quản trị nhân sự, sản phẩm của BSD</div><div>sapiones.com<br>Ngày lập: ${new Date().toLocaleDateString('vi-VN')}</div></div>
+   <h1>Báo giá phần mềm Sapiones</h1>
+   ${cty?`<div class="kh">Kính gửi: <b>${esc(cty)}</b></div>`:''}
+   <div>Tổng số nhân sự: <b>${so(L.ns)} người</b> · Kỳ thanh toán: <b>${ky}</b></div>
+   <h2>1. Phí mỗi tháng</h2>
+   <table><thead><tr><th>Hạng mục</th><th class="n">Số người</th><th class="n">Đơn giá/người/tháng</th><th class="n">Thành tiền/tháng</th></tr></thead><tbody>
+   ${hang(qt)}${hang(nv)}${pl}${hang(da)}${hang(cp)}${mh[1]?dong('Mua hàng / Sourcing<br>Triển khai theo yêu cầu',so(mh[1]),f(mh[5]),f(mh[4])):''}
+   <tr class="cong"><td colspan="3">Cộng mỗi tháng</td><td class="n">${L.ent?'Liên hệ báo giá':f(L.m)}</td></tr></tbody></table>
+   <h2>2. Tổng tiền của kỳ</h2>
+   ${L.ent?`<p>Liên hệ báo giá: gói Enterprise, trên ${so(PL_MAX)} người chỉ nhận phiếu lương. Đặt lịch tư vấn tại bsdinsight.com/contact.</p>`:`<table><tbody>
+   <tr><td>Phí quản trị, nhân viên và phiếu lương${L.h?`: ${f(L.h)} × ${KY} tháng`:''}</td><td class="n">${L.h?f(L.h*KY):'Miễn phí'}</td></tr>
+   ${L.sv?`<tr><td>${KY===12?'Ưu đãi kỳ 1 năm: tặng 2 tháng phí nhân sự':'Ưu đãi kỳ 6 tháng: giảm 5% phí nhân sự'}</td><td class="n">−${f(L.sv)}</td></tr>`:''}
+   ${L.d?`<tr><td>Phần mua thêm: ${f(L.d)} × ${KY} tháng (không áp ưu đãi kỳ)</td><td class="n">${f(L.d*KY)}</td></tr>`:''}
+   <tr class="tot"><td>${KL[KY]}</td><td class="n">${f(L.tot)}</td></tr></tbody></table>`}
+   ${L.ai?`<p>Phỏng vấn AI, tính riêng bằng credit trả trước: ${so(L.ai)} ứng viên, miễn phí 10 ứng viên đầu, tính ${so(L.aiT)} × ${f(AI)} = <b>${f(L.aiM)}</b>. Không cộng vào tổng của kỳ.</p>`:''}
+   <p class="nho">Giá không chịu thuế GTGT. Phí quản trị, nhân viên và phiếu lương trả trước đầu kỳ. Dự án, Chi phí công tác, Mua hàng tính theo người dùng thật từng tháng, nên số tiền thực tế có thể khác.${cn[1]&&!L.ent&&!cn[2]?' Phiếu lương tính lũy tiến: giá của bậc nào chỉ áp cho những người nằm trong bậc đó.':''} Miễn phí cho công ty tối đa 10 người, trong đó có 1 quản trị; vượt mức thì tính phí cho tất cả mọi người. Thanh toán bằng chuyển khoản VietQR.</p>
+   <h2 class="trang">3. Chức năng của các hạng mục đã chọn</h2>
+   ${muc.map(k=>CN[k]).map(c=>`<h3>${esc(c.ten)}${c.gia?` <span>· ${esc(c.gia)}</span>`:''}</h3>${c.mo?`<div>${esc(c.mo)}</div>`:''}<ul>${c.y.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
+   <div class="nho cuoi">Danh sách chức năng: sapiones.com/chuc-nang-theo-goi · Bảng giá: sapiones.com/bang-gia · Liên hệ: bsdinsight.com/contact</div>`;
+}
+$('mo-bg').addEventListener('click',async()=>{
+  const b=$('mo-bg');b.disabled=true;$('bg-loi').hidden=true;
+  try{inBaoGia(await taiCN())}catch(e){$('bg-loi').hidden=false;return}finally{b.disabled=false}
+  const t=document.title;document.title='Báo giá Sapiones'+($('cty').value.trim()?' - '+$('cty').value.trim():'');
+  addEventListener('afterprint',()=>{document.title=t},{once:true});
   setTimeout(()=>window.print(),50);
 });
 calc();

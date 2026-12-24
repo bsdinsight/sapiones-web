@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chức năng theo từng mục giá | Sapiones</title>
+<link rel="canonical" href="https://sapiones.com/chuc-nang-theo-goi">
+<meta name="description" content="Mỗi mức giá Sapiones gồm những chức năng gì: người quản trị nhân sự, nhân viên dùng app/web, người chỉ nhận phiếu lương, Dự án, Chi phí công tác, Phỏng vấn AI.">
+<meta property="og:title" content="Chức năng theo từng mục giá | Sapiones">
+<meta property="og:description" content="Mỗi mức giá Sapiones gồm những chức năng gì: người quản trị nhân sự, nhân viên dùng app/web, người chỉ nhận phiếu lương, Dự án, Chi phí công tác, Phỏng vấn AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sapiones.com/chuc-nang-theo-goi">
+<meta property="og:image" content="https://sapiones.com/img/og/bang-gia.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sapiones.com/img/og/bang-gia.jpg">
+<link rel="icon" type="image/png" href="/assets/logo_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#4F46E5; --cyan:#06B6D4; --ink:#0F172A; --slate:#475569; --mute:#94A3B8;
+  --bg:#fff; --soft:#F8FAFC; --line:#E2E8F0; --grad:linear-gradient(135deg,#4F46E5,#06B6D4);
+  --shadow:0 10px 30px -12px rgba(15,23,42,.18); --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:12px 22px;border-radius:12px;transition:.2s;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 20px -8px rgba(79,70,229,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(79,70,229,.7)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+.eyebrow{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);background:#EEF2FF;padding:6px 14px;border-radius:999px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;font-family:Arial Black,Inter,sans-serif}
+.nav-links{display:flex;align-items:center;gap:30px;font-weight:500;font-size:15px;color:var(--slate)}
+.nav-links a:hover{color:var(--indigo)}
+.nav-cta{display:flex;gap:12px;align-items:center}
+@media(max-width:820px){.nav-links{display:none}.nav-cta .btn-ghost{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:84px 0 70px;background:radial-gradient(1100px 480px at 78% -8%,#EEF2FF 0%,transparent 60%),radial-gradient(800px 420px at 8% 12%,#ECFEFF 0%,transparent 55%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.hero h1{font-size:50px;line-height:1.08;font-weight:900;letter-spacing:-.03em}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{margin-top:20px;font-size:19px;color:var(--slate);max-width:560px}
+.hero .cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .note{margin-top:22px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero h1{font-size:38px}}
+
+/* hero visual mockup */
+.mock{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.dot{width:11px;height:11px;border-radius:50%}
+.mock-body{padding:20px}
+.mock-title{font-weight:700;font-size:15px;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{padding:16px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.stat .n{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.stat .l{font-size:12.5px;color:var(--slate);margin-top:2px}
+.stat .n.gi{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bars{margin-top:14px;display:flex;align-items:flex-end;gap:9px;height:74px;padding:12px;background:var(--soft);border-radius:14px;border:1px solid var(--line)}
+.bars i{flex:1;border-radius:6px 6px 0 0;background:var(--grad);opacity:.85}
+
+/* sections */
+section.pad{padding:84px 0}
+.center{text-align:center;max-width:720px;margin:0 auto 52px}
+.center h2{font-size:36px;font-weight:850;letter-spacing:-.025em;margin-top:14px}
+.center p{margin-top:14px;font-size:18px;color:var(--slate)}
+.soft{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* trust */
+.trust{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap;color:var(--mute);font-weight:600;font-size:14.5px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
+.trust b{color:var(--slate)}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:920px){.feat{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.22s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#dcdfe6}
+.ico{width:48px;height:48px;border-radius:13px;background:var(--grad);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2}
+.card h3{font-size:18.5px;font-weight:700}
+.card p{margin-top:9px;color:var(--slate);font-size:15px}
+
+/* manufacturing */
+.mfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:920px){.mfg-grid{grid-template-columns:1fr}}
+.checks{margin-top:22px;display:grid;gap:14px}
+.chk{display:flex;gap:13px;align-items:flex-start}
+.chk .c{flex:none;width:26px;height:26px;border-radius:8px;background:#EEF2FF;display:grid;place-items:center;color:var(--indigo);font-weight:800}
+.chk b{font-weight:650}.chk span{color:var(--slate);font-size:15px}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+@media(max-width:920px){.tiers{grid-template-columns:1fr}}
+.tier{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column}
+.tier.hot{border:2px solid var(--indigo);box-shadow:var(--shadow);position:relative}
+.tier.hot .tag{position:absolute;top:-13px;left:30px;background:var(--grad);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
+.tier h3{font-size:21px;font-weight:800}
+.tier .price{font-size:15px;color:var(--slate);margin:6px 0 18px}
+.tier ul{list-style:none;display:grid;gap:11px;margin-bottom:24px}
+.tier li{display:flex;gap:10px;font-size:15px;color:var(--slate)}
+.tier li::before{content:"✓";color:var(--cyan);font-weight:800}
+.tier .btn{margin-top:auto;justify-content:center}
+
+/* cta band */
+.band{background:var(--grad);border-radius:26px;padding:56px;text-align:center;color:#fff;box-shadow:0 24px 50px -20px rgba(79,70,229,.55)}
+.band h2{font-size:34px;font-weight:850;letter-spacing:-.02em}
+.band p{margin-top:12px;font-size:18px;opacity:.92}
+.band .cta{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.band .btn-primary{background:#fff;color:var(--indigo)}
+.band .btn-ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.band .btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff;border-color:#fff}
+
+/* footer */
+footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--slate)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot .brand{font-size:18px}.foot .mark{width:32px;height:32px;font-size:18px;border-radius:9px}
+.foot a:hover{color:var(--indigo)}
+.copy{margin-top:24px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:22px}
+
+.ph{padding:70px 0 46px;background:radial-gradient(1000px 420px at 80% -10%,#EEF2FF 0%,transparent 60%),radial-gradient(700px 380px at 5% 10%,#ECFEFF 0%,transparent 55%)}
+.ph h1{font-size:44px;line-height:1.12;font-weight:900;letter-spacing:-.03em;margin-top:14px;max-width:860px}
+.ph h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ph p.lead{margin-top:18px;font-size:19px;color:var(--slate);max-width:760px}
+.ph .cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.crumb{font-size:14px;color:var(--mute)}.crumb a:hover{color:var(--indigo)}
+@media(max-width:820px){.ph h1{font-size:32px}}
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.sec h2{font-size:30px;font-weight:850;letter-spacing:-.02em;max-width:820px}
+.sec>.wrap>p.sub{margin-top:10px;font-size:17px;color:var(--slate);max-width:780px}
+.prose{max-width:820px;margin-top:18px;font-size:17px;color:#1E293B}
+.prose p{margin-top:12px}.prose ul,.prose ol{margin:12px 0 0 22px;display:grid;gap:8px}
+.prose b{color:var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start;margin-top:26px}
+.split.rev{grid-template-columns:1.25fr 1fr}.split.rev .shot{order:-1}
+@media(max-width:920px){.split,.split.rev{grid-template-columns:1fr}.split.rev .shot{order:0}}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13.5px;color:var(--slate);padding:10px 14px;border-top:1px solid var(--line);background:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+@media(max-width:920px){.grid3{grid-template-columns:1fr}}
+.grid3 .card h3{font-size:17px}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:24px;max-width:860px}
+.steps li{list-style:none;counter-increment:s;display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:10px;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block}.steps span{color:var(--slate);font-size:15.5px}
+table.t{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.t th,table.t td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{background:var(--soft);font-weight:700}
+table.t td.n,table.t th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.t tr.tot td{font-weight:800;background:#EEF2FF}
+.note{margin-top:14px;font-size:14px;color:var(--mute)}
+.faq{margin-top:22px;display:grid;gap:12px;max-width:860px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.faq summary{font-weight:700;cursor:pointer;font-size:16.5px}
+.faq details p{margin-top:10px;color:var(--slate)}
+.price-big{font-size:34px;font-weight:900;letter-spacing:-.02em;margin:4px 0 2px}
+.price-big small{font-size:15px;font-weight:600;color:var(--slate)}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:920px){.rel{grid-template-columns:1fr}}
+.rel a{display:block;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;font-weight:650}
+.rel a span{display:block;font-weight:500;font-size:14px;color:var(--slate);margin-top:4px}
+.rel a:hover{border-color:var(--indigo);color:var(--indigo)}
+.tier li{display:block;position:relative;padding-left:22px}.tier li::before{position:absolute;left:0;top:0}
+.nav-links a,.nav-cta .btn{white-space:nowrap}
+@media(max-width:1100px){.nav-links{gap:12px}}
+@media(max-width:995px){.nav-links{display:none}}
+
+/* ---- chức năng theo mục giá ---- */
+.cn-toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cn-toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14.5px}
+.cn-toc a:hover{border-color:var(--indigo);color:var(--indigo)}
+.cn{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:28px;margin-top:20px;scroll-margin-top:90px}
+.cn:target{border-color:var(--indigo);box-shadow:var(--shadow)}
+.cn-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
+.cn-h h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.cn-g{font-weight:800;color:var(--indigo);font-size:16.5px}
+.cn-i{color:var(--slate);margin-top:8px}
+.cn ul{list-style:none;display:grid;gap:10px;margin-top:16px}
+.cn li{position:relative;padding-left:26px;font-size:15.5px}
+.cn li::before{content:"✓";position:absolute;left:0;color:var(--cyan);font-weight:800}
+.cn li.ko::before{content:"–";color:var(--mute)}
+.cn li a{color:var(--indigo);font-weight:600}
+@media(max-width:600px){.cn{padding:20px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="mark">S</span>Sapiones</a>
+  <div class="nav-links"><a href="/#features">Tính năng</a><a href="/#mfg">Chuyên ngành</a><a href="/bang-gia">Bảng giá</a><a href="/huong-dan/">Hướng dẫn</a><a href="/blog/">Blog</a><a href="https://tuyendung.sapiones.com" target=_blank rel=noopener>Tuyển dụng</a></div>
+  <div class="nav-cta"><a class="btn btn-ghost" href="https://demo.sapiones.com" target="_blank" rel="noopener">Demo Login</a><a class="btn btn-primary" href="/dang-ky">Dùng thử miễn phí</a></div>
+</div></nav>
+
+<header class="ph"><div class="wrap">
+  <div class="crumb"><a href="/">Sapiones</a> › <a href="/bang-gia">Bảng giá</a> › Chức năng</div>
+  <h1>Mỗi mức giá gồm <span class="g">những chức năng gì</span></h1>
+  <p class="lead">Danh sách chức năng của từng mục thu tiền trên bảng giá Sapiones.</p>
+  <div class="cn-toc"><a href="#quan-tri">Người quản trị nhân sự</a><a href="#nhan-vien">Nhân viên dùng app/web</a><a href="#phieu-luong">Người chỉ nhận phiếu lương</a><a href="#bat-them">Bật thêm khi cần, không tính thêm tiền</a><a href="#du-an">Dự án</a><a href="#cong-tac">Chi phí công tác</a><a href="#mua-hang">Mua hàng / Sourcing</a><a href="#phong-van-ai">Phỏng vấn AI</a></div>
+  <div class="cta"><a class="btn btn-primary" href="/bang-gia">Tính giá cho công ty bạn</a></div>
+</div></header>
+
+<!-- Bộ tính ở /bang-gia đọc các khối .cn này để in vào báo giá: giữ nguyên id. -->
+<section class="sec" style="border-top:0;padding-top:16px"><div class="wrap">
+  <article class="cn" id="quan-tri" data-ten="Người quản trị nhân sự">
+   <div class="cn-h"><h2>Người quản trị nhân sự</h2><span class="cn-g">1.399.000đ/người/tháng</span></div>
+   <p class="cn-i">Người vận hành nhân sự cho cả công ty.</p>
+   <ul>
+    <li><b>Hồ sơ và hợp đồng:</b> hồ sơ nhân viên, người phụ thuộc, hợp đồng, điều chuyển, bổ nhiệm, điều chỉnh lương, khen thưởng, kỷ luật.</li>
+    <li><b>Chấm công:</b> ca làm việc, bảng công tháng, tăng ca, nghỉ phép, nghỉ lễ; nhập dữ liệu máy chấm công.</li>
+    <li><b>Tính lương:</b> gross sang net, BHXH, BHYT, BHTN, thuế TNCN, lương sản phẩm, lương khoán; phiếu lương PDF.</li>
+    <li><b>Kê khai:</b> tổng hợp tờ khai thuế TNCN 05/KK và BHXH D02-LT từ phiếu lương, xuất Excel.</li>
+    <li><b>Tuyển dụng và nhận việc:</b> yêu cầu tuyển, theo dõi ứng viên, chấm điểm phỏng vấn, kế hoạch cho người mới.</li>
+    <li><b>Đánh giá:</b> đợt đánh giá KPI, mục tiêu OKR.</li>
+    <li><b>Tổ chức và kiểm soát:</b> cơ cấu tổ chức, duyệt nhiều cấp, trang tổng quan, nhật ký thay đổi dữ liệu nhạy cảm.</li>
+    <li>Kho tri thức nội bộ.</li>
+    <li>Có luôn các chức năng của nhân viên, không tính thêm 79.000đ.</li>
+   </ul>
+  </article>
+  <article class="cn" id="nhan-vien" data-ten="Nhân viên dùng app/web">
+   <div class="cn-h"><h2>Nhân viên dùng app/web</h2><span class="cn-g">79.000đ/người/tháng</span></div>
+   <p class="cn-i">Nhân viên tự làm việc của mình trên điện thoại hoặc web. Đã gồm phiếu lương.</p>
+   <ul>
+    <li>Xem và tải phiếu lương.</li>
+    <li>Chấm công, xem bảng công.</li>
+    <li>Xin nghỉ phép, xem lịch nghỉ.</li>
+    <li>Xem hồ sơ, giấy tờ của mình; khai người phụ thuộc.</li>
+    <li>Nhận việc được giao; tự đánh giá KPI, cập nhật OKR.</li>
+    <li>Tra cứu quy định, tài liệu công ty; nhận thông báo.</li>
+    <li><b>Trưởng bộ phận:</b> duyệt đơn và chấm đánh giá cho nhóm mình, vẫn 79.000đ.</li>
+   </ul>
+  </article>
+  <article class="cn" id="phieu-luong" data-ten="Người chỉ nhận phiếu lương">
+   <div class="cn-h"><h2>Người chỉ nhận phiếu lương</h2><span class="cn-g">từ 39.000đ/người/tháng, theo bậc</span></div>
+   <p class="cn-i">Người lao động không dùng app/web trong tháng.</p>
+   <ul>
+    <li>Có hồ sơ, được tính công, tính lương, BHXH và thuế như mọi nhân viên.</li>
+    <li>Có phiếu lương PDF để công ty in và phát.</li>
+    <li class="ko"><b>Không gồm:</b> đăng nhập app/web. Tháng nào dùng app/web thì tính 79.000đ thay cho giá phiếu lương.</li>
+   </ul>
+  </article>
+  <article class="cn" id="bat-them" data-ten="Bật thêm khi cần, không tính thêm tiền">
+   <div class="cn-h"><h2>Bật thêm khi cần, không tính thêm tiền</h2></div>
+   <p class="cn-i">Dùng với phần Người quản trị nhân sự và Nhân viên dùng app/web. Workspace mới chưa bật sẵn các phần này.</p>
+   <ul>
+    <li>Đào tạo, học trực tuyến, chứng chỉ tự cấp khi hoàn thành khoá.</li>
+    <li><b>An toàn lao động:</b> huấn luyện nhóm 1–6, khám sức khoẻ, tai nạn lao động, thiết bị nghiêm ngặt.</li>
+    <li><b>Phúc lợi:</b> danh mục, điều kiện hưởng, phụ cấp sang phiếu lương.</li>
+    <li>Đặt phòng họp, xe, thiết bị.</li>
+    <li>Yêu cầu nội bộ gửi HR, IT, hành chính.</li>
+    <li><b>Nghỉ việc:</b> thời hạn báo trước, trợ cấp thôi việc, bàn giao, quyết định.</li>
+   </ul>
+  </article>
+  <article class="cn" id="du-an" data-ten="Dự án">
+   <div class="cn-h"><h2>Dự án</h2><span class="cn-g">79.000đ/người dùng/tháng</span></div>
+   
+   <ul>
+    <li>Dự án có mục tiêu, hạn, ngân sách dự kiến, đơn vị chủ trì; dự án riêng tư chỉ người được phép mới thấy.</li>
+    <li>Họp, ghi kết luận, giao việc ngay từ cuộc họp.</li>
+    <li>Mỗi việc một người phụ trách; tiếp nhận hoặc từ chối có lý do.</li>
+    <li>Hạn gốc được giữ; đổi hạn phải xin gia hạn và có người duyệt.</li>
+    <li>Cấp trên theo dõi việc của cấp dưới; nối với OKR.</li>
+   </ul>
+  </article>
+  <article class="cn" id="cong-tac" data-ten="Chi phí công tác">
+   <div class="cn-h"><h2>Chi phí công tác</h2><span class="cn-g">59.000đ/người dùng/tháng</span></div>
+   
+   <ul>
+    <li>Kế hoạch công tác, dự toán theo định mức công ty tự khai.</li>
+    <li>Đề nghị tạm ứng, quyết toán, đề nghị thanh toán kèm ảnh chứng từ; cảnh báo trùng hoá đơn.</li>
+    <li>Duyệt nhiều cấp.</li>
+    <li><b>Sổ tạm ứng từng nhân viên:</b> số dư, quá hạn, nhắc hoàn ứng.</li>
+    <li><b>Xuất Excel cho kế toán. Không gồm:</b> ghi bút toán, chuyển tiền.</li>
+   </ul>
+  </article>
+  <article class="cn" id="mua-hang" data-ten="Mua hàng / Sourcing">
+   <div class="cn-h"><h2>Mua hàng / Sourcing</h2><span class="cn-g">79.000đ/người dùng/tháng</span></div>
+   
+   <ul>
+    <li>Triển khai theo yêu cầu, <a href="https://bsdinsight.com/contact" target="_blank" rel="noopener">liên hệ để đăng ký</a>.</li>
+   </ul>
+  </article>
+  <article class="cn" id="phong-van-ai" data-ten="Phỏng vấn AI">
+   <div class="cn-h"><h2>Phỏng vấn AI</h2><span class="cn-g">53.000đ/ứng viên</span></div>
+   
+   <ul>
+    <li>AI phỏng vấn ứng viên, tóm tắt buổi phỏng vấn cho người tuyển dụng.</li>
+    <li>Sàng lọc CV, soạn câu hỏi và tóm tắt không tính tiền; chỉ tính một lần khi ứng viên trả lời câu đầu tiên.</li>
+    <li>10 ứng viên đầu miễn phí, một lần cho mỗi công ty. Credit không hết hạn.</li>
+    <li>AI chỉ hỗ trợ, người tuyển dụng quyết định.</li>
+   </ul>
+  </article>
+</div></section>
+
+<section class="pad"><div class="wrap"><div class="band">
+  <h2>Bắt đầu miễn phí ngay hôm nay</h2>
+  <p>Tới 10 người, trong đó có 1 quản trị, không giới hạn thời gian.</p>
+  <div class="cta"><a class="btn btn-primary" href="/dang-ky">Tạo workspace miễn phí</a>
+  <a class="btn btn-ghost" href="https://demo.sapiones.com" target="_blank" rel="noopener">Xem trên bản demo</a></div>
+</div></div></section>
+</body>
+</html>
