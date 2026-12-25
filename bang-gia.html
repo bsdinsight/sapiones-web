@@ -197,6 +197,7 @@ table.t tr.tot td{font-weight:800;background:#EEF2FF}
 .res .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .res .big{font-size:28px;overflow-wrap:anywhere;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:4px}
 .res .sub{font-size:16px;opacity:.95;margin-top:6px}
+.res .sub .to-y{display:table;margin-top:4px}
 .res table{width:100%;border-collapse:collapse;margin-top:20px;background:rgba(255,255,255,.12);border-radius:14px;overflow:hidden;font-size:14.5px}
 .res td,.res th{padding:9px 12px;text-align:left}
 .res th{font-size:12px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.04em}
@@ -393,7 +394,7 @@ function calc(){
   $('o-k').textContent=KL[KY];
   $('o-6').textContent=f(tot);
   $('o-save').hidden=!(KY!==3&&sv>0);$('o-save').textContent=y?'Tặng 2 tháng phí nhân sự: −'+f(sv)+' so với trả theo quý':'Giảm 5% phí nhân sự: −'+f(sv)+' so với trả theo quý';
-  $('o-sub').innerHTML=!m?'<b>Miễn phí.</b> Thêm người để xem giá.':KY!==3&&h?`Quy ra mỗi tháng <b>${f(Math.round(tot/KY))}</b> · giá tháng thường ${f(m)}${d?`<br>Gồm phí nhân sự trả trước ${f(pre)}${mn}`:''}`:(h?`Mỗi tháng <b>${f(m)}</b> · <a href="#" class="to-y">Mua 1 năm: <b>${f(10*h+12*d)}</b>, tiết kiệm ${f(2*h)} →</a>`:`Mỗi tháng <b>${f(m)}</b>${d?' · phí nhân sự đang miễn phí; Dự án, Chi phí công tác, Mua hàng tính theo người dùng thật từng tháng':''}`);
+  $('o-sub').innerHTML=!m?'<b>Miễn phí.</b> Thêm người để xem giá.':KY!==3&&h?`Quy ra mỗi tháng <b>${f(Math.round(tot/KY))}</b> · giá tháng thường ${f(m)}${d?`<br>Gồm phí nhân sự trả trước ${f(pre)}${mn}`:''}`:(h?`Mỗi tháng <b>${f(m)}</b><a href="#" class="to-y">Mua 1 năm: <b>${f(10*h+12*d)}</b>, tiết kiệm ${f(2*h)} →</a>`:`Mỗi tháng <b>${f(m)}</b>${d?' · phí nhân sự đang miễn phí; Dự án, Chi phí công tác, Mua hàng tính theo người dùng thật từng tháng':''}`);
   if(ent){$('o-6').textContent='Liên hệ báo giá';$('o-save').hidden=true;
     $('o-sub').innerHTML=`Trên ${PL_MAX.toLocaleString('vi-VN')} người chỉ nhận phiếu lương: gói Enterprise. <a href="https://bsdinsight.com/contact" target="_blank" rel="noopener">Đặt lịch tư vấn →</a>`}
   $('o-t').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1].toLocaleString('vi-VN')}</td><td class="n">${ent&&r[5]==='theo mức'?'Liên hệ':r[2]?'Miễn phí':f(r[4])}</td></tr>`).join('')
