@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hướng dẫn chi tiêu: từ kế hoạch công tác tới quyết toán | Sapiones</title>
+<link rel="canonical" href="https://sapiones.com/huong-dan/chi-tieu">
+<meta name="description" content="Kế hoạch công tác, tạm ứng, quyết toán, hoá đơn, chia chi phí cho đơn vị và dự án, phân tích chi tiêu.">
+<meta property="og:title" content="Hướng dẫn chi tiêu: từ kế hoạch công tác tới quyết toán | Sapiones">
+<meta property="og:description" content="Kế hoạch công tác, tạm ứng, quyết toán, hoá đơn, chia chi phí cho đơn vị và dự án, phân tích chi tiêu.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sapiones.com/huong-dan/chi-tieu">
+<meta property="og:image" content="https://sapiones.com/img/og/huong-dan.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sapiones.com/img/og/huong-dan.jpg">
+<link rel="icon" type="image/png" href="/assets/logo_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#4F46E5; --cyan:#06B6D4; --ink:#0F172A; --slate:#475569; --mute:#94A3B8;
+  --bg:#fff; --soft:#F8FAFC; --line:#E2E8F0; --grad:linear-gradient(135deg,#4F46E5,#06B6D4);
+  --shadow:0 10px 30px -12px rgba(15,23,42,.18); --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:12px 22px;border-radius:12px;transition:.2s;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 20px -8px rgba(79,70,229,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(79,70,229,.7)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+.eyebrow{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);background:#EEF2FF;padding:6px 14px;border-radius:999px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;font-family:Arial Black,Inter,sans-serif}
+.nav-links{display:flex;align-items:center;gap:30px;font-weight:500;font-size:15px;color:var(--slate)}
+.nav-links a:hover{color:var(--indigo)}
+.nav-cta{display:flex;gap:12px;align-items:center}
+@media(max-width:820px){.nav-links{display:none}.nav-cta .btn-ghost{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:84px 0 70px;background:radial-gradient(1100px 480px at 78% -8%,#EEF2FF 0%,transparent 60%),radial-gradient(800px 420px at 8% 12%,#ECFEFF 0%,transparent 55%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.hero h1{font-size:50px;line-height:1.08;font-weight:900;letter-spacing:-.03em}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{margin-top:20px;font-size:19px;color:var(--slate);max-width:560px}
+.hero .cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .note{margin-top:22px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero h1{font-size:38px}}
+
+/* hero visual mockup */
+.mock{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.dot{width:11px;height:11px;border-radius:50%}
+.mock-body{padding:20px}
+.mock-title{font-weight:700;font-size:15px;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{padding:16px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.stat .n{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.stat .l{font-size:12.5px;color:var(--slate);margin-top:2px}
+.stat .n.gi{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bars{margin-top:14px;display:flex;align-items:flex-end;gap:9px;height:74px;padding:12px;background:var(--soft);border-radius:14px;border:1px solid var(--line)}
+.bars i{flex:1;border-radius:6px 6px 0 0;background:var(--grad);opacity:.85}
+
+/* sections */
+section.pad{padding:84px 0}
+.center{text-align:center;max-width:720px;margin:0 auto 52px}
+.center h2{font-size:36px;font-weight:850;letter-spacing:-.025em;margin-top:14px}
+.center p{margin-top:14px;font-size:18px;color:var(--slate)}
+.soft{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* trust */
+.trust{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap;color:var(--mute);font-weight:600;font-size:14.5px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
+.trust b{color:var(--slate)}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:920px){.feat{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.22s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#dcdfe6}
+.ico{width:48px;height:48px;border-radius:13px;background:var(--grad);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2}
+.card h3{font-size:18.5px;font-weight:700}
+.card p{margin-top:9px;color:var(--slate);font-size:15px}
+
+/* manufacturing */
+.mfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:920px){.mfg-grid{grid-template-columns:1fr}}
+.checks{margin-top:22px;display:grid;gap:14px}
+.chk{display:flex;gap:13px;align-items:flex-start}
+.chk .c{flex:none;width:26px;height:26px;border-radius:8px;background:#EEF2FF;display:grid;place-items:center;color:var(--indigo);font-weight:800}
+.chk b{font-weight:650}.chk span{color:var(--slate);font-size:15px}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+@media(max-width:920px){.tiers{grid-template-columns:1fr}}
+.tier{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column}
+.tier.hot{border:2px solid var(--indigo);box-shadow:var(--shadow);position:relative}
+.tier.hot .tag{position:absolute;top:-13px;left:30px;background:var(--grad);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
+.tier h3{font-size:21px;font-weight:800}
+.tier .price{font-size:15px;color:var(--slate);margin:6px 0 18px}
+.tier ul{list-style:none;display:grid;gap:11px;margin-bottom:24px}
+.tier li{display:flex;gap:10px;font-size:15px;color:var(--slate)}
+.tier li::before{content:"✓";color:var(--cyan);font-weight:800}
+.tier .btn{margin-top:auto;justify-content:center}
+
+/* cta band */
+.band{background:var(--grad);border-radius:26px;padding:56px;text-align:center;color:#fff;box-shadow:0 24px 50px -20px rgba(79,70,229,.55)}
+.band h2{font-size:34px;font-weight:850;letter-spacing:-.02em}
+.band p{margin-top:12px;font-size:18px;opacity:.92}
+.band .cta{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.band .btn-primary{background:#fff;color:var(--indigo)}
+.band .btn-ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.band .btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff;border-color:#fff}
+
+/* footer */
+footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--slate)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot .brand{font-size:18px}.foot .mark{width:32px;height:32px;font-size:18px;border-radius:9px}
+.foot a:hover{color:var(--indigo)}
+.copy{margin-top:24px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:22px}
+
+.ph{padding:70px 0 46px;background:radial-gradient(1000px 420px at 80% -10%,#EEF2FF 0%,transparent 60%),radial-gradient(700px 380px at 5% 10%,#ECFEFF 0%,transparent 55%)}
+.ph h1{font-size:44px;line-height:1.12;font-weight:900;letter-spacing:-.03em;margin-top:14px;max-width:860px}
+.ph h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ph p.lead{margin-top:18px;font-size:19px;color:var(--slate);max-width:760px}
+.ph .cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.crumb{font-size:14px;color:var(--mute)}.crumb a:hover{color:var(--indigo)}
+@media(max-width:820px){.ph h1{font-size:32px}}
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.sec h2{font-size:30px;font-weight:850;letter-spacing:-.02em;max-width:820px}
+.sec>.wrap>p.sub{margin-top:10px;font-size:17px;color:var(--slate);max-width:780px}
+.prose{max-width:820px;margin-top:18px;font-size:17px;color:#1E293B}
+.prose p{margin-top:12px}.prose ul,.prose ol{margin:12px 0 0 22px;display:grid;gap:8px}
+.prose b{color:var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start;margin-top:26px}
+.split.rev{grid-template-columns:1.25fr 1fr}.split.rev .shot{order:-1}
+@media(max-width:920px){.split,.split.rev{grid-template-columns:1fr}.split.rev .shot{order:0}}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13.5px;color:var(--slate);padding:10px 14px;border-top:1px solid var(--line);background:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+@media(max-width:920px){.grid3{grid-template-columns:1fr}}
+.grid3 .card h3{font-size:17px}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:24px;max-width:860px}
+.steps li{list-style:none;counter-increment:s;display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:10px;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block}.steps span{color:var(--slate);font-size:15.5px}
+table.t{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.t th,table.t td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{background:var(--soft);font-weight:700}
+table.t td.n,table.t th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.t tr.tot td{font-weight:800;background:#EEF2FF}
+.note{margin-top:14px;font-size:14px;color:var(--mute)}
+.faq{margin-top:22px;display:grid;gap:12px;max-width:860px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.faq summary{font-weight:700;cursor:pointer;font-size:16.5px}
+.faq details p{margin-top:10px;color:var(--slate)}
+.price-big{font-size:34px;font-weight:900;letter-spacing:-.02em;margin:4px 0 2px}
+.price-big small{font-size:15px;font-weight:600;color:var(--slate)}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:920px){.rel{grid-template-columns:1fr}}
+.rel a{display:block;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;font-weight:650}
+.rel a span{display:block;font-weight:500;font-size:14px;color:var(--slate);margin-top:4px}
+.rel a:hover{border-color:var(--indigo);color:var(--indigo)}
+.tier li{display:block;position:relative;padding-left:22px}.tier li::before{position:absolute;left:0;top:0}
+.nav-links a,.nav-cta .btn{white-space:nowrap}
+@media(max-width:1100px){.nav-links{gap:12px}}
+@media(max-width:995px){.nav-links{display:none}}
+
+</style>
+<style>
+.doc{max-width:820px;margin:0 auto;padding:10px 24px 70px;font-size:17px;color:#1E293B}
+.doc h2{font-size:26px;font-weight:850;letter-spacing:-.02em;margin:46px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.doc p{margin-top:12px}.doc ul,.doc ol{margin:12px 0 0 24px;display:grid;gap:7px}
+.doc strong{color:var(--ink)} .doc code{background:#EEF2FF;padding:1px 6px;border-radius:6px;font-size:15px}
+.shots{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 4px}
+.shots figure{width:230px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.shots img{display:block;width:100%;height:auto}
+.shots.wide figure{width:100%;border-radius:12px}
+.shots figcaption{font-size:13px;color:var(--slate);padding:8px 10px;border-top:1px solid var(--line);background:var(--soft)}
+.doc h3{font-size:19px;font-weight:750;margin:24px 0 0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0 4px;font-size:15.5px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+.doc th{background:var(--soft);font-weight:700}
+.soon{margin-top:46px;border:2px dashed #C7D2FE;background:#F5F7FF;border-radius:18px;padding:22px 26px}
+.soon p:first-child{margin-top:0}
+/* mục lục: cột phải bám theo khi cuộn; màn hẹp thì thu gọn ở đầu bài */
+.docgrid{max-width:1140px;margin:0 auto;padding:10px 24px 70px;display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:0 48px;align-items:start}
+.ph h1{max-width:none}
+.docgrid .doc{max-width:none;margin:0;padding:0;grid-column:1;grid-row:1}
+.docgrid .doc>p:first-child{margin-top:0}
+.docgrid .doc h2{scroll-margin-top:84px}
+.toc{grid-column:2;grid-row:1;position:sticky;top:92px;max-height:calc(100vh - 116px);overflow-y:auto;font-size:14.5px;line-height:1.4}
+.toc summary{font-weight:700;color:var(--ink);list-style:none;pointer-events:none;padding-left:14px}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;border-left:2px solid var(--line)}
+.toc a{display:block;padding:5px 0 5px 12px;margin-left:-2px;border-left:2px solid transparent;color:var(--slate)}
+.toc a.on{color:var(--indigo);border-left-color:var(--indigo);font-weight:600}
+@media(max-width:960px){
+.docgrid{grid-template-columns:minmax(0,1fr)}
+.docgrid .doc{grid-row:2}
+.toc{grid-column:1;position:static;max-height:none;margin-bottom:20px;padding:12px 16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:15.5px}
+.toc summary{pointer-events:auto;cursor:pointer;padding-left:0}
+.toc summary::after{content:"▾";float:right;color:var(--slate)}.toc details[open] summary::after{content:"▴"}}
+@media(max-width:700px){.shots figure{width:46%}.shots.wide figure{width:100%}}
+.toc a:hover,.doc a{color:var(--indigo)}
+.vai{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}
+.vai a,.vai div{display:block;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:#fff}
+.vai a:hover{border-color:var(--indigo);box-shadow:var(--shadow)}
+.vai b{font-size:18px}.vai span{display:block;color:var(--slate);font-size:15px;margin-top:6px}
+.vai em{display:inline-block;margin-top:10px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--mute)}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="mark">S</span>Sapiones</a>
+  <div class="nav-links"><a href="/#features">Tính năng</a><a href="/#mfg">Chuyên ngành</a><a href="/bang-gia">Bảng giá</a><a href="/huong-dan/">Hướng dẫn</a><a href="/blog/">Blog</a><a href="https://tuyendung.sapiones.com" target=_blank rel=noopener>Tuyển dụng</a></div>
+  <div class="nav-cta"><a class="btn btn-ghost" href="https://demo.sapiones.com" target="_blank" rel="noopener">Demo Login</a><a class="btn btn-primary" href="/dang-ky">Dùng thử miễn phí</a></div>
+</div></nav>
+<header class="ph"><div class="wrap">
+  <div class="crumb"><a href="/">Sapiones</a> › <a href="/huong-dan/">Hướng dẫn</a> › Công tác và chi tiêu</div>
+  <h1>Hướng dẫn chi tiêu: từ kế hoạch công tác tới quyết toán</h1></div></header><div class="docgrid"><aside class="toc" aria-label="Mục lục"><details open><summary>Trong trang này</summary><ol><li><a href="#1-chuan-bi-khai-mot-lan">1. Chuẩn bị: khai một lần</a></li><li><a href="#2-ke-hoach-cong-tac">2. Kế hoạch công tác</a></li><li><a href="#3-tam-ung">3. Tạm ứng</a></li><li><a href="#4-quyet-toan-va-e-nghi-thanh-toan">4. Quyết toán và đề nghị thanh toán</a></li><li><a href="#5-hoa-on-nhap-tay-hoac-oc-tep-xml">5. Hoá đơn: nhập tay hoặc đọc tệp XML</a></li><li><a href="#6-duyet-va-kiem-hoa-on">6. Duyệt và kiểm hoá đơn</a></li><li><a href="#7-i-nuoc-ngoai-khoan-chi-ngoai-te">7. Đi nước ngoài: khoản chi ngoại tệ</a></li><li><a href="#8-phan-bo-chi-phi">8. Phân bổ chi phí</a></li><li><a href="#9-phan-tich-chi-tieu">9. Phân tích chi tiêu</a></li><li><a href="#cau-hoi-thuong-gap">10. Câu hỏi thường gặp</a></li></ol></details></aside><article class="doc"><p>Nhân viên đi công tác về, tiền bỏ ra trước mà chờ mãi chưa được trả. Kế toán thì ngồi gọi từng người xin lại hoá đơn. Cả hai cùng mệt vì giấy tờ đi lòng vòng. Bài này theo một chuyến đi từ lúc xin đi tới lúc tiền về tay, và cho trưởng bộ phận biết đơn vị mình đã tiêu bao nhiêu.</p>
+<p>Phần này nằm trong ứng dụng <strong>Yêu cầu</strong> trên web. Nhân viên cũng lập được kế hoạch công tác, tạm ứng và quyết toán trên app, ở ô <strong>Gửi yêu cầu</strong>, kèm ảnh chứng từ và số hoá đơn. Mấy việc sau chỉ làm trên web: đi nhiều chặng, sửa chuyến đã duyệt, khoản ngoại tệ, đọc tệp XML, chọn người trả, chia chi phí, và toàn bộ phần của kế toán.</p>
+<h2 id="1-chuan-bi-khai-mot-lan">1. Chuẩn bị: khai một lần</h2>
+<h3 id="ai-giu-quyen-gi">Ai giữ quyền gì</h3>
+<table>
+<thead>
+<tr>
+<th>Người</th>
+<th>Quyền cần có</th>
+<th>Làm gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nhân viên</td>
+<td>Không cần cấp thêm</td>
+<td>Lập phiếu của mình</td>
+</tr>
+<tr>
+<td>Quản lý trực tiếp, trưởng đơn vị</td>
+<td>Không cần cấp thêm</td>
+<td>Duyệt phiếu; trưởng đơn vị xem chi phí nhánh mình</td>
+</tr>
+<tr>
+<td>Kế toán</td>
+<td>Kế toán tạm ứng</td>
+<td>Kiểm hoá đơn, xác nhận đã chi, thu hồi, tỷ giá, xuất bảng kê</td>
+</tr>
+<tr>
+<td>Quản trị yêu cầu</td>
+<td>Yêu cầu nội bộ: Quản trị</td>
+<td>Khai khoản chi, định mức, quy tắc</td>
+</tr>
+</tbody>
+</table>
+<p>Quản trị cấp quyền ở <strong>Cài đặt › Người dùng</strong>, rồi thêm kế toán vào <strong>Yêu cầu › Cấu hình › Bộ phận xử lý</strong>, bộ phận <strong>Kế toán</strong>.</p>
+<blockquote>
+<p><strong>Cần ít nhất hai kế toán.</strong> Kế toán không tự kiểm hoá đơn và không tự chi cho phiếu của chính mình. Đổi cách chia chi phí cũng cần người thứ hai duyệt.</p>
+</blockquote>
+<h3 id="khoan-chi-va-muc-hoa-on">Khoản chi và mức hoá đơn</h3>
+<p><em>Ai làm: quản trị yêu cầu. Kế toán đổi được mức hoá đơn ở </em><em>Yêu cầu › Chi tiêu › Khoản chi</em><em>.</em></p>
+<p>Vào <strong>Yêu cầu › Cấu hình › Chi tiêu › Khoản chi</strong>. Có sẵn năm khoản: vé máy bay, tàu, xe; tiền thuê phòng nghỉ; đi lại tại nơi công tác; phụ cấp lưu trú; chi phí khác. Công ty thêm khoản khác bằng nút <strong>Mới</strong>. Mỗi khoản chọn một mức hoá đơn:</p>
+<table>
+<thead>
+<tr>
+<th>Mức</th>
+<th>Nghĩa là</th>
+<th>Hợp với</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bắt buộc có hoá đơn</td>
+<td>Thiếu mã số thuế, ký hiệu hoặc số hoá đơn thì không gửi được</td>
+<td>Vé máy bay, khách sạn</td>
+</tr>
+<tr>
+<td>Kế toán quyết</td>
+<td>Thiếu vẫn gửi được, kế toán xem rồi nhận hay loại. Đây là mức có sẵn</td>
+<td>Gửi xe, bữa ăn nhỏ</td>
+</tr>
+<tr>
+<td>Không cần hoá đơn</td>
+<td>Không hỏi hoá đơn</td>
+<td>Phụ cấp lưu trú</td>
+</tr>
+</tbody>
+</table>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-1.1-danh-muc-khoan-chi-va-muc.jpg" alt="Danh mục khoản chi và mức hoá đơn" loading="lazy" width="1278" height="506"><figcaption>Danh mục khoản chi và mức hoá đơn</figcaption></figure></div>
+
+<h3 id="inh-muc-cong-tac">Định mức công tác</h3>
+<p>Vào <strong>Yêu cầu › Cấu hình › Chi tiêu › Định mức công tác</strong>. Nhập mức tối đa cho từng khoản, theo <strong>Chức danh</strong>, <strong>Vùng</strong> và ngày <strong>Áp dụng từ</strong>. Hệ thống không cài sẵn số nào: hãy lấy từ quy chế của công ty và ghi ở cột <strong>Căn cứ</strong>.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-1.2-dinh-muc-cong-tac-theo-chuc.jpg" alt="Định mức công tác theo chức danh và vùng" loading="lazy" width="1279" height="542"><figcaption>Định mức công tác theo chức danh và vùng</figcaption></figure></div>
+
+<p>Vượt định mức thì vẫn gửi được, nhưng phải ghi lý do và qua thêm bước duyệt của trưởng đơn vị. Quản lý trực tiếp cũng là trưởng đơn vị thì chỉ duyệt một lần. Muốn thêm bước nữa, ví dụ trên 50 triệu thì giám đốc duyệt, khai ở <strong>Cấu hình › Ma trận duyệt</strong>.</p>
+<h3 id="quy-tac-tam-ung">Quy tắc tạm ứng</h3>
+<p><em>Ai làm: quản trị yêu cầu.</em> Vào <strong>Yêu cầu › Cấu hình › Chi tiêu › Cấu hình chi tiêu</strong>, sửa số theo quy chế của công ty rồi bấm <strong>Lưu</strong>.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-1.3-man-cau-hinh-chi-tieu.jpg" alt="Màn Cấu hình chi tiêu, đã bật khoản chi bằng ngoại tệ" loading="lazy" width="1279" height="1066"><figcaption>Màn Cấu hình chi tiêu, đã bật khoản chi bằng ngoại tệ</figcaption></figure></div>
+
+<ul>
+<li><strong>Hạn quyết toán</strong>: có sẵn 7 ngày sau khi về hoặc sau khi nhận tiền. Đổi số này thì áp dụng cho các khoản chi tiền từ đó về sau; khoản đã chi giữ hạn cũ.</li>
+<li><strong>Chặn tạm ứng mới khi còn khoản quá hạn quyết toán</strong>: đang bật sẵn.</li>
+<li><strong>Số dư tạm ứng tối đa mỗi người</strong>: có sẵn là 0, tức không giới hạn.</li>
+<li><strong>Nhắc lại khoản quá hạn</strong>: có sẵn 3 ngày một lần. Để 0 thì chỉ nhắc đúng ngày đến hạn.</li>
+<li><strong>Cảnh báo chứng từ cách nhau quá</strong>: có sẵn là 0, tức không cảnh báo. Nhập số ngày để phát hiện một quyết toán gộp chứng từ của nhiều kỳ.</li>
+<li><strong>Cho kê khoản chi bằng ngoại tệ</strong>: có sẵn là tắt. Bật khi có người đi nước ngoài, cách kê ở <a href="#7-i-nuoc-ngoai-khoan-chi-ngoai-te">phần 7</a>.</li>
+</ul>
+<p>Phần <strong>Thu hồi qua lương</strong> ở màn này chỉ để xem. Quản lý nhân sự hoặc người phụ trách lương bật, tắt ở <strong>Yêu cầu › Chi tiêu › Cài đặt trừ lương</strong>. Chỉ bật khi công ty đã có quy chế và văn bản đồng ý của người lao động.</p>
+<h2 id="2-ke-hoach-cong-tac">2. Kế hoạch công tác</h2>
+<p><em>Ai làm: người đi công tác.</em></p>
+<ol>
+<li>Vào <strong>Yêu cầu › Yêu cầu của tôi</strong>, bấm <strong>Mới</strong>, chọn loại <strong>Kế hoạch công tác</strong>, ghi mục đích ở tiêu đề.</li>
+<li>Ở tab <strong>Chi tiêu</strong>, nhập <strong>Nơi đến</strong>, <strong>Vùng</strong>, <strong>Ngày đi</strong>, <strong>Ngày về</strong>.</li>
+<li>Đi nhiều nơi thì thêm từng chặng: nơi đi, giờ đi, nơi đến, giờ đến, phương tiện. Đi nước ngoài thì đánh dấu <strong>Có nơi khác múi giờ Việt Nam</strong>, giờ vẫn ghi theo giờ tại chỗ. Đi một nơi thì có thể bỏ qua.</li>
+<li>Thêm các dòng dự toán: vé, phòng, đi lại, phụ cấp. Cột <strong>Định mức</strong> hiện bên cạnh để so; ghi "Chưa có" là công ty chưa khai mức cho khoản đó. Dòng vượt định mức có màu đỏ, và phải ghi <strong>Lý do vượt định mức</strong>.</li>
+<li>Bấm <strong>Gửi</strong>.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-2.1-ke-hoach-cong-tac-hai-chang.jpg" alt="Kế hoạch công tác hai chặng kèm dự toán" loading="lazy" width="1279" height="1141"><figcaption>Kế hoạch công tác hai chặng kèm dự toán</figcaption></figure></div>
+
+<p>Có chặng thì hệ thống tính số ngày, số đêm. Hai chặng chồng giờ nhau bị tô đỏ và phải sửa mới gửi được. Kê 5 đêm phòng trong khi lịch trình chỉ có 3 đêm thì có dòng nhắc; bấm <strong>Tính lại số ngày, số đêm</strong> để lấy theo lịch trình.</p>
+<p><em>Ai duyệt: quản lý trực tiếp, thêm trưởng đơn vị nếu vượt định mức.</em> Mở <strong>Yêu cầu › Chờ tôi duyệt</strong>, xem dự toán rồi bấm <strong>Duyệt</strong>, <strong>Từ chối</strong> hoặc <strong>Trả lại cần bổ sung</strong>.</p>
+<h3 id="chuyen-i-thay-oi">Chuyến đi thay đổi</h3>
+<ul>
+<li><strong>Đổi ngày, thêm nơi</strong>: bấm <strong>Sửa chuyến đi</strong>, rồi <strong>Ok</strong>. Hệ thống lập một bản sửa và gửi duyệt lại. Bản cũ vẫn có hiệu lực tới khi bản mới được duyệt. Người duyệt thấy ngay chỗ nào khác.</li>
+<li><strong>Không đi nữa</strong>: bấm <strong>Huỷ</strong>, ghi lý do. Việc huỷ cũng cần duyệt; người duyệt từ chối thì chuyến đi vẫn hiệu lực. Tạm ứng chưa chi thì huỷ theo, đã chi thì chuyển sang chờ thu hồi.</li>
+</ul>
+<h2 id="3-tam-ung">3. Tạm ứng</h2>
+<p><em>Ai làm: người đi công tác, hoặc người chi hộ công ty.</em></p>
+<ol>
+<li>Mở kế hoạch công tác đã duyệt, bấm <strong>Đề nghị tạm ứng</strong>. Không đi công tác thì tạo phiếu mới, chọn loại <strong>Đề nghị tạm ứng</strong>.</li>
+<li>Nhập <strong>Số tiền đề nghị tạm ứng</strong>, chọn <strong>Hình thức nhận</strong>: tiền mặt hoặc chuyển khoản. Bấm <strong>Gửi</strong>.</li>
+<li>Quản lý trực tiếp duyệt.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-3.1-de-nghi-tam-ung-gan-voi.jpg" alt="Đề nghị tạm ứng gắn với chuyến công tác" loading="lazy" width="1279" height="828"><figcaption>Đề nghị tạm ứng gắn với chuyến công tác</figcaption></figure></div>
+
+<p><em>Kế toán chi tiền:</em></p>
+<ol>
+<li>Vào <strong>Yêu cầu › Chi tiêu › Chờ kế toán chi / thu</strong>, mở phiếu.</li>
+<li>Chuyển tiền cho nhân viên như thường lệ, rồi bấm <strong>Đã chi</strong>.</li>
+<li>Nhập số tiền thực chi, ngày, mã giao dịch. Bấm <strong>Xác nhận</strong>.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-3.2-hang-cho-chi-va-thu-cua.jpg" alt="Hàng chờ chi và thu của kế toán" loading="lazy" width="1279" height="361"><figcaption>Hàng chờ chi và thu của kế toán</figcaption></figure></div>
+
+<p>Chi nhiều lần được: mỗi lần bấm <strong>Đã chi</strong> một lần, phiếu nhớ còn phải chi bao nhiêu. Không chi nốt thì bấm <strong>Không chi phần còn lại</strong>. Sapiones ghi nhận việc chi, không tự chuyển tiền.</p>
+<p>Còn khoản quá hạn thì nhân viên không gửi được tạm ứng mới. Có lý do chính đáng, kế toán bấm <strong>Đổi hạn quyết toán</strong> và ghi lý do.</p>
+<h2 id="4-quyet-toan-va-e-nghi-thanh-toan">4. Quyết toán và đề nghị thanh toán</h2>
+<p>Hai việc dùng chung một loại phiếu. Đã tạm ứng thì gọi là quyết toán. Tự bỏ tiền trước, chưa tạm ứng, thì là đề nghị thanh toán.</p>
+<p><em>Ai làm: người đã chi tiền.</em></p>
+<ol>
+<li>Từ khoản tạm ứng, bấm <strong>Quyết toán tạm ứng</strong>. Từ chuyến đi không tạm ứng, bấm <strong>Quyết toán chuyến đi</strong>. Khoản lẻ khác thì tạo phiếu mới, chọn <strong>Quyết toán / Đề nghị thanh toán</strong>.</li>
+<li>Ở tab <strong>Chi tiêu</strong>, thêm từng dòng: <strong>Khoản chi</strong>, <strong>Diễn giải</strong>, <strong>Ngày phát sinh</strong>, <strong>Số lượng</strong>, <strong>Đơn giá</strong>.</li>
+<li>Đính kèm ảnh chứng từ hoặc tệp hoá đơn vào đúng dòng đó.</li>
+<li>Chọn <strong>Người trả</strong>. Vé do công ty đặt và đã trả tiền thì chọn <strong>Công ty đã trả</strong>: vẫn tính vào chi phí, nhưng không trả lại cho nhân viên.</li>
+<li>Xem dòng kết quả ở đầu phiếu, bấm <strong>Gửi</strong>.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-4.1-phieu-quyet-toan-chuyen-cong-tac.jpg" alt="Phiếu quyết toán chuyến công tác với từng khoản chi" loading="lazy" width="1280" height="1197"><figcaption>Phiếu quyết toán chuyến công tác với từng khoản chi</figcaption></figure></div>
+
+<p>Kết quả có ba khả năng. Tạm ứng 10 triệu, chi hợp lệ 8 triệu thì nộp lại 2 triệu. Chi 12 triệu thì công ty chi thêm 2 triệu. Chi đúng 10 triệu thì phiếu xong luôn.</p>
+<h2 id="5-hoa-on-nhap-tay-hoac-oc-tep-xml">5. Hoá đơn: nhập tay hoặc đọc tệp XML</h2>
+<h3 id="co-tep-xml">Có tệp XML</h3>
+<p>Hoá đơn điện tử thường kèm một tệp đuôi .xml trong email của người bán. Có tệp này thì đỡ phải gõ.</p>
+<ol>
+<li>Đính kèm tệp XML vào cột chứng từ của dòng chi. Mỗi dòng một tệp.</li>
+<li>Bấm <strong>Đọc tệp XML hoá đơn</strong>.</li>
+<li>Kiểm lại từng ô vừa điền: mã số thuế người bán, ký hiệu, số hoá đơn, tổng tiền.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-5.1-cac-o-hoa-don-duoc-dien.jpg" alt="Các ô hoá đơn được điền sau khi đọc tệp XML" loading="lazy" width="1280" height="1105"><figcaption>Các ô hoá đơn được điền sau khi đọc tệp XML</figcaption></figure></div>
+
+<p>Hoá đơn ghi mã số thuế người mua không phải của công ty thì hệ thống báo ngay, để còn kịp xin xuất lại.</p>
+<h3 id="chi-co-giay-anh-hoac-pdf">Chỉ có giấy, ảnh hoặc PDF</h3>
+<p>Đính kèm ảnh làm chứng từ, rồi tự gõ <strong>MST người bán</strong>, <strong>Ký hiệu HĐ</strong>, <strong>Số HĐ</strong>, <strong>Tổng tiền hoá đơn</strong>. Hệ thống không đọc số từ ảnh.</p>
+<p>Một hoá đơn có nhiều khoản, ví dụ khách sạn gồm tiền phòng và ăn sáng, thì kê hai dòng cùng số hoá đơn. Cộng lại không được vượt tổng tiền trên hoá đơn.</p>
+<blockquote>
+<p><strong>Hệ thống không kiểm hoá đơn với cơ quan thuế.</strong> Kế toán vẫn tra cứu hoá đơn như đang làm.</p>
+</blockquote>
+<h2 id="6-duyet-va-kiem-hoa-on">6. Duyệt và kiểm hoá đơn</h2>
+<ol>
+<li><strong>Quản lý trực tiếp</strong> duyệt trước: chuyến đi có thật, khoản chi hợp lý.</li>
+<li><strong>Kế toán</strong> kiểm chứng từ. Khoản nào không hợp lệ thì bấm biểu tượng <strong>Loại dòng</strong> ở cuối dòng và ghi lý do. Các dòng còn lại vẫn đi tiếp, không phải trả cả phiếu.</li>
+</ol>
+<p>Có hoá đơn cần xem thêm thì phiếu dừng ở <strong>Chờ kiểm hoá đơn</strong>, chưa chi tiền. Kế toán mở phiếu và xử lý:</p>
+<table>
+<thead>
+<tr>
+<th>Phiếu báo</th>
+<th>Kế toán làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hoá đơn đã được dùng</td>
+<td>So với phiếu kia. Bấm biểu tượng <strong>Kiểm hoá đơn</strong> ở cuối dòng, chọn <strong>Cùng một hoá đơn, chia nhiều dòng</strong> hoặc <strong>Là hoá đơn khác</strong>, ghi lý do. Kê trùng thì loại dòng</td>
+</tr>
+<tr>
+<td>Vượt tổng hoá đơn, thiếu tổng hoá đơn</td>
+<td>Nhập tổng tiền đúng ghi trên hoá đơn, kèm lý do</td>
+</tr>
+<tr>
+<td>Không đủ thông tin hoá đơn</td>
+<td>Bấm <strong>Nhận dòng không có hoá đơn</strong> và ghi lý do, hoặc loại dòng</td>
+</tr>
+</tbody>
+</table>
+<p>Xử lý xong dòng cuối cùng thì phiếu tự sang chờ chi, chờ thu hồi, hoặc hoàn tất. Dòng bị giữ vì trùng với một phiếu khác, mà phiếu kia vừa bị huỷ, thì bấm <strong>Kiểm xong hoá đơn</strong> để đi tiếp. Còn dòng chưa kiểm thì hệ thống không cho bấm qua.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-6.1-phieu-cho-kiem-hoa-don-co.jpg" alt="Phiếu chờ kiểm hoá đơn, có dòng trùng số hoá đơn với phiếu khác" loading="lazy" width="1279" height="1123"><figcaption>Phiếu chờ kiểm hoá đơn, có dòng trùng số hoá đơn với phiếu khác</figcaption></figure></div>
+
+<p>Muốn xem mọi hoá đơn đã dùng của công ty, vào <strong>Yêu cầu › Chi tiêu › Hoá đơn</strong>.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-6.2-danh-sach-hoa-don-da-dung.jpg" alt="Danh sách hoá đơn, đã dùng bao nhiêu trên tổng" loading="lazy" width="1280" height="800"><figcaption>Danh sách hoá đơn, đã dùng bao nhiêu trên tổng</figcaption></figure></div>
+
+<p>Cuối cùng, kế toán bấm <strong>Đã chi</strong> khi trả thêm cho nhân viên, hoặc <strong>Đã thu hồi</strong> khi nhân viên nộp lại tiền thừa.</p>
+<h2 id="7-i-nuoc-ngoai-khoan-chi-ngoai-te">7. Đi nước ngoài: khoản chi ngoại tệ</h2>
+<p>Quản trị yêu cầu bật <strong>Cho kê khoản chi bằng ngoại tệ</strong> trước, ở <strong>Yêu cầu › Cấu hình › Chi tiêu › Cấu hình chi tiêu</strong>. Bật rồi thì dòng chi mới có ô <strong>Ngoại tệ</strong>.</p>
+<ol>
+<li><strong>Kế toán</strong> vào <strong>Yêu cầu › Chi tiêu › Tỷ giá</strong>, nhập tỷ giá theo ngày và ghi nguồn.</li>
+<li><strong>Nhân viên</strong> chọn <strong>Ngoại tệ</strong> ở dòng chi, nhập <strong>Đơn giá nguyên tệ</strong> và ngày phát sinh. Tiền Việt tự tính.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-7.1-bang-ty-gia-theo-ngay-co.jpg" alt="Bảng tỷ giá theo ngày, có ngày chưa nhập" loading="lazy" width="1280" height="640"><figcaption>Bảng tỷ giá theo ngày, có ngày chưa nhập</figcaption></figure></div>
+
+<p>Ngày đó chưa có tỷ giá thì phiếu nằm lại ở nháp và kế toán được nhắc. Có tỷ giá rồi thì nhân viên được báo để gửi. Ngày nghỉ không có tỷ giá, kế toán bấm biểu tượng đồng hồ ở dòng đó để <strong>Lấy theo ngày gần nhất trước đó</strong>.</p>
+<p>Phiếu đã gửi giữ nguyên tỷ giá lúc gửi. Tạm ứng và trả tiền đều bằng tiền Việt.</p>
+<h2 id="8-phan-bo-chi-phi">8. Phân bổ chi phí</h2>
+<p>Không làm gì thì cả phiếu tính cho đơn vị của người gửi. Chỉ cần chia khi nhiều nơi cùng hưởng.</p>
+<p><em>Ai làm: người lập phiếu quyết toán, trước khi gửi.</em></p>
+<ul>
+<li><strong>Chia cả phiếu</strong>: ở phần <strong>Phân bổ chi phí</strong>, thêm từng đơn vị hoặc dự án và <strong>tỷ lệ</strong>. Cộng lại phải đủ 100%.</li>
+<li><strong>Chia riêng một dòng</strong>: bấm biểu tượng hình tròn ở dòng đó, chia theo tỷ lệ hoặc số tiền. Dòng này theo cách chia riêng, các dòng khác theo cách chia chung.</li>
+</ul>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-8.1-chia-chi-phi-chuyen-di-cho.jpg" alt="Chia chi phí chuyến đi cho hai đơn vị và một dự án" loading="lazy" width="1279" height="828"><figcaption>Chia chi phí chuyến đi cho hai đơn vị và một dự án</figcaption></figure></div>
+
+<p>Chọn dự án thì tiền sang thẳng phần <a href="/huong-dan/du-an">chi phí của dự án</a>, không phải nhập lại. Dự án đã đóng thì không nhận thêm chi phí.</p>
+<h3 id="chia-nham-ma-phieu-a-duyet">Chia nhầm mà phiếu đã duyệt</h3>
+<ol>
+<li>Kế toán mở phiếu, bấm <strong>Đổi phân bổ</strong>, sửa cách chia, ghi lý do, bấm <strong>Gửi duyệt</strong>.</li>
+<li>Một kế toán khác hoặc quản trị yêu cầu vào <strong>Yêu cầu › Chi tiêu › Đổi phân bổ</strong>, bấm <strong>Duyệt</strong>.</li>
+</ol>
+<p>Số của tháng trước giữ nguyên, phần sửa ghi vào ngày duyệt. Báo cáo đã nộp ban giám đốc không tự đổi số.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-8.2-ban-doi-phan-bo-cho-nguoi.jpg" alt="Bản đổi phân bổ chờ người thứ hai duyệt" loading="lazy" width="1279" height="589"><figcaption>Bản đổi phân bổ chờ người thứ hai duyệt</figcaption></figure></div>
+
+<h2 id="9-phan-tich-chi-tieu">9. Phân tích chi tiêu</h2>
+<p><em>Ai xem: trưởng đơn vị xem nhánh của mình. Kế toán và quản trị yêu cầu xem cả công ty, trừ phiếu bảo mật ngoài phần việc của họ.</em></p>
+<p>Vào <strong>Yêu cầu › Chi tiêu › Phân tích chi tiêu</strong>. Có ba màn, mỗi màn trả lời một câu hỏi.</p>
+<h3 id="tien-i-au">Tiền đi đâu?</h3>
+<p><strong>Chi phí theo đơn vị</strong>: từng đơn vị, từng khoản chi, từng tháng. Tháng tính theo ngày quyết toán được duyệt, hoặc ngày kiểm xong hoá đơn, không theo ngày đi. Chuyến đi cuối tháng 11 mà tháng 12 mới duyệt thì nằm ở tháng 12.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-9.1-chi-phi-theo-don-vi-qua.jpg" alt="Chi phí theo đơn vị qua các tháng" loading="lazy" width="1280" height="551"><figcaption>Chi phí theo đơn vị qua các tháng</figcaption></figure></div>
+
+<h3 id="i-co-ung-du-toan-khong">Đi có đúng dự toán không?</h3>
+<p><strong>Dự toán và thực chi</strong>: mỗi chuyến một dòng. Lọc <strong>Vượt dự toán</strong> để hỏi lại, lọc <strong>Chưa quyết toán</strong> để nhắc.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-9.2-du-toan-va-thuc-chi-tung.jpg" alt="Dự toán và thực chi từng chuyến" loading="lazy" width="1278" height="657"><figcaption>Dự toán và thực chi từng chuyến</figcaption></figure></div>
+
+<h3 id="ai-con-giu-tien-cua-cong-ty">Ai còn giữ tiền của công ty?</h3>
+<p><strong>Dư tạm ứng theo tuổi nợ</strong>: chưa tới hạn, quá 1–30 ngày, 31–60, 61–90, trên 90 ngày.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/chi_tieu-9.3-du-tam-ung-theo-tuoi-no.jpg" alt="Dư tạm ứng theo tuổi nợ" loading="lazy" width="1279" height="533"><figcaption>Dư tạm ứng theo tuổi nợ</figcaption></figure></div>
+
+<p>Trưởng đơn vị mở được phiếu của nhánh mình, trừ phiếu bảo mật và phiếu còn nháp. Phần chi phí do đơn vị khác chia sang thì thấy số tiền, không mở được phiếu.</p>
+<h3 id="ua-so-cho-phan-mem-ke-toan">Đưa số cho phần mềm kế toán</h3>
+<p>Vào <strong>Yêu cầu › Chi tiêu › Xuất bảng kê cho kế toán</strong>, chọn loại bảng kê và khoảng ngày, bấm <strong>Tải Excel</strong>. Có ba loại: chờ chi, quyết toán đã duyệt trong kỳ, sổ tạm ứng theo nhân viên. Sapiones không lập bút toán thay kế toán.</p>
+<p>Nút <strong>Xuất</strong> trên các danh sách khác chỉ hiện với người được quản trị bật quyền xuất tệp.</p>
+<h2 id="cau-hoi-thuong-gap">Câu hỏi thường gặp</h2>
+<p><strong>Mất hoá đơn thì có được thanh toán không?</strong>
+Tuỳ mức hoá đơn của khoản đó. Mức "Kế toán quyết" thì ghi rõ lý do ở diễn giải và gửi, kế toán xem rồi quyết. Mức "Bắt buộc có hoá đơn" thì không gửi được.</p>
+<p><strong>Gửi rồi mới thấy sai số tiền?</strong>
+Nhờ người đang duyệt bấm <strong>Trả lại cần bổ sung</strong>, sửa rồi bấm <strong>Bổ sung xong, gửi lại</strong>. Đã duyệt mà chưa chi thì nhờ kế toán bấm <strong>Trả lại người lập</strong>.</p>
+<p><strong>Duyệt chuyến đi rồi thì tiền có bị trừ vào ngân sách ngay không?</strong>
+Không. Chi phí chỉ được tính khi quyết toán đã duyệt và kiểm xong hoá đơn.</p>
+<p><strong>Nhân viên nghỉ việc mà còn tạm ứng?</strong>
+Kế toán và Nhân sự xem ở <strong>Yêu cầu › Chi tiêu › Tuổi tạm ứng</strong>. Nên quyết toán xong trước ngày làm việc cuối cùng.</p>
+<p><strong>Phiếu bảo mật là gì?</strong>
+Là phiếu mà chỉ người gửi, người duyệt và kế toán lo phần tiền thấy. Kế toán thấy tạm ứng và quyết toán, không thấy chuyến đi. Trưởng đơn vị không thấy cả phiếu lẫn số tiền trong báo cáo của mình.</p></article></div><script>
+(()=>{const t=document.querySelector('.toc'),d=t.querySelector('details'),q=matchMedia('(max-width:960px)');
+const fit=()=>{d.open=!q.matches};fit();q.addEventListener('change',fit);
+const L=[...t.querySelectorAll('a')],H=L.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+let cur=-1;const mark=()=>{let k=0;H.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<130)k=i});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=H.length-1;
+if(k===cur)return;cur=k;L.forEach((a,i)=>a.classList.toggle('on',i===k));
+if(!q.matches){const a=L[k];if(a.offsetTop<t.scrollTop||a.offsetTop+a.offsetHeight>t.scrollTop+t.clientHeight)t.scrollTop=a.offsetTop-t.clientHeight/2}};
+addEventListener('scroll',mark,{passive:true});mark();
+L.forEach(a=>a.addEventListener('click',()=>{if(q.matches)d.open=false}))})();
+</script>
+<footer><div class="wrap">
+  <div class="foot">
+    <a class="brand" href="/"><span class="mark">S</span>Sapiones</a>
+    <div style="display:flex;gap:26px;font-size:15px;font-weight:500;flex-wrap:wrap">
+      <a href="/#features">Tính năng</a><a href="/bang-gia">Bảng giá</a><a href="/huong-dan/">Hướng dẫn</a><a href="/blog/">Blog</a>
+      <a href="/huong-dan/">Hướng dẫn</a><a href="/privacy">Quyền riêng tư</a><a href="https://www.facebook.com/sapiones.hr" target="_blank" rel="noopener">Fanpage Facebook</a><a href="https://bsdinsight.com" target="_blank" rel="noopener">BSD</a>
+    </div>
+  </div>
+  <div class="copy">© 2026 Sapiones — Sản phẩm của <b>BSD</b> (bsdinsight.com). Quản trị nhân sự cho doanh nghiệp Việt Nam.</div>
+</div></footer>
+</body>
+</html>

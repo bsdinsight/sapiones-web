@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hướng dẫn quản lý dự án: từ bản mẫu tới hiệu quả | Sapiones</title>
+<link rel="canonical" href="https://sapiones.com/huong-dan/du-an">
+<meta name="description" content="Lập dự án từ mẫu, kế hoạch, Gantt và Kanban, xin đổi hạn, việc định kỳ, ghi giờ, nguồn lực, ngân sách, chi phí, hiệu quả.">
+<meta property="og:title" content="Hướng dẫn quản lý dự án: từ bản mẫu tới hiệu quả | Sapiones">
+<meta property="og:description" content="Lập dự án từ mẫu, kế hoạch, Gantt và Kanban, xin đổi hạn, việc định kỳ, ghi giờ, nguồn lực, ngân sách, chi phí, hiệu quả.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sapiones.com/huong-dan/du-an">
+<meta property="og:image" content="https://sapiones.com/img/og/huong-dan.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sapiones.com/img/og/huong-dan.jpg">
+<link rel="icon" type="image/png" href="/assets/logo_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#4F46E5; --cyan:#06B6D4; --ink:#0F172A; --slate:#475569; --mute:#94A3B8;
+  --bg:#fff; --soft:#F8FAFC; --line:#E2E8F0; --grad:linear-gradient(135deg,#4F46E5,#06B6D4);
+  --shadow:0 10px 30px -12px rgba(15,23,42,.18); --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:12px 22px;border-radius:12px;transition:.2s;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 20px -8px rgba(79,70,229,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(79,70,229,.7)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+.eyebrow{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);background:#EEF2FF;padding:6px 14px;border-radius:999px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:900;font-size:22px;font-family:Arial Black,Inter,sans-serif}
+.nav-links{display:flex;align-items:center;gap:30px;font-weight:500;font-size:15px;color:var(--slate)}
+.nav-links a:hover{color:var(--indigo)}
+.nav-cta{display:flex;gap:12px;align-items:center}
+@media(max-width:820px){.nav-links{display:none}.nav-cta .btn-ghost{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:84px 0 70px;background:radial-gradient(1100px 480px at 78% -8%,#EEF2FF 0%,transparent 60%),radial-gradient(800px 420px at 8% 12%,#ECFEFF 0%,transparent 55%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.hero h1{font-size:50px;line-height:1.08;font-weight:900;letter-spacing:-.03em}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{margin-top:20px;font-size:19px;color:var(--slate);max-width:560px}
+.hero .cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .note{margin-top:22px;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero h1{font-size:38px}}
+
+/* hero visual mockup */
+.mock{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.dot{width:11px;height:11px;border-radius:50%}
+.mock-body{padding:20px}
+.mock-title{font-weight:700;font-size:15px;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{padding:16px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.stat .n{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.stat .l{font-size:12.5px;color:var(--slate);margin-top:2px}
+.stat .n.gi{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bars{margin-top:14px;display:flex;align-items:flex-end;gap:9px;height:74px;padding:12px;background:var(--soft);border-radius:14px;border:1px solid var(--line)}
+.bars i{flex:1;border-radius:6px 6px 0 0;background:var(--grad);opacity:.85}
+
+/* sections */
+section.pad{padding:84px 0}
+.center{text-align:center;max-width:720px;margin:0 auto 52px}
+.center h2{font-size:36px;font-weight:850;letter-spacing:-.025em;margin-top:14px}
+.center p{margin-top:14px;font-size:18px;color:var(--slate)}
+.soft{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* trust */
+.trust{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap;color:var(--mute);font-weight:600;font-size:14.5px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
+.trust b{color:var(--slate)}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:920px){.feat{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.22s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#dcdfe6}
+.ico{width:48px;height:48px;border-radius:13px;background:var(--grad);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2}
+.card h3{font-size:18.5px;font-weight:700}
+.card p{margin-top:9px;color:var(--slate);font-size:15px}
+
+/* manufacturing */
+.mfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:920px){.mfg-grid{grid-template-columns:1fr}}
+.checks{margin-top:22px;display:grid;gap:14px}
+.chk{display:flex;gap:13px;align-items:flex-start}
+.chk .c{flex:none;width:26px;height:26px;border-radius:8px;background:#EEF2FF;display:grid;place-items:center;color:var(--indigo);font-weight:800}
+.chk b{font-weight:650}.chk span{color:var(--slate);font-size:15px}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+@media(max-width:920px){.tiers{grid-template-columns:1fr}}
+.tier{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column}
+.tier.hot{border:2px solid var(--indigo);box-shadow:var(--shadow);position:relative}
+.tier.hot .tag{position:absolute;top:-13px;left:30px;background:var(--grad);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
+.tier h3{font-size:21px;font-weight:800}
+.tier .price{font-size:15px;color:var(--slate);margin:6px 0 18px}
+.tier ul{list-style:none;display:grid;gap:11px;margin-bottom:24px}
+.tier li{display:flex;gap:10px;font-size:15px;color:var(--slate)}
+.tier li::before{content:"✓";color:var(--cyan);font-weight:800}
+.tier .btn{margin-top:auto;justify-content:center}
+
+/* cta band */
+.band{background:var(--grad);border-radius:26px;padding:56px;text-align:center;color:#fff;box-shadow:0 24px 50px -20px rgba(79,70,229,.55)}
+.band h2{font-size:34px;font-weight:850;letter-spacing:-.02em}
+.band p{margin-top:12px;font-size:18px;opacity:.92}
+.band .cta{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.band .btn-primary{background:#fff;color:var(--indigo)}
+.band .btn-ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.band .btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff;border-color:#fff}
+
+/* footer */
+footer{padding:48px 0 36px;border-top:1px solid var(--line);color:var(--slate)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot .brand{font-size:18px}.foot .mark{width:32px;height:32px;font-size:18px;border-radius:9px}
+.foot a:hover{color:var(--indigo)}
+.copy{margin-top:24px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:22px}
+
+.ph{padding:70px 0 46px;background:radial-gradient(1000px 420px at 80% -10%,#EEF2FF 0%,transparent 60%),radial-gradient(700px 380px at 5% 10%,#ECFEFF 0%,transparent 55%)}
+.ph h1{font-size:44px;line-height:1.12;font-weight:900;letter-spacing:-.03em;margin-top:14px;max-width:860px}
+.ph h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ph p.lead{margin-top:18px;font-size:19px;color:var(--slate);max-width:760px}
+.ph .cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.crumb{font-size:14px;color:var(--mute)}.crumb a:hover{color:var(--indigo)}
+@media(max-width:820px){.ph h1{font-size:32px}}
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.sec h2{font-size:30px;font-weight:850;letter-spacing:-.02em;max-width:820px}
+.sec>.wrap>p.sub{margin-top:10px;font-size:17px;color:var(--slate);max-width:780px}
+.prose{max-width:820px;margin-top:18px;font-size:17px;color:#1E293B}
+.prose p{margin-top:12px}.prose ul,.prose ol{margin:12px 0 0 22px;display:grid;gap:8px}
+.prose b{color:var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start;margin-top:26px}
+.split.rev{grid-template-columns:1.25fr 1fr}.split.rev .shot{order:-1}
+@media(max-width:920px){.split,.split.rev{grid-template-columns:1fr}.split.rev .shot{order:0}}
+.shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13.5px;color:var(--slate);padding:10px 14px;border-top:1px solid var(--line);background:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+@media(max-width:920px){.grid3{grid-template-columns:1fr}}
+.grid3 .card h3{font-size:17px}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:24px;max-width:860px}
+.steps li{list-style:none;counter-increment:s;display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:10px;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block}.steps span{color:var(--slate);font-size:15.5px}
+table.t{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.t th,table.t td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{background:var(--soft);font-weight:700}
+table.t td.n,table.t th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.t tr.tot td{font-weight:800;background:#EEF2FF}
+.note{margin-top:14px;font-size:14px;color:var(--mute)}
+.faq{margin-top:22px;display:grid;gap:12px;max-width:860px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.faq summary{font-weight:700;cursor:pointer;font-size:16.5px}
+.faq details p{margin-top:10px;color:var(--slate)}
+.price-big{font-size:34px;font-weight:900;letter-spacing:-.02em;margin:4px 0 2px}
+.price-big small{font-size:15px;font-weight:600;color:var(--slate)}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:920px){.rel{grid-template-columns:1fr}}
+.rel a{display:block;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff;font-weight:650}
+.rel a span{display:block;font-weight:500;font-size:14px;color:var(--slate);margin-top:4px}
+.rel a:hover{border-color:var(--indigo);color:var(--indigo)}
+.tier li{display:block;position:relative;padding-left:22px}.tier li::before{position:absolute;left:0;top:0}
+.nav-links a,.nav-cta .btn{white-space:nowrap}
+@media(max-width:1100px){.nav-links{gap:12px}}
+@media(max-width:995px){.nav-links{display:none}}
+
+</style>
+<style>
+.doc{max-width:820px;margin:0 auto;padding:10px 24px 70px;font-size:17px;color:#1E293B}
+.doc h2{font-size:26px;font-weight:850;letter-spacing:-.02em;margin:46px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.doc p{margin-top:12px}.doc ul,.doc ol{margin:12px 0 0 24px;display:grid;gap:7px}
+.doc strong{color:var(--ink)} .doc code{background:#EEF2FF;padding:1px 6px;border-radius:6px;font-size:15px}
+.shots{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 4px}
+.shots figure{width:230px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.shots img{display:block;width:100%;height:auto}
+.shots.wide figure{width:100%;border-radius:12px}
+.shots figcaption{font-size:13px;color:var(--slate);padding:8px 10px;border-top:1px solid var(--line);background:var(--soft)}
+.doc h3{font-size:19px;font-weight:750;margin:24px 0 0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0 4px;font-size:15.5px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+.doc th{background:var(--soft);font-weight:700}
+.soon{margin-top:46px;border:2px dashed #C7D2FE;background:#F5F7FF;border-radius:18px;padding:22px 26px}
+.soon p:first-child{margin-top:0}
+/* mục lục: cột phải bám theo khi cuộn; màn hẹp thì thu gọn ở đầu bài */
+.docgrid{max-width:1140px;margin:0 auto;padding:10px 24px 70px;display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:0 48px;align-items:start}
+.ph h1{max-width:none}
+.docgrid .doc{max-width:none;margin:0;padding:0;grid-column:1;grid-row:1}
+.docgrid .doc>p:first-child{margin-top:0}
+.docgrid .doc h2{scroll-margin-top:84px}
+.toc{grid-column:2;grid-row:1;position:sticky;top:92px;max-height:calc(100vh - 116px);overflow-y:auto;font-size:14.5px;line-height:1.4}
+.toc summary{font-weight:700;color:var(--ink);list-style:none;pointer-events:none;padding-left:14px}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;border-left:2px solid var(--line)}
+.toc a{display:block;padding:5px 0 5px 12px;margin-left:-2px;border-left:2px solid transparent;color:var(--slate)}
+.toc a.on{color:var(--indigo);border-left-color:var(--indigo);font-weight:600}
+@media(max-width:960px){
+.docgrid{grid-template-columns:minmax(0,1fr)}
+.docgrid .doc{grid-row:2}
+.toc{grid-column:1;position:static;max-height:none;margin-bottom:20px;padding:12px 16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:15.5px}
+.toc summary{pointer-events:auto;cursor:pointer;padding-left:0}
+.toc summary::after{content:"▾";float:right;color:var(--slate)}.toc details[open] summary::after{content:"▴"}}
+@media(max-width:700px){.shots figure{width:46%}.shots.wide figure{width:100%}}
+.toc a:hover,.doc a{color:var(--indigo)}
+.vai{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}
+.vai a,.vai div{display:block;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:#fff}
+.vai a:hover{border-color:var(--indigo);box-shadow:var(--shadow)}
+.vai b{font-size:18px}.vai span{display:block;color:var(--slate);font-size:15px;margin-top:6px}
+.vai em{display:inline-block;margin-top:10px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--mute)}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="mark">S</span>Sapiones</a>
+  <div class="nav-links"><a href="/#features">Tính năng</a><a href="/#mfg">Chuyên ngành</a><a href="/bang-gia">Bảng giá</a><a href="/huong-dan/">Hướng dẫn</a><a href="/blog/">Blog</a><a href="https://tuyendung.sapiones.com" target=_blank rel=noopener>Tuyển dụng</a></div>
+  <div class="nav-cta"><a class="btn btn-ghost" href="https://demo.sapiones.com" target="_blank" rel="noopener">Demo Login</a><a class="btn btn-primary" href="/dang-ky">Dùng thử miễn phí</a></div>
+</div></nav>
+<header class="ph"><div class="wrap">
+  <div class="crumb"><a href="/">Sapiones</a> › <a href="/huong-dan/">Hướng dẫn</a> › Quản lý dự án</div>
+  <h1>Hướng dẫn quản lý dự án: từ bản mẫu tới hiệu quả</h1></div></header><div class="docgrid"><aside class="toc" aria-label="Mục lục"><details open><summary>Trong trang này</summary><ol><li><a href="#1-chuan-bi-ai-giu-vai-gi">1. Chuẩn bị: ai giữ vai gì</a></li><li><a href="#2-lap-du-an-tu-mau">2. Lập dự án từ mẫu</a></li><li><a href="#3-lap-ke-hoach">3. Lập kế hoạch</a></li><li><a href="#4-theo-doi-tien-o">4. Theo dõi tiến độ</a></li><li><a href="#5-xin-oi-han">5. Xin đổi hạn</a></li><li><a href="#6-viec-inh-ky">6. Việc định kỳ</a></li><li><a href="#7-ghi-gio">7. Ghi giờ</a></li><li><a href="#8-phan-bo-nguon-luc">8. Phân bổ nguồn lực</a></li><li><a href="#9-ngan-sach">9. Ngân sách</a></li><li><a href="#10-chi-phi">10. Chi phí</a></li><li><a href="#11-hieu-qua">11. Hiệu quả</a></li><li><a href="#cau-hoi-thuong-gap">12. Câu hỏi thường gặp</a></li></ol></details></aside><article class="doc"><p>Mở một xưởng mới, đón một lớp công nhân, chuyển sang quy chế lương mới: việc nào cũng có nhiều phòng cùng làm, và việc nào cũng dễ trễ vì không ai nhìn thấy toàn cảnh. Bài này đi theo đúng đường của một dự án: lập, giao việc, theo dõi, ghi giờ, chia người, giữ tiền, rồi nhìn lại kết quả.</p>
+<p>Các màn trong bài nằm ở ứng dụng <strong>Dự án vận hành</strong> trên web. Người được giao việc có thể nhận việc, báo tiến độ, báo bị chặn và xin lùi hạn trên app. Lập kế hoạch, Gantt, ghi giờ, nguồn lực và tiền thì làm trên web.</p>
+<h2 id="1-chuan-bi-ai-giu-vai-gi">1. Chuẩn bị: ai giữ vai gì</h2>
+<h3 id="vai-trong-tung-du-an">Vai trong từng dự án</h3>
+<p>Mỗi dự án có danh sách thành viên riêng, mỗi người một vai. Người ngoài danh sách không thấy dự án, trừ trưởng đơn vị chủ trì và ban giám đốc.</p>
+<table>
+<thead>
+<tr>
+<th>Vai</th>
+<th>Làm gì</th>
+<th>Thấy tiền gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chủ dự án</td>
+<td>Chịu trách nhiệm chung, đề nghị ngân sách, duyệt kế hoạch do người khác gửi, đóng dự án. Mỗi dự án một người</td>
+<td>Ngân sách, đã chi, còn lại</td>
+</tr>
+<tr>
+<td>Quản lý dự án</td>
+<td>Giao việc, theo dõi hằng ngày, duyệt đổi hạn, duyệt giờ của thành viên</td>
+<td>Ngân sách, đã chi, còn lại</td>
+</tr>
+<tr>
+<td>Thành viên</td>
+<td>Nhận và làm việc được giao, ghi giờ</td>
+<td>Không thấy</td>
+</tr>
+<tr>
+<td>Theo dõi</td>
+<td>Xem tiến độ</td>
+<td>Không thấy</td>
+</tr>
+</tbody>
+</table>
+<h3 id="quyen-quan-tri-phai-cap">Quyền quản trị phải cấp</h3>
+<p>Ba quyền dưới đây mới cài thì <strong>chưa có ai giữ</strong>. Quản trị công ty vào <strong>Cài đặt › Người dùng</strong>, mở từng người rồi cấp.</p>
+<table>
+<thead>
+<tr>
+<th>Quyền</th>
+<th>Để làm gì</th>
+<th>Ai nên giữ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sapiones: Tài chính dự án</td>
+<td>Duyệt ngân sách, nhập đơn giá, chốt chi phí tháng</td>
+<td>Kế toán trưởng hoặc trưởng phòng tài chính</td>
+</tr>
+<tr>
+<td>Điều phối nguồn lực</td>
+<td>Xem tải tuần của mọi người, đề nghị chuyển giờ</td>
+<td>Trưởng phòng nhân sự hoặc giám đốc vận hành</td>
+</tr>
+<tr>
+<td>Sapiones: Ban giám đốc (xem mọi dự án)</td>
+<td>Xem mọi dự án, chỉ đọc; thấy ngân sách, đã chi, còn lại</td>
+<td>Ban giám đốc</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Làm bước này trước.</strong> Chưa có ai giữ quyền Tài chính dự án thì đề nghị ngân sách không gửi được, vì không có người duyệt.</p>
+</blockquote>
+<p>Người soạn mẫu dự án, khoá tháng ghi giờ cần thêm quyền quản trị của phân hệ Dự án.</p>
+<h2 id="2-lap-du-an-tu-mau">2. Lập dự án từ mẫu</h2>
+<p>Việc nào làm lặp lại, như đón người mới hay mở điểm bán, thì soạn mẫu một lần. Lần sau chỉ chọn ngày bắt đầu và chọn người.</p>
+<h3 id="soan-mau">Soạn mẫu</h3>
+<p><em>Ai làm: người giữ quyền quản trị phân hệ Dự án.</em></p>
+<ol>
+<li>Vào <strong>Dự án vận hành › Cấu hình › Mẫu dự án</strong>, bấm <strong>Mới</strong>. Nhập <strong>Tên mẫu</strong>, <strong>Mã mẫu</strong>, <strong>Đơn vị</strong>, <strong>Loại dự án</strong>.</li>
+<li>Ở tab <strong>Vai trò nhận việc</strong>, thêm các vai như "Nhân sự phụ trách", "Tổ trưởng tiếp nhận". Chọn <strong>Vai trong dự án</strong> cho từng vai, đánh dấu <strong>Bắt buộc có người</strong> nếu thiếu là không chạy được.</li>
+<li>Ở tab <strong>Việc và mốc</strong>, thêm từng việc: ai nhận, hạn là mấy ngày sau ngày bắt đầu, làm trong mấy ngày, thuộc mốc nào, phải chờ việc nào.</li>
+<li>Bấm <strong>Đưa vào dùng</strong>.</li>
+</ol>
+<p>Ngày trong mẫu tính bằng ngày lịch. Dự án bắt đầu 10/6, việc ghi 3 ngày sau thì hạn là 13/6.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-2.1-mau-du-an-voi-danh-sach.jpg" alt="Mẫu dự án với danh sách việc, mốc và vai nhận việc" loading="lazy" width="1280" height="930"><figcaption>Mẫu dự án với danh sách việc, mốc và vai nhận việc</figcaption></figure></div>
+
+<p>Muốn sửa mẫu đang dùng, bấm <strong>Ngừng dùng để soạn</strong>, sửa xong lại <strong>Đưa vào dùng</strong>. Mẫu lên phiên bản mới, dự án đã lập từ trước giữ nguyên.</p>
+<h3 id="sinh-du-an">Sinh dự án</h3>
+<p><em>Ai làm: người đứng ra lập dự án.</em></p>
+<ol>
+<li>Vào <strong>Dự án vận hành › Lập dự án từ mẫu</strong>, bấm <strong>Mới</strong>.</li>
+<li>Chọn <strong>Mẫu</strong>, đặt <strong>Tên dự án</strong>, chọn <strong>Ngày bắt đầu</strong>, <strong>Đơn vị chủ trì</strong>.</li>
+<li>Ở tab <strong>Người cho từng vai</strong>, chọn người thật cho mỗi vai.</li>
+<li>Mở tab <strong>Xem trước</strong> để thấy đủ việc, hạn và người nhận trước khi sinh.</li>
+<li>Bấm <strong>Sinh dự án</strong>, rồi <strong>Ok</strong> ở cửa sổ xác nhận.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-2.2-xem-truoc-cac-viec-va-han.jpg" alt="Xem trước các việc và hạn trước khi sinh dự án" loading="lazy" width="1279" height="966"><figcaption>Xem trước các việc và hạn trước khi sinh dự án</figcaption></figure></div>
+
+<p>Dự án mở ra ở trạng thái <strong>Đang chạy</strong>, việc đã giao sẵn và người nhận được báo. Bấm hai lần cũng chỉ ra một dự án. Còn thiếu người cho vai bắt buộc thì bản lập nằm ở nháp, chọn đủ người rồi bấm lại.</p>
+<p>Mẫu không có vai Chủ dự án thì người lập là Chủ dự án. Mẫu có vai đó rồi thì người lập vào dự án với vai Theo dõi.</p>
+<h3 id="khong-co-mau-thi-lap-tay">Không có mẫu thì lập tay</h3>
+<p>Vào <strong>Dự án vận hành › Dự án</strong>, bấm <strong>Mới</strong>. Nhập tên, đơn vị chủ trì, ngày bắt đầu, hạn dự án, mục tiêu, rồi thêm người ở tab <strong>Thành viên</strong>. Bấm <strong>Lập kế hoạch</strong> khi bắt đầu bàn việc.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-2.3-danh-sach-du-an-xep-theo.jpg" alt="Danh sách dự án xếp theo đơn vị chủ trì" loading="lazy" width="1279" height="462"><figcaption>Danh sách dự án xếp theo đơn vị chủ trì</figcaption></figure></div>
+
+<h2 id="3-lap-ke-hoach">3. Lập kế hoạch</h2>
+<h3 id="chia-viec">Chia việc</h3>
+<p><em>Ai làm: Chủ dự án hoặc Quản lý dự án.</em></p>
+<ol>
+<li>Mở dự án, ở tab <strong>Mốc</strong> ghi các mốc lớn và ngày phải đạt.</li>
+<li>Bấm ô <strong>Việc mở</strong> ở đầu trang để sang danh sách việc, bấm <strong>Mới</strong>.</li>
+<li>Chọn <strong>Người phụ trách</strong> và <strong>Hạn gốc</strong>. Một việc chỉ một người phụ trách; người khác cùng làm thì để ở <strong>Người phối hợp</strong>.</li>
+<li>Ở phần <strong>Kế hoạch</strong>, nhập ngày bắt đầu dự kiến, số ngày làm, <strong>Mốc</strong>. Việc nhỏ nằm trong việc lớn thì chọn <strong>Việc cha</strong>.</li>
+<li>Việc phải đợi việc khác xong thì chọn ở <strong>Việc trước</strong>.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-3.1-mot-viec-voi-nguoi-phu-trach.jpg" alt="Một việc với người phụ trách, hạn, việc trước và việc con" loading="lazy" width="1280" height="1068"><figcaption>Một việc với người phụ trách, hạn, việc trước và việc con</figcaption></figure></div>
+
+<p>Việc trước chưa xong thì người phụ trách chưa thấy nút <strong>Bắt đầu làm</strong>, và trang việc ghi rõ đang chờ việc nào. Hệ thống không tự dời ngày của việc sau khi việc trước trễ: người quản lý quyết định có xin đổi hạn hay không.</p>
+<h3 id="chot-ke-hoach">Chốt kế hoạch</h3>
+<ol>
+<li>Trên trang dự án, bấm <strong>Gửi duyệt kế hoạch</strong>. Cửa sổ hiện sẵn tên người sẽ duyệt.</li>
+<li>Người duyệt vào <strong>Dự án vận hành › Kế hoạch dự án</strong>, mở bản chờ duyệt, xem danh sách việc rồi bấm <strong>Duyệt</strong> hoặc <strong>Từ chối</strong>.</li>
+<li>Bấm <strong>Bắt đầu chạy</strong> trên trang dự án.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-3.2-ban-ke-hoach-dang-cho-duyet.jpg" alt="Bản kế hoạch đang chờ duyệt, kèm toàn bộ việc và mốc" loading="lazy" width="1279" height="920"><figcaption>Bản kế hoạch đang chờ duyệt, kèm toàn bộ việc và mốc</figcaption></figure></div>
+
+<p>Bản đang chờ duyệt mà dự án có thêm việc hoặc đổi ngày thì không duyệt được bản đó nữa. Bấm <strong>Rút lại</strong>, rồi gửi bản mới.</p>
+<p>Quản lý gửi thì Chủ dự án duyệt. Chủ dự án gửi thì Quản lý duyệt. Dự án chỉ có một người giữ vai thì bản kế hoạch ghi rõ là tự chốt.</p>
+<p>Từ đó, việc hay mốc nào lệch so với kế hoạch đã chốt thì trang dự án có dòng nhắc. Sửa kế hoạch là gửi một phiên bản mới kèm lý do; bản cũ vẫn xem lại được. Chưa chốt kế hoạch thì dự án vẫn chạy, chỉ mang nhãn chưa chốt.</p>
+<h2 id="4-theo-doi-tien-o">4. Theo dõi tiến độ</h2>
+<h3 id="viec-cua-toi-hom-nay-phai-lam-gi">Việc của tôi: hôm nay phải làm gì</h3>
+<p><em>Ai làm: người được giao việc. Các bước dưới đây là trên web. Trên app, bấm ô </em><em>Việc của tôi</em><em> ở trang chủ: có đủ Tiếp nhận, Từ chối, cập nhật %, Bị chặn, Xong.</em></p>
+<p>Vào <strong>Dự án vận hành › Việc của tôi</strong>. Màn này chỉ hiện việc chưa xong, xếp sẵn theo hạn: <strong>Quá hạn</strong>, <strong>Hôm nay</strong>, <strong>7 ngày tới</strong>, <strong>Sau đó</strong>, <strong>Chưa có hạn</strong>. Cột <strong>Còn / trễ</strong> nói luôn còn mấy ngày hay trễ mấy ngày. Dòng đỏ là việc đã quá hạn. Việc mình chỉ làm cùng thì có nhãn <strong>Phối hợp</strong>.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-4.1-viec-cua-toi-xep-theo-han.jpg" alt="Việc của tôi, xếp theo hạn" loading="lazy" width="1279" height="888"><figcaption>Việc của tôi, xếp theo hạn</figcaption></figure></div>
+
+<ol>
+<li>Mở việc mới, bấm <strong>Tiếp nhận</strong>. Thấy không làm được thì bấm <strong>Từ chối</strong> và chọn lý do, đừng để im.</li>
+<li>Có tiến triển thì gõ số vào cột <strong>% hoàn thành</strong> ngay trên danh sách rồi nhấn Enter. Việc chưa làm tự chuyển sang đang làm.</li>
+<li>Làm xong thì mở việc, bấm <strong>Xong</strong>. Phần trăm tự lên 100.</li>
+<li>Kẹt vì người khác thì bấm <strong>Báo bị chặn</strong> và ghi lý do.</li>
+</ol>
+<blockquote>
+<p><strong>Người làm tự cập nhật, tự đóng việc.</strong> Quản lý không phải xác nhận từng việc. Muốn biết nhóm mình ra sao thì xem ở <a href="#viec-cua-nhom-toi-ai-ang-can-giup">Việc của nhóm tôi</a>.</p>
+</blockquote>
+<p>Chỉ người phụ trách sửa được phần trăm, và phải tiếp nhận trước. Đủ 100% mà quên bấm <strong>Xong</strong> thì việc vẫn mở; hôm sau hệ thống nhắc, rồi ba ngày nhắc lại một lần.</p>
+<p>Trang việc có dòng <strong>Cập nhật tiến độ</strong> ghi lần cập nhật gần nhất. Tab <strong>Nhật ký</strong> giữ từng lần đổi phần trăm và lý do bị chặn.</p>
+<p>Tiếp nhận xong là hạn được khoá. Từ lúc này muốn đổi hạn phải xin.</p>
+<h3 id="kanban-hom-nay-ai-ang-lam-gi">Kanban: hôm nay ai đang làm gì</h3>
+<p>Trên trang dự án, bấm ô <strong>Việc mở</strong> rồi chọn kiểu xem Kanban. Mỗi cột là một trạng thái: chưa làm, đang làm, bị chặn, xong. Buổi họp giao ban mười phút nhìn màn này là đủ.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-4.2-kanban-viec-cua-mot-du-an.jpg" alt="Kanban việc của một dự án" loading="lazy" width="1280" height="800"><figcaption>Kanban việc của một dự án</figcaption></figure></div>
+
+<p>Cần tìm việc trễ, dùng bộ lọc <strong>Quá hạn</strong> hoặc <strong>Trễ so với hạn gốc</strong>. Hai bộ lọc khác nhau: việc đã được gia hạn thì hết quá hạn, nhưng vẫn trễ so với hạn gốc.</p>
+<h3 id="gantt-nhin-ca-du-an-theo-thoi-gian">Gantt: nhìn cả dự án theo thời gian</h3>
+<p><em>Ai xem: người trong dự án. Cần màn hình rộng; trên điện thoại hãy dùng danh sách.</em></p>
+<p>Mở dự án, bấm nút <strong>Gantt</strong> ở đầu trang.</p>
+<ul>
+<li>Mỗi thanh là một việc, đi từ ngày bắt đầu tới hạn. Mũi tên nối việc trước với việc sau.</li>
+<li>Màu cho biết tình trạng: quá hạn, bị chặn, đang chờ việc trước, chưa làm, đang làm, xong. Chú thích màu nằm ngay trên biểu đồ.</li>
+<li>Chọn <strong>Ngày</strong>, <strong>Tuần</strong> hoặc <strong>Tháng</strong> để nhìn gần hay xa. Bấm <strong>Cả dự án</strong> để thấy hết.</li>
+<li>Khung nét đứt là hạn gốc của việc đã đổi hạn.</li>
+<li>Bấm đúp vào thanh để mở việc.</li>
+</ul>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-4.3-gantt-ca-du-an-viec-tre.jpg" alt="Gantt cả dự án, việc trễ được tô màu" loading="lazy" width="1280" height="800"><figcaption>Gantt cả dự án, việc trễ được tô màu</figcaption></figure></div>
+
+<p>Việc chưa có ngày không lên Gantt. Phía trên biểu đồ có dòng báo còn bao nhiêu việc như vậy.</p>
+<h3 id="viec-cua-nhom-toi-ai-ang-can-giup">Việc của nhóm tôi: ai đang cần giúp</h3>
+<p><em>Ai xem: quản lý, trưởng bộ phận.</em></p>
+<p>Vào <strong>Dự án vận hành › Việc của nhóm tôi</strong>. Màn này gom việc của nhân viên dưới quyền ở mọi dự án, kể cả dự án mà trưởng bộ phận không tham gia.</p>
+<p>Bảng phía trên cho mỗi người một dòng: đang làm mấy việc, quá hạn mấy việc, bị chặn mấy việc, trong tháng xong bao nhiêu và đúng hạn bao nhiêu. Bấm vào tên thì danh sách bên dưới chỉ còn việc của người đó.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-4.4-viec-cua-nhom-bang-tong-hop.jpg" alt="Việc của nhóm, bảng tổng hợp phía trên và danh sách việc theo từng người" loading="lazy" width="1279" height="888"><figcaption>Việc của nhóm, bảng tổng hợp phía trên và danh sách việc theo từng người</figcaption></figure></div>
+
+<p>Mỗi sáng nên bấm qua mấy bộ lọc này:</p>
+<table>
+<thead>
+<tr>
+<th>Bộ lọc</th>
+<th>Để làm gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quá hạn</td>
+<td>Hỏi xem cần thêm người hay cần xin đổi hạn</td>
+</tr>
+<tr>
+<td>Bị chặn</td>
+<td>Gỡ giúp, vì thường vướng ở bộ phận khác</td>
+</tr>
+<tr>
+<td>Lâu chưa cập nhật</td>
+<td>Việc đang làm mà nhiều ngày không ai báo tiến độ</td>
+</tr>
+<tr>
+<td>Đến hạn trong 7 ngày tới</td>
+<td>Nhắc trước khi trễ</td>
+</tr>
+<tr>
+<td>Gia hạn từ 2 lần</td>
+<td>Xem lại việc giao có quá sức không</td>
+</tr>
+<tr>
+<td>Xong trong 7 ngày qua</td>
+<td>Ghi nhận trong buổi họp tuần</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quá hạn</strong> và <strong>Trễ (ngày)</strong> tính theo hạn hiện tại. <strong>Đúng hạn trong tháng</strong> tính theo hạn gốc, nên dời hạn không làm số này đẹp lên.</p>
+<p>Thế nào là lâu chưa cập nhật thì công ty tự đặt, có sẵn 7 ngày. Quản trị phân hệ Dự án đổi ở <strong>Dự án vận hành › Cấu hình › Cài đặt dự án</strong>.</p>
+<h2 id="5-xin-oi-han">5. Xin đổi hạn</h2>
+<p>Trễ hạn không đáng ngại bằng trễ mà không ai biết. Mọi lần đổi hạn đều có người xin, lý do và người quyết.</p>
+<ol>
+<li>Người phụ trách mở việc, bấm <strong>Xin đổi hạn</strong>. Trên Gantt thì kéo thanh tới ngày mới. Trên app, nút này tên là <strong>Gia hạn</strong> và chỉ lùi hạn được; muốn kéo sớm thì làm trên web.</li>
+<li>Chọn <strong>Lý do</strong>, nhập <strong>Hạn mới đề nghị</strong>. Cửa sổ ghi sẵn ai sẽ duyệt. Bấm <strong>Gửi</strong>.</li>
+<li>Người duyệt vào <strong>Dự án vận hành › Chờ tôi duyệt đổi hạn</strong>, bấm <strong>Duyệt</strong> hoặc <strong>Từ chối</strong>.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-5.1-cac-yeu-cau-doi-han-dang.jpg" alt="Các yêu cầu đổi hạn đang chờ duyệt" loading="lazy" width="1278" height="436"><figcaption>Các yêu cầu đổi hạn đang chờ duyệt</figcaption></figure></div>
+
+<p>Kéo thanh trên Gantt chỉ là đề nghị. Hạn cũ còn nguyên cho tới khi có người đồng ý.</p>
+<table>
+<thead>
+<tr>
+<th>Ai đề nghị</th>
+<th>Đề nghị gì</th>
+<th>Ai quyết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Người phụ trách</td>
+<td>Lùi hạn hoặc kéo sớm</td>
+<td>Quản lý dự án</td>
+</tr>
+<tr>
+<td>Người phụ trách</td>
+<td>Lùi quá hạn của cả dự án</td>
+<td>Quản lý dự án, rồi Chủ dự án</td>
+</tr>
+<tr>
+<td>Quản lý dự án</td>
+<td>Lùi hạn</td>
+<td>Chủ dự án</td>
+</tr>
+<tr>
+<td>Quản lý dự án</td>
+<td>Kéo sớm</td>
+<td>Người phụ trách xác nhận</td>
+</tr>
+<tr>
+<td>Chủ dự án</td>
+<td>Lùi hạn hoặc kéo sớm</td>
+<td>Người phụ trách xác nhận</td>
+</tr>
+</tbody>
+</table>
+<p>Không ai duyệt đề nghị của chính mình. Duyệt rồi thì hạn hiện tại đổi, còn hạn gốc giữ nguyên để cuối kỳ nhìn lại cho công bằng.</p>
+<p>Muốn giao việc cho người khác, quản lý bấm <strong>Đổi người phụ trách</strong>. Người mới phải tiếp nhận lại, hạn gốc không đổi. Phần trễ của người trước không tính sang người sau.</p>
+<h2 id="6-viec-inh-ky">6. Việc định kỳ</h2>
+<p>Báo cáo tồn kho mỗi tháng, kiểm tra an toàn điện mỗi tuần: những việc này không ai quên hẳn, chỉ hay làm trễ. Khai một lần, tới kỳ hệ thống tự giao việc cho đúng người.</p>
+<p><em>Ai làm: trong dự án thì Chủ dự án, Quản lý dự án. Ngoài dự án thì ai cũng khai được, giao cho chính mình hoặc người dưới quyền.</em></p>
+<h3 id="khai-mot-viec-inh-ky">Khai một việc định kỳ</h3>
+<ol>
+<li>Vào <strong>Dự án vận hành › Việc định kỳ</strong>, bấm <strong>Mới</strong>, nhập tên việc.</li>
+<li>Chọn <strong>Dự án</strong>. Việc thường xuyên không thuộc dự án nào thì để trống.</li>
+<li>Chọn <strong>Người phụ trách</strong>, thêm <strong>Người phối hợp</strong> nếu có. Ở tab <strong>Mô tả</strong>, ghi rõ làm gì và xong thì nộp gì.</li>
+<li>Chọn <strong>Lặp lại</strong>: hằng tuần, hằng tháng, hằng quý hoặc hằng năm. Nhập <strong>Bắt đầu từ</strong>. Để trống <strong>Kết thúc</strong> nếu lặp mãi.</li>
+<li>Ở <strong>Hoàn thành trong</strong>, nhập số ngày làm việc được phép làm.</li>
+<li>Xem dòng <strong>Kỳ kế tiếp</strong> đã đúng ngày và hạn chưa, rồi bấm <strong>Bắt đầu chạy</strong>. Còn ở nháp thì chưa giao việc cho ai.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-6.1-cac-viec-dinh-ky-nguoi-phu.jpg" alt="Các việc định kỳ, người phụ trách và kỳ kế tiếp" loading="lazy" width="1279" height="462"><figcaption>Các việc định kỳ, người phụ trách và kỳ kế tiếp</figcaption></figure></div>
+
+<h3 id="toi-ky-thi-co-gi">Tới kỳ thì có gì</h3>
+<p>Đầu ngày bắt đầu kỳ, người phụ trách nhận một việc mới có tên kèm kỳ, ví dụ "Báo cáo tồn kho (tháng 12/2026)". Việc nằm ở <strong>Việc của tôi</strong>, tiếp nhận và báo tiến độ như mọi việc khác. Việc ngoài dự án ghi <strong>Việc thường xuyên</strong> ở cột Dự án.</p>
+<ul>
+<li>Hạn tính theo ngày làm việc, bắt đầu đếm từ ngày hôm sau, bỏ ngày nghỉ và ngày lễ theo lịch công ty.</li>
+<li>Bắt đầu ngày 31 thì tháng thiếu ngày lấy ngày cuối tháng.</li>
+<li>Kỳ trước chưa xong thì kỳ mới vẫn có việc riêng, để không mất dấu kỳ nào.</li>
+<li>Người phụ trách đã nghỉ việc thì việc chuyển về người giao, kèm lời nhắc chọn người mới.</li>
+</ul>
+<p>Muốn xem lại các kỳ, mở việc định kỳ và bấm <strong>Việc đã sinh</strong>.</p>
+<h3 id="sua-tam-dung">Sửa, tạm dừng</h3>
+<ul>
+<li><strong>Đổi người, mô tả hoặc số ngày</strong>: chỉ áp dụng cho các kỳ sau. Việc đã giao giữ nguyên.</li>
+<li><strong>Tạm dừng</strong>: không giao việc mới, việc đã giao vẫn phải làm. Bấm <strong>Chạy lại</strong> thì tính từ hôm đó, không giao bù các kỳ đã qua.</li>
+<li><strong>Dự án tạm dừng hoặc đã đóng</strong>: việc định kỳ của dự án cũng thôi sinh.</li>
+</ul>
+<p>Việc định kỳ đã giao ít nhất một kỳ thì không xoá được, chỉ tạm dừng. Dự án chỉ chọn được lúc còn nháp, nên hãy xem lại trước khi bấm chạy.</p>
+<h2 id="7-ghi-gio">7. Ghi giờ</h2>
+<p>Ghi giờ để biết dự án tốn bao nhiêu công, không phải để chấm công. Giờ ghi ở đây không sửa bảng công và không sinh tăng ca.</p>
+<h3 id="ghi-va-gui">Ghi và gửi</h3>
+<p><em>Ai làm: người làm việc, trên web.</em></p>
+<ol>
+<li>Vào <strong>Dự án vận hành › Giờ làm › Giờ của tôi</strong>, bấm <strong>Mới</strong>. Đang mở một việc thì bấm luôn <strong>Ghi giờ</strong>.</li>
+<li>Chọn <strong>Ngày</strong>, <strong>Từ</strong>, <strong>Đến</strong>, <strong>Nghỉ (phút)</strong>, <strong>Việc</strong>, ghi <strong>Nội dung</strong>. Làm qua đêm thì đánh dấu <strong>Kết thúc hôm sau</strong>.</li>
+<li>Chọn các dòng của tuần, bấm <strong>Gửi duyệt</strong>.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-7.1-gio-cua-toi-trong-tuan-co.jpg" alt="Giờ của tôi trong tuần, có dòng nháp, chờ duyệt và đã duyệt" loading="lazy" width="1279" height="602"><figcaption>Giờ của tôi trong tuần, có dòng nháp, chờ duyệt và đã duyệt</figcaption></figure></div>
+
+<p>Hai dòng trùng giờ thì không lưu được, kể cả ở hai dự án khác nhau. Công ty có dùng chấm công thì mỗi dòng có thêm ghi chú khớp hay lệch với giờ chấm, để tự soát trước khi gửi.</p>
+<h3 id="duyet-gio">Duyệt giờ</h3>
+<p><em>Ai làm: Quản lý dự án duyệt giờ của thành viên, Chủ dự án duyệt giờ của Quản lý, cấp trên trực tiếp duyệt giờ của Chủ dự án.</em></p>
+<ol>
+<li>Vào <strong>Dự án vận hành › Giờ làm › Chờ tôi duyệt</strong>.</li>
+<li>Chọn nhiều dòng rồi bấm <strong>Duyệt</strong>. Dòng nào chưa rõ thì <strong>Từ chối</strong> và ghi lý do.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-7.2-gio-cho-duyet-co-dong-lech.jpg" alt="Giờ chờ duyệt, có dòng lệch so với chấm công" loading="lazy" width="1280" height="512"><figcaption>Giờ chờ duyệt, có dòng lệch so với chấm công</figcaption></figure></div>
+
+<p>Dòng đã duyệt không sửa trực tiếp. Người ghi bấm <strong>Xin sửa</strong>, nhập số đúng và lý do, rồi <strong>Gửi duyệt</strong>. Duyệt xong, danh sách có thêm một dòng trừ số cũ và một dòng số mới, cả hai tính vào ngày duyệt. Dòng ghi nhầm hoàn toàn thì đánh dấu <strong>Bỏ hẳn dòng này</strong>.</p>
+<h3 id="khoa-thang">Khoá tháng</h3>
+<p><em>Ai làm: người giữ quyền quản trị phân hệ Dự án.</em></p>
+<p>Sang tháng mới, vào <strong>Dự án vận hành › Cấu hình › Kỳ ghi giờ</strong>, bấm <strong>Khoá kỳ</strong> ở dòng tháng vừa hết. Tháng đang chạy chưa có nút này. Cửa sổ hiện tên những người còn giờ chưa gửi hoặc chờ duyệt. Hãy nhắc họ trước, vì <strong>khoá rồi thì không mở lại được</strong>.</p>
+<p>Người rời dự án, hoặc dự án đã đóng, vẫn còn 7 ngày để gửi nốt giờ của những ngày trước đó. Muốn đổi số ngày, vào <strong>Cấu hình › Cài đặt ghi giờ</strong>.</p>
+<blockquote>
+<p><strong>Đừng xoá người khỏi danh sách thành viên.</strong> Hãy đặt <strong>Đến ngày</strong> cho họ. Giờ đã làm còn nguyên, và họ thôi thấy dự án từ sau ngày đó.</p>
+</blockquote>
+<h2 id="8-phan-bo-nguon-luc">8. Phân bổ nguồn lực</h2>
+<p>Câu hỏi của màn này: tuần tới ai quá tải, ai còn giờ?</p>
+<h3 id="oc-bang-tuan">Đọc bảng tuần</h3>
+<p><em>Ai xem: Điều phối nguồn lực và ban giám đốc thấy cả công ty. Quản lý dự án thấy người trong dự án mình. Trưởng đơn vị thấy người của đơn vị. Nhân viên thấy tuần của chính mình.</em></p>
+<p>Vào <strong>Dự án vận hành › Nguồn lực › Theo tuần</strong>. Mỗi dòng một người, mỗi cột một tuần.</p>
+<ul>
+<li><strong>Còn 8 giờ</strong>: nhận thêm việc được.</li>
+<li><strong>Vừa đủ</strong>: đừng giao thêm.</li>
+<li><strong>Thiếu 4 giờ</strong>: việc nhiều hơn giờ làm được. Ví dụ tuần 40 giờ, nghỉ phép 8 giờ, còn 32, mà các dự án cần 36.</li>
+<li><strong>Chưa đủ dữ liệu</strong>: hồ sơ chưa có lịch làm việc, hoặc người này làm theo ca. Đừng hiểu là đang rảnh.</li>
+</ul>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-8.1-bang-nguon-luc-theo-tuan-mo.jpg" alt="Bảng nguồn lực theo tuần, mở chi tiết một người" loading="lazy" width="1280" height="800"><figcaption>Bảng nguồn lực theo tuần, mở chi tiết một người</figcaption></figure></div>
+
+<p>Bấm vào tên để xem từng dự án chiếm bao nhiêu giờ. Dự án ngoài phạm vi của người xem chỉ hiện "Bận x giờ ở dự án khác". Giờ nghỉ có hiện, lý do nghỉ thì không.</p>
+<h3 id="phan-bo-gio">Phân bổ giờ</h3>
+<p><em>Ai làm: Chủ dự án hoặc Quản lý dự án.</em></p>
+<ol>
+<li>Trên bảng tuần, bấm <strong>Phân bổ giờ</strong>.</li>
+<li>Chọn <strong>Dự án</strong>, <strong>Nhân viên</strong>, <strong>Từ tuần</strong>, <strong>Số tuần</strong>, <strong>Giờ mỗi tuần</strong>.</li>
+<li>Chọn loại: <strong>Giữ chỗ</strong> là dự kiến cần, <strong>Cam kết</strong> là chắc chắn dùng. Cả hai đều tính vào giờ cần của tuần.</li>
+<li>Xem phần <strong>Từng tuần</strong> để biết lưu xong thì còn hay thiếu, rồi bấm <strong>Lưu phân bổ</strong>.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-8.2-phan-bo-gio-cho-mot-nguoi.jpg" alt="Phân bổ giờ cho một người trong bốn tuần" loading="lazy" width="1279" height="675"><figcaption>Phân bổ giờ cho một người trong bốn tuần</figcaption></figure></div>
+
+<h3 id="chuyen-gio-khi-co-nguoi-qua-tai">Chuyển giờ khi có người quá tải</h3>
+<p><em>Ai làm: người giữ quyền Điều phối nguồn lực.</em></p>
+<ol>
+<li>Mở người đang thiếu giờ, bấm <strong>Chuyển</strong> ở dòng dự án.</li>
+<li>Chọn cách chuyển: giao người khác trong dự án, dời sang tuần khác, hoặc nhường cho dự án khác. Nhập số giờ, lý do, bấm <strong>Gửi đề nghị</strong>.</li>
+<li>Quản lý của dự án mất giờ vào <strong>Nguồn lực › Điều chuyển giờ</strong>, bấm <strong>Đồng ý</strong> hoặc <strong>Không đồng ý</strong>.</li>
+</ol>
+<p>Chưa đồng ý thì phân bổ chưa đổi. Người điều phối không tự lấy người của dự án khác.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-8.3-cac-de-nghi-chuyen-gio.jpg" alt="Các đề nghị chuyển giờ" loading="lazy" width="1280" height="384"><figcaption>Các đề nghị chuyển giờ</figcaption></figure></div>
+
+<h2 id="9-ngan-sach">9. Ngân sách</h2>
+<h3 id="e-nghi-va-duyet">Đề nghị và duyệt</h3>
+<ol>
+<li><strong>Chủ dự án</strong> mở dự án, bấm nút <strong>Ngân sách</strong>, rồi bấm <strong>Đề nghị ngân sách</strong>.</li>
+<li>Nhập <strong>Trần ngân sách</strong>, tức tổng số tiền dự án được phép chi, và <strong>Lý do</strong>. Bấm <strong>Gửi duyệt</strong>.</li>
+<li><strong>Người giữ quyền Tài chính dự án</strong> vào <strong>Dự án vận hành › Tài chính dự án › Đề nghị ngân sách</strong>, bấm <strong>Duyệt</strong> hoặc <strong>Từ chối</strong>.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-9.1-de-nghi-tang-ngan-sach-co.jpg" alt="Đề nghị tăng ngân sách, có trần trước đó và phần tăng thêm" loading="lazy" width="1279" height="552"><figcaption>Đề nghị tăng ngân sách, có trần trước đó và phần tăng thêm</figcaption></figure></div>
+
+<p>Người gửi và Chủ dự án không tự duyệt được. Mỗi lần duyệt là một phiên bản, nên sau này vẫn biết ngân sách ban đầu là bao nhiêu và đã tăng mấy lần, vì sao.</p>
+<h3 id="con-uoc-chi-bao-nhieu">Còn được chi bao nhiêu</h3>
+<p>Vào <strong>Tài chính dự án › Ngân sách theo dự án</strong>. Còn lại bằng trần đang dùng, trừ số đã chi, trừ phần đã cam kết mà chưa chi. Trần 100 triệu, đã chi 60, đã ký hợp đồng thêm 25, thì còn 15.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-9.2-ngan-sach-da-chi-va-con.jpg" alt="Ngân sách, đã chi và còn lại của mọi dự án" loading="lazy" width="1280" height="512"><figcaption>Ngân sách, đã chi và còn lại của mọi dự án</figcaption></figure></div>
+
+<p>Ký hợp đồng mà chưa trả tiền thì tài chính bấm <strong>Thêm cam kết</strong>, để không ai tưởng số tiền đó còn dùng được. Khoản này nhập tay.</p>
+<p>Dự án vượt trần thì trang ngân sách có dòng báo. Hệ thống báo để người có trách nhiệm quyết định, không tự chặn việc.</p>
+<table>
+<thead>
+<tr>
+<th>Ai</th>
+<th>Thấy gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chủ dự án, Quản lý dự án</td>
+<td>Ngân sách, đã chi, còn lại, các lần đổi trần</td>
+</tr>
+<tr>
+<td>Ban giám đốc, trưởng đơn vị chủ trì</td>
+<td>Ba số: ngân sách, đã chi, còn lại</td>
+</tr>
+<tr>
+<td>Tài chính dự án</td>
+<td>Toàn bộ, kể cả tiền công, đơn giá, từng khoản chi</td>
+</tr>
+<tr>
+<td>Thành viên, Theo dõi</td>
+<td>Không thấy số tiền nào</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-chi-phi">10. Chi phí</h2>
+<p><em>Ai làm: người giữ quyền Tài chính dự án. Các màn dưới đây người khác không thấy.</em></p>
+<p>Chi phí của dự án đến từ hai nơi: tiền công tính từ giờ đã duyệt, và các khoản mua sắm, đi lại.</p>
+<h3 id="nhap-on-gia-gio-lam">Nhập đơn giá giờ làm</h3>
+<p>Vào <strong>Tài chính dự án › Đơn giá giờ làm</strong>, bấm <strong>Mới</strong>. Nhập đơn giá một giờ cho một <strong>Chức danh</strong>, kèm ngày áp dụng. Người nào cần giá riêng thì thêm một dòng cho <strong>Nhân viên</strong> đó; giá riêng được dùng trước.</p>
+<blockquote>
+<p><strong>Đừng nhập đúng lương thật.</strong> Hãy dùng một mức chung cho chức danh. Hệ thống không lấy số này từ bảng lương, và người xem được tổng chi của dự án có thể suy ngược ra đơn giá.</p>
+</blockquote>
+<h3 id="chot-chi-phi-moi-thang">Chốt chi phí mỗi tháng</h3>
+<ol>
+<li>Vào <strong>Tài chính dự án › Kỳ chi phí</strong>, tạo tháng cần chốt.</li>
+<li>Chọn <strong>Cách tính</strong>. <strong>Nhập tổng</strong> là tài chính tự nhập số tiền công của tháng. <strong>Theo nguồn</strong> là lấy giờ đã duyệt nhân đơn giá.</li>
+<li>Hết tháng, bấm <strong>1. Khoá giờ của tháng</strong>. Kỳ ghi giờ của tháng đó cũng khoá theo, không phải khoá hai nơi.</li>
+<li>Có dòng ở tab <strong>Đối soát</strong> thì bấm <strong>Tính</strong> hoặc <strong>Bỏ</strong>, ghi lý do, bấm <strong>Ghi quyết định</strong>. Đây là những khoản có thể đã nằm trong số khác, hệ thống không tự cộng.</li>
+<li>Bấm <strong>2. Chốt kỳ</strong>. Kỳ đã chốt không mở lại được.</li>
+</ol>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-10.1-ky-chi-phi-cua-thang-voi.jpg" alt="Kỳ chi phí của tháng với tiền công, chi phí khác và dòng chờ đối soát" loading="lazy" width="1279" height="589"><figcaption>Kỳ chi phí của tháng với tiền công, chi phí khác và dòng chờ đối soát</figcaption></figure></div>
+
+<p>Khoản mua ngoài thì bấm <strong>Nhập chi phí</strong> trên trang ngân sách của dự án, chọn kỳ và loại <strong>Chi phí khác</strong>, nhập số tiền, nội dung, số chứng từ, rồi bấm <strong>Ghi</strong>. Tiền đi công tác và các khoản nhân viên quyết toán thì không nhập lại: khi <a href="/huong-dan/chi-tieu">phiếu quyết toán</a> được tính cho dự án, số tiền tự sang tab <strong>Từ Chi tiêu</strong>.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-10.2-chi-phi-cua-mot-du-an.jpg" alt="Chi phí của một dự án, gồm các khoản đến từ phiếu quyết toán" loading="lazy" width="1279" height="828"><figcaption>Chi phí của một dự án, gồm các khoản đến từ phiếu quyết toán</figcaption></figure></div>
+
+<p>Nhập sai sau khi đã chốt thì dùng <strong>Điều chỉnh</strong> hoặc <strong>Đảo</strong> ở <strong>Sổ chi phí</strong>. Số của tháng cũ giữ nguyên, phần sửa ghi vào kỳ đang mở.</p>
+<h2 id="11-hieu-qua">11. Hiệu quả</h2>
+<p><em>Ai xem: người thấy được dự án.</em></p>
+<p>Vào <strong>Dự án vận hành › Hiệu quả dự án</strong>. Mỗi dòng là một dự án trong một kỳ, đặt cạnh nhau hai con số hay bị nhầm là một:</p>
+<ul>
+<li><strong>Tiến độ việc</strong>: đã làm được bao nhiêu phần việc.</li>
+<li><strong>Kết quả KR</strong>: mục tiêu mà dự án phục vụ đã đạt tới đâu.</li>
+</ul>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-11.1-hieu-qua-cua-cac-du-an.jpg" alt="Hiệu quả của các dự án trong kỳ hiện tại" loading="lazy" width="1278" height="451"><figcaption>Hiệu quả của các dự án trong kỳ hiện tại</figcaption></figure></div>
+
+<p>Dự án làm xong 100% việc mà kết quả mới 40% là chuyện có thật: lớp đào tạo đã dạy đủ buổi, tỷ lệ lỗi vẫn chưa giảm. Đó là lúc cần bàn lại cách làm, không phải lúc khen hay phạt.</p>
+<p><strong>Tỷ lệ đúng hạn gốc</strong> lấy số việc xong không sau hạn gốc, chia cho số việc đến hạn gốc trong kỳ, kể cả việc chưa xong. Gia hạn không làm mất phần trễ. Việc đã huỷ đếm riêng.</p>
+<p>Mở một dòng để xem từng kết quả then chốt và từng việc phía sau con số. Muốn dự án có phần kết quả, thêm ở tab <strong>Kết quả then chốt</strong> trên trang dự án. Không bắt buộc, dự án đón người mới chẳng hạn có thể để trống.</p>
+<div class="shots wide"><figure><img src="/img/huong-dan/du_an-11.2-chi-tiet-hieu-qua-cua-mot.jpg" alt="Chi tiết hiệu quả của một dự án" loading="lazy" width="1278" height="570"><figcaption>Chi tiết hiệu quả của một dự án</figcaption></figure></div>
+
+<p>Các số này là bằng chứng cho buổi đánh giá. Hệ thống không tự chấm điểm và không tự đổi lương của ai.</p>
+<h3 id="ong-du-an">Đóng dự án</h3>
+<p><em>Ai làm: Chủ dự án.</em></p>
+<p>Chọn <strong>Kết quả</strong> (đạt, không đạt, huỷ), ghi <strong>Nhận xét kết thúc</strong>, bấm <strong>Đóng dự án</strong>, rồi <strong>Ok</strong>. Còn việc dở thì hệ thống liệt kê từng việc và chưa cho đóng. Mở việc đó, bấm <strong>Xong</strong>, hoặc <strong>Huỷ việc</strong> kèm lý do. Đóng nhầm thì bấm <strong>Mở lại</strong>.</p>
+<h2 id="cau-hoi-thuong-gap">Câu hỏi thường gặp</h2>
+<p><strong>Dự án cũ của công ty chưa có công ty chủ quản và ngân sách, làm sao?</strong>
+Quản trị vào danh sách dự án, lọc <strong>Chưa gắn công ty</strong> và chọn công ty. Sau đó Chủ dự án bấm <strong>Đề nghị ngân sách</strong>; số dự kiến cũ được điền sẵn, chỉ cần gửi duyệt.</p>
+<p><strong>Người của công ty khác trong tập đoàn có tham gia được không?</strong>
+Được, khi quản trị cấp cho người đó quyền vào công ty của dự án. Mỗi dự án thuộc một công ty và tính tiền theo công ty đó.</p>
+<p><strong>Nhân viên không có tài khoản web thì nhận việc bằng cách nào?</strong>
+Trên app. Riêng ghi giờ thì cần tài khoản web.</p>
+<p><strong>Vì sao danh sách không có nút Xuất?</strong>
+Nút này chỉ hiện với người được quản trị bật quyền xuất tệp. Không có nút thì xem trên màn hình như bình thường.</p>
+<p><strong>Có người sắp nghỉ việc mà còn được phân bổ giờ thì ai biết?</strong>
+Người giữ quyền Điều phối nguồn lực được báo riêng để thu xếp. Quản lý dự án không được báo ngày nghỉ, vì đó có thể là chuyện chưa công bố. Nhân sự nên lưu trữ hồ sơ sau ngày làm việc cuối cùng, đừng làm sớm.</p>
+<p><strong>Vì sao Chủ dự án thấy số đã chi còn thiếu tiền công?</strong>
+Tiền công chỉ cộng khi tháng đã chốt. Tháng nào chỉ có một người ghi giờ thì dồn sang tháng sau, để không ai suy ra đơn giá của người đó.</p></article></div><script>
+(()=>{const t=document.querySelector('.toc'),d=t.querySelector('details'),q=matchMedia('(max-width:960px)');
+const fit=()=>{d.open=!q.matches};fit();q.addEventListener('change',fit);
+const L=[...t.querySelectorAll('a')],H=L.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+let cur=-1;const mark=()=>{let k=0;H.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<130)k=i});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=H.length-1;
+if(k===cur)return;cur=k;L.forEach((a,i)=>a.classList.toggle('on',i===k));
+if(!q.matches){const a=L[k];if(a.offsetTop<t.scrollTop||a.offsetTop+a.offsetHeight>t.scrollTop+t.clientHeight)t.scrollTop=a.offsetTop-t.clientHeight/2}};
+addEventListener('scroll',mark,{passive:true});mark();
+L.forEach(a=>a.addEventListener('click',()=>{if(q.matches)d.open=false}))})();
+</script>
+<footer><div class="wrap">
+  <div class="foot">
+    <a class="brand" href="/"><span class="mark">S</span>Sapiones</a>
+    <div style="display:flex;gap:26px;font-size:15px;font-weight:500;flex-wrap:wrap">
+      <a href="/#features">Tính năng</a><a href="/bang-gia">Bảng giá</a><a href="/huong-dan/">Hướng dẫn</a><a href="/blog/">Blog</a>
+      <a href="/huong-dan/">Hướng dẫn</a><a href="/privacy">Quyền riêng tư</a><a href="https://www.facebook.com/sapiones.hr" target="_blank" rel="noopener">Fanpage Facebook</a><a href="https://bsdinsight.com" target="_blank" rel="noopener">BSD</a>
+    </div>
+  </div>
+  <div class="copy">© 2026 Sapiones — Sản phẩm của <b>BSD</b> (bsdinsight.com). Quản trị nhân sự cho doanh nghiệp Việt Nam.</div>
+</div></footer>
+</body>
+</html>
